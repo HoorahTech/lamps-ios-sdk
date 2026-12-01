@@ -160,7 +160,7 @@ enum LampsMacroReplacer {
         return digest.map { String(format: "%02x", $0) }.joined()
     }
 
-    /// `__UNION_NAME__`：穿山甲 / 优量汇按代码位 `type` 拼成「穿山甲BD」或「穿山甲PD」；汇川固定为汇川 SDK。
+    /// `__UNION_NAME__`：穿山甲 / 优量汇按代码位 `type` 拼成「穿山甲BD」或「穿山甲PD」；汇川固定为汇川 SDK；Taku 固定为 TakuSDK。
     private static func unionName(ad: [AnyHashable: Any], extra: [AnyHashable: Any]) -> String? {
         let raw = firstString(extra, ad, key: "channel_id")
             ?? firstString(extra, ad, key: "channel_name")
@@ -177,6 +177,8 @@ enum LampsMacroReplacer {
             return "优量汇" + suffix
         case "NOAH", "汇川":
             return "汇川SDK"
+        case "TAKU", "Taku":
+            return "TakuSDK"
         default:
             return firstString(extra, ad, key: "channel_name") ?? key
         }

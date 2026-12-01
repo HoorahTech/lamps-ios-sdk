@@ -12,7 +12,7 @@ Pod::Spec.new do |s|
 
   s.description      = <<-DESC
   LampsSDK 面向三方 App，提供 WebView 展示与 Bridge 通信、激励视频、CM/PM/XM 监测上报。
-  支持源码 / 二进制两种分发；广告 SDK 通过 CSJ / GDT / Noah Subspec 按需拉取。
+  支持源码 / 二进制两种分发；广告 SDK 通过 CSJ / GDT / Noah / Taku Subspec 按需拉取。
                        DESC
 
   s.homepage         = 'https://github.com/HoorahTech/lamps-ios-sdk'
@@ -26,7 +26,7 @@ Pod::Spec.new do |s|
 
   # true = LampsSDK/Binary xcframework；false = Classes 源码。切换后宿主需 pod install。
   # 二进制请先执行 ./scripts/build_xcframeworks.sh（会同步到 Binary/）。
-  use_binary = true
+  use_binary = false
 
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
@@ -97,6 +97,17 @@ Pod::Spec.new do |s|
     end
   end
 
+  s.subspec 'TakuAdapter' do |ss|
+    ss.dependency 'LampsSDK/Core'
+    # 不声明 AnyThinkiOS：供「宿主已集成 Taku」场景。源码无条件 import AnyThinkSDK。
+    if use_binary
+      ss.vendored_frameworks = 'LampsSDK/Binary/Adapters/LampsTakuAdapter.xcframework'
+      ss.pod_target_xcconfig = binary_adapter_xcconfig
+    else
+      ss.source_files = 'LampsSDK/Classes/TakuAdapter/**/*.{swift,m,h}'
+    end
+  end
+
   # 不声明 AlipaySDK-iOS，避免再拉一份。支付宝 framework 没有 module map，
   # 这里补一份同名 module，源码才能 `import AlipaySDK`。
   # 搜索路径按 CocoaPods 的 AlipaySDK-iOS 布局写；宿主把 SDK 放在别处时要自行改路径。
@@ -148,6 +159,14 @@ Pod::Spec.new do |s|
                     'CoreMotion', 'CoreMedia', 'CoreLocation', 'MapKit', 'AdSupport'
     ss.weak_frameworks = 'AppTrackingTransparency', 'DeviceCheck'
     ss.libraries = 'c++abi', 'sqlite3', 'c++', 'xml2', 'resolv', 'z'
+    ss.pod_target_xcconfig = {
+      'OTHER_LDFLAGS' => '$(inherited) -ObjC'
+    }
+  end
+
+  s.subspec 'Taku' do |ss|
+    ss.dependency 'LampsSDK/TakuAdapter'
+    ss.dependency 'AnyThinkiOS'
     ss.pod_target_xcconfig = {
       'OTHER_LDFLAGS' => '$(inherited) -ObjC'
     }

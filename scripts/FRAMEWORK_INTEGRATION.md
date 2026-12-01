@@ -10,6 +10,7 @@ LampsSDK-iOS-x.y.z/
     LampsCSJAdapter.xcframework
     LampsGDTAdapter.xcframework
     LampsNoahAdapter.xcframework
+    LampsTakuAdapter.xcframework
     LampsAlipayAdapter.xcframework
   DevTools/
     LampsDevTools.xcframework       # 可选调试页
@@ -17,6 +18,7 @@ LampsSDK-iOS-x.y.z/
     Ads-CN/ ...
     GDTMobSDK/ ...
     Noah/ ...
+    AnyThinkiOS/ ...              # Taku，版本见 Distribution/Podfile.lock
   VERSIONS.txt
 ```
 
@@ -68,6 +70,8 @@ LampsSDK-iOS-x.y.z/
 | `LampsSDK/GDT` | Adapter + ThirdParty/GDTMobSDK |
 | `LampsSDK/NoahAdapter` | `LampsNoahAdapter.xcframework`（宿主自备 Noah） |
 | `LampsSDK/Noah` | Adapter + ThirdParty/Noah |
+| `LampsSDK/TakuAdapter` | `LampsTakuAdapter.xcframework`（宿主自备 AnyThinkiOS） |
+| `LampsSDK/Taku` | Adapter + ThirdParty/AnyThinkiOS |
 | `LampsSDK/AlipayAdapter` | `LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK，无 ThirdParty 包） |
 | `LampsSDK/DevTools` | `DevTools/LampsDevTools.xcframework`（另需调试依赖） |
 

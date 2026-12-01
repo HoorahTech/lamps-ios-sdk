@@ -17,7 +17,7 @@
 | 3 | Bridge 通信 | 完成 |
 | 4 | RM / WM / CM / PM / REM 上报 | 完成 |
 | 5 | 激励视频框架（不含三方广告 SDK 二进制） | 完成 |
-| 6 | 穿山甲 / 优量汇 / 汇川 Adapter（宿主已有则复用） | 完成 |
+| 6 | 穿山甲 / 优量汇 / 汇川 / Taku Adapter（宿主已有则复用） | 完成 |
 | 7 | xcframework 手动集成出包 | 完成 |
 
 ## 安装
@@ -32,6 +32,8 @@ pod 'LampsSDK', :git => 'git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git', :branch 
 # pod 'LampsSDK/GDT'    # GDTMobSDK（公有源）
 # pod 'LampsSDK/Noah'   # 自带汇川二进制（Vendor/Noah），无需私有 NoahAdSdks
 # pod 'LampsSDK/Ads'    # CSJ + GDT + Noah
+# Taku 不在 Ads 里：
+# pod 'LampsSDK/Taku'   # Adapter + AnyThinkiOS（公有源，版本跟随宿主）
 
 # 使用 Noah / Ads（默认 subspec 含 Noah）且未开 use_frameworks 时，需为 OC 依赖开 modular headers：
 # pod 'AFNetworking', :modular_headers => true
@@ -43,6 +45,7 @@ pod 'LampsSDK', :git => 'git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git', :branch 
 # pod 'LampsSDK/CSJAdapter'
 # pod 'LampsSDK/GDTAdapter'
 # pod 'LampsSDK/NoahAdapter'   # 已有 NoahSDK 时用这个，勿与 Noah 同时开
+# pod 'LampsSDK/TakuAdapter'   # 已有 AnyThinkiOS 时用这个，勿与 Taku 同时开
 # pod 'LampsSDK/AlipayAdapter' # 宿主已有 AlipaySDK 时打开。不拉支付宝 SDK，须挂搜索路径
 #
 # 注意：*Adapter 不声明三方 dependency，但源码无条件 import 对应 module。
@@ -201,7 +204,7 @@ ObjC：`[Lamps setBehaviorHandler:^(LampsBehavior *behavior) { ... }];`，传 `n
 
 测试环境请在 `LampsDevTools` 中切换；选择会写到本机，下次启动仍生效。宿主不要、也无法在 `LampsSDKConfig` 上设置环境。
 
-Query：`appid` / `version` / `idfa` / `os`。成功后 SDK 内部使用 `channelList`（广告 SDK AppId）、代码位、`token`、`cid`、`monitorLinks`，不向宿主开放。`data.cid` 是客户端 ID：有本地缓存时本次请求就会带上，否则等本次成功后再用于后续请求。IDFA 仅在宿主已获 ATT 授权时读取，SDK 不主动弹授权框。
+Query：`appid` / `version` / `idfa` / `os`。成功后 SDK 内部使用 `channelList`（广告 SDK AppId；Taku 另有 `channelAppKey`）、代码位、`token`、`cid`、`monitorLinks`，不向宿主开放。`data.cid` 是客户端 ID：有本地缓存时本次请求就会带上，否则等本次成功后再用于后续请求。IDFA 仅在宿主已获 ATT 授权时读取，SDK 不主动弹授权框。
 
 SDK 自己发出的 HTTP 请求（配置、竞价、事件上报、监测、H5 `lamps.common.request`）都会在 Header 写入 `L-CID`，值为当前 `cid`，尚未下发时为空串。`L-UID` 只在请求 host 为 `www.lampsgame.com` 或 `lamps-api.hoorahgo.com`，且已通过 `setUserInfo` 传入用户 ID 时写入。其它域名不带 `L-UID`。用户 ID 为空或已 `clearUserInfo` 时，命中域名的请求会去掉 `L-UID`。
 
@@ -209,12 +212,13 @@ SDK 自己发出的 HTTP 请求（配置、竞价、事件上报、监测、H5 `
 
 ### 激励视频 / Adapter
 
-默认包含 `Core` + 三家 `*Adapter`（或 `CSJ`/`GDT`/`Noah`）。
+默认包含 `Core` + 穿山甲 / 优量汇 / 汇川 `*Adapter`（或 `CSJ`/`GDT`/`Noah`）。Taku 另选 `Taku` / `TakuAdapter`。
 
 | 宿主三方 SDK 集成方式 | 应选 subspec | 说明 |
 | --- | --- | --- |
 | 走 CocoaPods 公有源，交给 Lamps 拉 | `CSJ` / `GDT` / `Noah` | Adapter + dependency |
-| 本地/其它 Pod 已集成（如 HPByteThirdParty） | `CSJAdapter` / `GDTAdapter` / `NoahAdapter` | 无 dependency；源码模式须 post_install 挂 module 路径，否则编译失败 |
+| Taku | `Taku` | Adapter + `AnyThinkiOS`（公有源） |
+| 本地/其它 Pod 已集成（如 HPByteThirdParty） | `CSJAdapter` / `GDTAdapter` / `NoahAdapter` / `TakuAdapter` | 无 dependency；源码模式须 post_install 挂 module 路径，否则编译失败 |
 
 未挂搜索路径且未改用 `CSJ`/`GDT`/`Noah` 时，源码编译会立刻报错（不再静默跳过注册）。
 
@@ -223,18 +227,20 @@ SDK 自己发出的 HTTP 请求（配置、竞价、事件上报、监测、H5 `
 流程对齐 `HCADCommonRewardVideoManager`（无 getOther）。穿山甲 BD 走服务端竞价 adm，PD 仍客户端加载。
 
 1. 读内部 `remoteConfig.rewardAdSlots`
-2. `channelId` 映射渠道：`CSJ`→穿山甲，`GDT`→优量汇，`NOAH`→汇川
+2. `channelId` 映射渠道：`CSJ`→穿山甲，`GDT`→优量汇，`NOAH`→汇川，`TAKU`→Taku
 3. 已注册 Adapter **并行 load**
 4. 全部返回后按真实价格竞价，只展示赢家（汇川/穿山甲 win-loss 回告）
 5. 监测由 SDK 内部上报（RM/PM/CM/WM/REM）
 
 ```swift
-// 三方广告 SDK 的 AppId / AppKey 来自配置接口 `channelList.channelAppId`，宿主不必再传。
-// 是否由 Lamps 初始化由下面三个开关决定，默认都需要。宿主自行初始化时设为 false。
-// channelAppId 为空时仍跳过对应 SDK init。
+// 三方广告 SDK 的 AppId 来自配置接口 `channelList.channelAppId`。
+// Taku 还要读同级的 `channelAppKey` 作为 AppKey。宿主不必再传。
+// 是否由 Lamps 初始化由下面四个开关决定，默认都需要。宿主自行初始化时设为 false。
+// channelAppId 为空时仍跳过对应 SDK init。Taku 的 AppID 或 AppKey 为空同样跳过。
 // config.initializeCSJEnabled = true
 // config.initializeYlhEnabled = true
 // config.initializeNoahEnabled = true
+// config.initializeTakuEnabled = true
 
 // 由 Lamps 负责 init 时可用的通用开关（有默认值，可不设）：
 // config.personalizedRecommendEnabled = true  // 个性化推荐（优量汇）
@@ -265,7 +271,7 @@ REM 签名：使用配置接口返回的 `token`，对含 `__REM_SIGN__` 的 URL
 - `__IP__`：客户端 IP（配置接口返回的 `clientIp`；未拉取成功时为空）
 - `__REQUEST_ID__`：激励会话 requestId（同一次激励内 RM/WM/CM/PM/REM 共用）
 - `__FORWARD_SOURCE__`：H5 传入的场景来源
-- `__UNION_NAME__`：按渠道和代码位 `type` 拼接。穿山甲（`CSJ`）为 `穿山甲BD` 或 `穿山甲PD`，优量汇（`GDT`）为 `优量汇BD` 或 `优量汇PD`，汇川（`NOAH`）为 `汇川SDK`
+- `__UNION_NAME__`：按渠道和代码位 `type` 拼接。穿山甲（`CSJ`）为 `穿山甲BD` 或 `穿山甲PD`，优量汇（`GDT`）为 `优量汇BD` 或 `优量汇PD`，汇川（`NOAH`）为 `汇川SDK`，Taku（`TAKU`）为 `TakuSDK`
 
 ## 用户信息
 
@@ -582,7 +588,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 # 产物：build/xcframeworks/LampsSDK-iOS-1.0.4/
 ```
 
-产出 6 个包：`LampsSDK`（Core）+ 三家广告 Adapter + `LampsAlipayAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝不进 `ThirdParty`，宿主自备 `AlipaySDK`。
+产出 7 个包：`LampsSDK`（Core）+ 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝不进 `ThirdParty`，宿主自备 `AlipaySDK`。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
 
 详细接入（无 / 全有 / 只有部分广告 SDK）见 [scripts/FRAMEWORK_INTEGRATION.md](scripts/FRAMEWORK_INTEGRATION.md)。
 
@@ -602,4 +608,6 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 | `LampsSDK/GDT` | Adapter + `ThirdParty/GDTMobSDK` |
 | `LampsSDK/NoahAdapter` | `Adapters/LampsNoahAdapter.xcframework` |
 | `LampsSDK/Noah` | Adapter + `ThirdParty/Noah` |
+| `LampsSDK/TakuAdapter` | `Adapters/LampsTakuAdapter.xcframework`（宿主自备 AnyThinkiOS） |
+| `LampsSDK/Taku` | Adapter + `ThirdParty/AnyThinkiOS` |
 | `LampsSDK/AlipayAdapter` | `Adapters/LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK） |

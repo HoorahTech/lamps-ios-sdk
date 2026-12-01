@@ -1,19 +1,21 @@
 import Foundation
 import CoreGraphics
 
-/// 激励渠道。用 config `channelId` 判断（接口下发厂商英文名：CSJ / GDT / NOAH）。
+/// 激励渠道。用 config `channelId` 判断（接口下发厂商英文名：CSJ / GDT / NOAH / TAKU）。
 /// 仅 Adapter 跨模块 SPI，宿主普通 import 不可见。
 @_spi(LampsAdapter)
 public enum LampsRewardChannel: Int {
     case csj = 1
     case gdt = 2
     case noah = 3
+    case taku = 4
 
     var name: String {
         switch self {
         case .csj: return "csj"
         case .gdt: return "gdt"
         case .noah: return "noah"
+        case .taku: return "taku"
         }
     }
 
@@ -29,6 +31,8 @@ public enum LampsRewardChannel: Int {
             return .gdt
         case "NOAH":
             return .noah
+        case "TAKU":
+            return .taku
         default:
             return nil
         }

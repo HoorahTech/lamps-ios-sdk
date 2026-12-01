@@ -6,7 +6,13 @@ import Foundation
 import NoahSDK
 
 enum LampsNoahSDKInitializer: LampsSDKInitializing {
-    static func initialize(config: LampsSDKConfig, channelAppId: String, completion: @escaping (Bool, Error?) -> Void) {
+    static func initialize(
+        config: LampsSDKConfig,
+        channelAppId: String,
+        channelAppKey: String,
+        completion: @escaping (Bool, Error?) -> Void
+    ) {
+        _ = channelAppKey
         let appKey = channelAppId.trimmingCharacters(in: .whitespacesAndNewlines)
         // channelList 未下发或 channelAppId 为空时跳过，避免二次 init。
         guard !appKey.isEmpty else {

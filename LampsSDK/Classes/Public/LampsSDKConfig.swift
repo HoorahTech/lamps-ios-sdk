@@ -33,6 +33,8 @@ public final class LampsSDKConfig: NSObject, NSCopying {
     public var initializeYlhEnabled: Bool = true
     /// 是否由 Lamps 初始化汇川。默认需要。宿主自行初始化时设为 `false`。
     public var initializeNoahEnabled: Bool = true
+    /// 是否由 Lamps 初始化 Taku。默认需要。宿主自行初始化时设为 `false`。
+    public var initializeTakuEnabled: Bool = true
 
     public func copy(with zone: NSZone? = nil) -> Any {
         let config = LampsSDKConfig()
@@ -45,6 +47,7 @@ public final class LampsSDKConfig: NSObject, NSCopying {
         config.initializeCSJEnabled = initializeCSJEnabled
         config.initializeYlhEnabled = initializeYlhEnabled
         config.initializeNoahEnabled = initializeNoahEnabled
+        config.initializeTakuEnabled = initializeTakuEnabled
         return config
     }
 }

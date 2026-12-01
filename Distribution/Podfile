@@ -5,7 +5,7 @@ use_frameworks! :linkage => :static
 platform :ios, '12.0'
 
 # 固定出包时广告 SDK 版本（宿主侧请尽量对齐）
-# Ads-CN / GDTMobSDK 版本以 pod install 解析结果为准，发布说明中钉死。
+# Ads-CN / GDTMobSDK / AnyThinkiOS 版本以 pod install 解析结果为准，发布说明中钉死。
 
 target 'XCBuildHost' do
   project 'XCBuildHost/XCBuildHost.xcodeproj'
@@ -17,6 +17,7 @@ target 'XCBuildHost' do
   pod 'LampsCSJAdapter', :path => '../'
   pod 'LampsGDTAdapter', :path => '../'
   pod 'LampsNoahAdapter', :path => '../'
+  pod 'LampsTakuAdapter', :path => '../'
   # 与虎扑当前 AlipaySDK-iOS 对齐。只给 LampsAlipayAdapter 编译，不打进 xcframework。
   pod 'AlipaySDK-iOS', '15.8.16'
   pod 'LampsAlipayAdapter', :path => '../'

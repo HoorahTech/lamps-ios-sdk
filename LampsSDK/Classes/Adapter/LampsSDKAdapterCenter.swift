@@ -54,7 +54,12 @@ public enum LampsSDKAdapterCenter {
             }
             group.enter()
             let channelAppId = Lamps.remoteConfig?.channelAppId(for: channel) ?? ""
-            initializer.initialize(config: config, channelAppId: channelAppId) { success, error in
+            let channelAppKey = Lamps.remoteConfig?.channelAppKey(for: channel) ?? ""
+            initializer.initialize(
+                config: config,
+                channelAppId: channelAppId,
+                channelAppKey: channelAppKey
+            ) { success, error in
                 if success {
                     LampsSDKLog.debug("sdk init ok: \(channel.name)", category: .startup)
                 } else {
@@ -77,6 +82,8 @@ public enum LampsSDKAdapterCenter {
             return config.initializeYlhEnabled
         case .noah:
             return config.initializeNoahEnabled
+        case .taku:
+            return config.initializeTakuEnabled
         }
     }
 }

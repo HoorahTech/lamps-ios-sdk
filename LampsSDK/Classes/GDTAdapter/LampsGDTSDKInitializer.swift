@@ -6,7 +6,13 @@ import Foundation
 import GDTMobSDK
 
 enum LampsGDTSDKInitializer: LampsSDKInitializing {
-    static func initialize(config: LampsSDKConfig, channelAppId: String, completion: @escaping (Bool, Error?) -> Void) {
+    static func initialize(
+        config: LampsSDKConfig,
+        channelAppId: String,
+        channelAppKey: String,
+        completion: @escaping (Bool, Error?) -> Void
+    ) {
+        _ = channelAppKey
         let appId = channelAppId.trimmingCharacters(in: .whitespacesAndNewlines)
         // channelList 未下发或 channelAppId 为空时跳过，避免二次 init。
         guard !appId.isEmpty else {

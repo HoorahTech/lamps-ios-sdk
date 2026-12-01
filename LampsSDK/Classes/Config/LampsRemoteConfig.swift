@@ -44,10 +44,18 @@ final class LampsRemoteConfig: NSObject {
     }
 
     func channelAppId(for channel: LampsRewardChannel) -> String {
-        let appId = channelList.first {
+        channelValue(for: channel) { $0.channelAppId }
+    }
+
+    func channelAppKey(for channel: LampsRewardChannel) -> String {
+        channelValue(for: channel) { $0.channelAppKey }
+    }
+
+    private func channelValue(for channel: LampsRewardChannel, _ pick: (LampsAdChannel) -> String) -> String {
+        let value = channelList.first {
             LampsRewardChannel.from(channelId: $0.channelId) == channel
-        }?.channelAppId ?? ""
-        return appId.trimmingCharacters(in: .whitespacesAndNewlines)
+        }.map(pick) ?? ""
+        return value.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 
@@ -58,7 +66,7 @@ final class LampsRewardAdSlot: NSObject {
     /// 类型：BD、PD
     var type: String = ""
     var channelName: String = ""
-    /// 厂商英文名：`CSJ` / `GDT` / `NOAH`。
+    /// 厂商英文名：`CSJ` / `GDT` / `NOAH` / `TAKU`。
     var channelId: String = ""
     /// 接口下发价格；创建 model 时先写入，SDK 回传价 > 0 时覆盖。
     var price: CGFloat = 0
@@ -94,16 +102,19 @@ final class LampsRewardAdSlot: NSObject {
 @objcMembers
 final class LampsAdChannel: NSObject {
     var channelName: String = ""
-    /// 厂商英文名：`CSJ` / `GDT` / `NOAH`。
+    /// 厂商英文名：`CSJ` / `GDT` / `NOAH` / `TAKU`。
     var channelId: String = ""
-    /// 对应广告 SDK 的 AppId / AppKey，用于初始化。
+    /// 对应广告 SDK 的 AppId。Taku 用它做 AppID。
     var channelAppId: String = ""
+    /// 对应广告 SDK 的 AppKey。Taku 初始化需要，其它渠道可空。
+    var channelAppKey: String = ""
 
     static func parse(from dict: [String: Any]) -> LampsAdChannel? {
         let channel = LampsAdChannel()
         channel.channelName = LampsJSONValue.stringValue(dict["channelName"])
         channel.channelId = LampsJSONValue.stringValue(dict["channelId"])
         channel.channelAppId = LampsJSONValue.stringValue(dict["channelAppId"])
+        channel.channelAppKey = LampsJSONValue.stringValue(dict["channelAppKey"])
         guard !channel.channelId.isEmpty else { return nil }
         return channel
     }
