@@ -127,10 +127,9 @@ private extension LampsTakuRewardAdapter {
     }
 
     static func ecpmFen(from info: [AnyHashable: Any]) -> CGFloat {
-        let raw = doubleValue(info[kATADDelegateExtraAdSourcePriceKey])
-            ?? doubleValue(info["adsource_price"])
-            ?? 0
-        guard raw > 0 else { return 0 }
+        guard let raw = yuanValue(info[kATADDelegateExtraAdSourcePriceKey])
+            ?? yuanValue(info["adsource_price"]),
+              raw > 0 else { return 0 }
         let currency = (
             stringValue(info[kATADDelegateExtraCurrencyKey])
                 ?? stringValue(info["currency"])
@@ -138,7 +137,9 @@ private extension LampsTakuRewardAdapter {
         ).uppercased()
         switch currency {
         case "", "CNY", "RMB":
-            return CGFloat(raw * 100)
+            // 用十进制乘 100。先转 Double 再乘会得到 740.4589020000001 这类打印值。
+            let fen = NSDecimalNumber(decimal: raw * 100).doubleValue
+            return CGFloat(fen)
         default:
             LampsSDKLog.debug(
                 "taku price skipped currency=\(currency) ecpm=\(raw)",
@@ -148,14 +149,18 @@ private extension LampsTakuRewardAdapter {
         }
     }
 
-    static func doubleValue(_ value: Any?) -> Double? {
-        if let number = value as? NSNumber {
-            return number.doubleValue
+    /// 按原始十进制解析。`Decimal(Double)` 会先吃进二进制误差，所以走字符串。
+    static func yuanValue(_ value: Any?) -> Decimal? {
+        let text: String?
+        if let raw = value as? String {
+            text = raw
+        } else if let number = value as? NSNumber {
+            text = number.stringValue
+        } else {
+            text = nil
         }
-        if let text = value as? String {
-            return Double(text)
-        }
-        return nil
+        guard let text else { return nil }
+        return Decimal(string: text, locale: Locale(identifier: "en_US_POSIX"))
     }
 
     static func stringValue(_ value: Any?) -> String? {
