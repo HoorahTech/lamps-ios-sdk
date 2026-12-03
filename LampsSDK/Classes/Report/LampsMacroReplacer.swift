@@ -60,8 +60,8 @@ enum LampsMacroReplacer {
         // 客户端 IP（配置接口返回的 clientIp）
         put(&info, "__IP__", Lamps.remoteConfig?.clientIp ?? "")
 
-        // 价格
-        if let price = firstString(ex, ad, key: "price") {
+        // 价格。按两位小数输出，避免 Double 的 stringValue 带出 8.949999999999999 这类尾巴。
+        if let price = priceString(ex, ad) {
             put(&info, "__PRICE__", price)
         }
 
@@ -187,6 +187,25 @@ enum LampsMacroReplacer {
     private static func put(_ info: inout [String: String], _ key: String, _ value: String?) {
         guard let value = value, !value.isEmpty else { return }
         info[key] = value
+    }
+
+    /// extra 优先于 adInfo，与 `firstString` 一致。能解析成数时固定两位小数。
+    private static func priceString(_ dicts: [AnyHashable: Any]...) -> String? {
+        for dict in dicts {
+            let value = dict["price"]
+            if let number = value as? NSNumber {
+                return String(format: "%.2f", number.doubleValue)
+            }
+            if let text = value as? String {
+                let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !trimmed.isEmpty else { continue }
+                if let number = Double(trimmed) {
+                    return String(format: "%.2f", number)
+                }
+                return trimmed
+            }
+        }
+        return nil
     }
 
     private static func firstString(_ dicts: [AnyHashable: Any]..., key: String) -> String? {
