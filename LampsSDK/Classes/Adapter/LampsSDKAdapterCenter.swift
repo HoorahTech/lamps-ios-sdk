@@ -84,6 +84,8 @@ public enum LampsSDKAdapterCenter {
             return config.initializeNoahEnabled
         case .taku:
             return config.initializeTakuEnabled
+        case .custom:
+            return false
         }
     }
 }

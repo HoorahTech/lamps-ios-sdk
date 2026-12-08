@@ -57,6 +57,15 @@ public final class Lamps: NSObject {
         pageType.name
     }
 
+    /// 注册自定义激励。配置下发 `channelId = CUSTOM` 时，与其它渠道一起并行加载和竞价。
+    ///
+    /// 请在激励开始前、主线程调用。重复注册覆盖上一次。每个 CUSTOM 代码位调用一次工厂。
+    /// 未注册时该代码位被跳过。SDK 不向工厂传入代码位或请求参数。
+    @objc(registerCustomRewardAdapter:)
+    public static func registerCustomRewardAdapter(_ factory: @escaping () -> LampsCustomRewardAdapting) {
+        LampsCustomRewardRegistry.register(factory)
+    }
+
     private static var storedConfig: LampsSDKConfig?
     private static var storedRemoteConfig: LampsRemoteConfig?
     private static var storedUserInfo: LampsUserInfo?
