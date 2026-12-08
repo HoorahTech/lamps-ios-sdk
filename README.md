@@ -98,6 +98,7 @@ import LampsSDK
 let config = LampsSDKConfig()
 config.appId = "your-app-id"
 config.debugLogEnabled = true
+config.userPortraits = ["sports", "game"]
 Lamps.start(config: config) { success, error in
     if !success {
         print(error?.localizedDescription ?? "")
@@ -112,6 +113,9 @@ user.userId = "123"
 user.nickname = "昵称"
 user.avatar = "https://example.com/avatar.png"
 Lamps.setUserInfo(user)
+
+// 画像变更后刷新。只更新内存，不立刻重拉配置。
+Lamps.refreshUserPortraits(["sports"])
 
 // 打开游戏中心。可不传页面，SDK 会取当前最上层 VC。
 // 有宿主导航则 push；要避开宿主导航栏时用 presentGameCenter。
@@ -204,7 +208,11 @@ ObjC：`[Lamps setBehaviorHandler:^(LampsBehavior *behavior) { ... }];`，传 `n
 
 测试环境请在 `LampsDevTools` 中切换；选择会写到本机，下次启动仍生效。宿主不要、也无法在 `LampsSDKConfig` 上设置环境。
 
-Query：`appid` / `version` / `idfa` / `os`。成功后 SDK 内部使用 `channelList`（广告 SDK AppId；Taku 另有 `channelAppKey`）、代码位、`token`、`cid`、`monitorLinks`，不向宿主开放。`data.cid` 是客户端 ID：有本地缓存时本次请求就会带上，否则等本次成功后再用于后续请求。IDFA 仅在宿主已获 ATT 授权时读取，SDK 不主动弹授权框。
+Query：`appid` / `version` / `idfa` / `os` / `userPortraits`。`userPortraits` 是用户画像，一个 query，值是 JSON 字符串数组，例如 `["sports","game"]`；未设置时为 `[]`。
+
+每次 `start` 都以本次传入的 `LampsSDKConfig.userPortraits` 为准。启动后在主线程调用 `Lamps.refreshUserPortraits`，只更新当前内存配置，不发起或取消 Config 请求；后续按现有规则触发的 Config 请求会使用更新后的值。启动前调用无效，请直接设置启动配置。
+
+成功后 SDK 内部使用 `channelList`（广告 SDK AppId；Taku 另有 `channelAppKey`）、代码位、`token`、`cid`、`monitorLinks`，不向宿主开放。`data.cid` 是客户端 ID：有本地缓存时本次请求就会带上，否则等本次成功后再用于后续请求。IDFA 仅在宿主已获 ATT 授权时读取，SDK 不主动弹授权框。
 
 SDK 自己发出的 HTTP 请求（配置、竞价、事件上报、监测、H5 `lamps.common.request`）都会在 Header 写入 `L-CID`，值为当前 `cid`，尚未下发时为空串。`L-UID` 只在请求 host 为 `www.lampsgame.com` 或 `lamps-api.hoorahgo.com`，且已通过 `setUserInfo` 传入用户 ID 时写入。其它域名不带 `L-UID`。用户 ID 为空或已 `clearUserInfo` 时，命中域名的请求会去掉 `L-UID`。
 

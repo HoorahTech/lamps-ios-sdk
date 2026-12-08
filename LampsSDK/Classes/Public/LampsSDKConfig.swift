@@ -15,6 +15,10 @@ public final class LampsSDKConfig: NSObject, NSCopying {
     public var dayNightMode: LampsDayNightMode = .day
     /// 是否打印 `[LampsSDK]` 调试日志。正式包请保持关闭。
     public var debugLogEnabled: Bool = false
+    /// 用户画像。Config 请求会带上这个字符串数组。默认空数组。
+    ///
+    /// `Lamps.start` 会拷贝配置，之后改这个属性不会生效。请改用 `Lamps.refreshUserPortraits`。
+    public var userPortraits: [String] = []
 
     // MARK: - 三方广告 SDK 初始化开关（由 Lamps 在 start 时写入各家 SDK）
 
@@ -41,6 +45,7 @@ public final class LampsSDKConfig: NSObject, NSCopying {
         config.appId = appId
         config.dayNightMode = dayNightMode
         config.debugLogEnabled = debugLogEnabled
+        config.userPortraits = userPortraits
         config.personalizedRecommendEnabled = personalizedRecommendEnabled
         config.shakeAdsEnabled = shakeAdsEnabled
         config.allowLocation = allowLocation

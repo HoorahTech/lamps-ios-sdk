@@ -17,7 +17,8 @@ enum LampsConfigService {
             URLQueryItem(name: "version", value: Lamps.sdkVersion),
             URLQueryItem(name: "idfa", value: LampsDeviceInfo.idfa),
             URLQueryItem(name: "idfv", value: LampsDeviceInfo.idfv),
-            URLQueryItem(name: "os", value: LampsDeviceInfo.os)
+            URLQueryItem(name: "os", value: LampsDeviceInfo.os),
+            URLQueryItem(name: "userPortraits", value: userPortraitsQueryValue(config.userPortraits))
         ]
         guard let url = components.url else {
             completion(.failure(LampsSDKError.configURLError("配置接口 URL 组装失败").nsError))
@@ -67,5 +68,15 @@ enum LampsConfigService {
                 completion(.failure(LampsSDKError.configFetchError("配置 JSON 解析失败: \(error.localizedDescription)").nsError))
             }
         }.resume()
+    }
+
+    /// 一个 query 值，JSON 字符串数组。空数组为 `[]`。
+    private static func userPortraitsQueryValue(_ portraits: [String]) -> String {
+        guard JSONSerialization.isValidJSONObject(portraits),
+              let data = try? JSONSerialization.data(withJSONObject: portraits, options: []),
+              let text = String(data: data, encoding: .utf8) else {
+            return "[]"
+        }
+        return text
     }
 }

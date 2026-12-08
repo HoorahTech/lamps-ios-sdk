@@ -121,6 +121,16 @@ public final class Lamps: NSObject {
         storedConfig
     }
 
+    /// 更新当前配置中的用户画像。请在 `start` 后、主线程调用；启动前调用无效。
+    ///
+    /// 只更新内存，不发起或取消 Config 请求。之后发出的 Config 请求使用当前值；再次 `start` 时以新传入的配置为准。
+    @objc(refreshUserPortraits:)
+    public static func refreshUserPortraits(_ portraits: [String]) {
+        guard let config = storedConfig else { return }
+        config.userPortraits = portraits
+        LampsSDKLog.debug("refresh user portraits count=\(portraits.count)")
+    }
+
     /// 传入当前登录用户。可重复调用覆盖。SDK 会拷贝一份，之后修改原对象不会生效。
     ///
     /// 只保存在内存中。`bridgeReady` 用 `userId` / `nickname` / `avatar` 回传 `uid` / `nickname` / `avatar`。
@@ -410,6 +420,7 @@ public final class Lamps: NSObject {
         initYlh: \(config?.initializeYlhEnabled ?? true)
         initNoah: \(config?.initializeNoahEnabled ?? true)
         initTaku: \(config?.initializeTakuEnabled ?? true)
+        userPortraits: \(config?.userPortraits.count ?? 0)
         """
     }
 
