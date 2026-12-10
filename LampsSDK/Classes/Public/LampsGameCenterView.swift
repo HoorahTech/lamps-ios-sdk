@@ -17,10 +17,9 @@ public final class LampsGameCenterView: UIView {
         translatesAutoresizingMaskIntoConstraints = false
         backgroundColor = .clear
         addSubview(webView)
+        webView.installWidthLayout(in: self)
         NSLayoutConstraint.activate([
             webView.topAnchor.constraint(equalTo: topAnchor),
-            webView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: trailingAnchor),
             webView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
@@ -28,6 +27,16 @@ public final class LampsGameCenterView: UIView {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        webView.widthLayout?.updateLayout()
+    }
+
+    public override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        setNeedsLayout()
     }
 
     /// 更新日夜间，并 Native → H5 派发 `lamps.common.onnightmodechange`。

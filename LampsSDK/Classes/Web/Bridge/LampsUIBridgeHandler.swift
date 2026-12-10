@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 import UIKit
 
 /// UI 相关 Bridge：关闭 H5 页、状态栏等。
@@ -7,7 +8,7 @@ final class LampsUIBridgeHandler: NSObject, LampsBridgeHandler {
     weak var bridge: LampsBridge?
 
     var supportedMethods: [String] {
-        [Method.pageClose, Method.statusBar]
+        [Method.pageClose, Method.statusBar, Method.webViewWidthLimit]
     }
 
     func handle(
@@ -19,6 +20,8 @@ final class LampsUIBridgeHandler: NSObject, LampsBridgeHandler {
         switch method {
         case Method.pageClose:
             closePage(success: success, error: error)
+        case Method.webViewWidthLimit:
+            applyWebViewWidthLimit(data: data, success: success, error: error)
         case Method.statusBar:
             applyStatusBar(data: data, success: success, error: error)
         default:
@@ -29,6 +32,7 @@ final class LampsUIBridgeHandler: NSObject, LampsBridgeHandler {
 
 private extension LampsUIBridgeHandler {
     enum Method {
+        static let webViewWidthLimit = "lamps.ui.setWebViewWidthLimit"
         static let pageClose = "lamps.ui.pageclose"
         static let statusBar = "lamps.common.statusBar"
     }
@@ -38,6 +42,33 @@ private extension LampsUIBridgeHandler {
         static let immersive = "statusBarImmersive"
         static let backgroundColor = "backgroundColor"
         static let fontStyle = "statusBarFontStyle"
+    }
+
+    func applyWebViewWidthLimit(
+        data: [AnyHashable: Any],
+        success: LampsBridgeToH5Callback?,
+        error: LampsBridgeToH5Callback?
+    ) {
+        // JSON true/false 与 0/1 均可桥接为 NSNumber，必须校验 CFBoolean 类型。
+        guard let value = data["enabled"] as? NSNumber,
+              CFGetTypeID(value) == CFBooleanGetTypeID() else {
+            error?(["success": false, "msg": "enabled 必须为 boolean"])
+            return
+        }
+        let enabled = value.boolValue
+        let apply = { [weak self] in
+            guard let layout = self?.bridge?.webView?.widthLayout else {
+                error?(["success": false, "msg": "找不到 WebView 布局容器"])
+                return
+            }
+            layout.setEnabled(enabled)
+            success?(["msg": "success"])
+        }
+        if Thread.isMainThread {
+            apply()
+        } else {
+            DispatchQueue.main.async(execute: apply)
+        }
     }
 
     func applyStatusBar(

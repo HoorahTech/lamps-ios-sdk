@@ -110,12 +110,11 @@ public class LampsWebViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = statusBarBackgroundColor
         view.addSubview(webView)
+        webView.installWidthLayout(in: view)
         let top = makeWebViewTopConstraint()
         webViewTopConstraint = top
         NSLayoutConstraint.activate([
             top,
-            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
         if let htmlString = htmlString {
@@ -124,6 +123,16 @@ public class LampsWebViewController: UIViewController {
             webView.load(urlString: urlString)
         }
         behaviorVisit?.pageDidOpen()
+    }
+
+    public override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        webView.widthLayout?.updateLayout()
+    }
+
+    public override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        view.setNeedsLayout()
     }
 
     public override func viewWillAppear(_ animated: Bool) {

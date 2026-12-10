@@ -18,6 +18,13 @@ final class LampsWebView: WKWebView {
     /// 内嵌游戏中心不回传自身行为，但从这里打开的游戏要带上这张表。
     var behaviorTrackParams: [String: String] = [:]
     private let loadGuard = LampsWebLoadGuard()
+    /// 跟随本 WebView 存活，刷新或文档导航不重置。
+    private(set) var widthLayout: LampsWebWidthLayout?
+
+    func installWidthLayout(in container: UIView) {
+        precondition(widthLayout == nil, "Width layout must only be installed once")
+        widthLayout = LampsWebWidthLayout(webView: self, container: container)
+    }
 
     init(displayMode: String = "", dayNightMode: LampsDayNightMode? = nil, hideTitle: Bool = false) {
         self.displayMode = displayMode
@@ -72,6 +79,11 @@ final class LampsWebView: WKWebView {
     override func didMoveToSuperview() {
         super.didMoveToSuperview()
         loadGuard.webViewDidMoveToSuperview()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        widthLayout?.updateLayout()
     }
 
     static func makeURL(from string: String) -> URL? {

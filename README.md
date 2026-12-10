@@ -82,7 +82,7 @@ use_binary = true   # true=Binary 下 xcframework；false=Classes 源码
 
 切换后宿主需重新 `pod install`。二进制模式下宿主仍建议加 `-ObjC`（Adapter `+load`）。
 
-本地 Demo：
+本地 Demo 最低支持 iOS 15，以满足 Xcode 27.2 的构建要求；此限制仅用于示例工程及其 Pods，不改变 LampsSDK 的最低系统版本。修改 Podfile 后重新运行 `pod install`，再打开 workspace：
 
 ```bash
 cd Example
@@ -318,6 +318,7 @@ window.webkit.messageHandlers.chatMessage.postMessage({
 - `lamps.common.bridgeReady`
 - `lamps.ui.pageclose`
 - `lamps.common.statusBar`
+- `lamps.ui.setWebViewWidthLimit`
 - `lamps.ad.showRewardedVideo`
 - `lamps.common.request`
 - `lamps.common.track`
@@ -454,6 +455,30 @@ webView.closeHandler = { /* 关闭页面 */ }
 ```
 
 成功 `{ "msg": "success" }`；找不到可关闭容器走 error 回调。
+
+### WebView 可选限宽（Duo）
+
+H5 调用 `lamps.ui.setWebViewWidthLimit` 设置当前 WebView 的限宽开关。SDK 自行识别环境，宿主无需接入 Duo 库。
+
+```js
+window.webkit.messageHandlers.chatMessage.postMessage({
+  method: 'lamps.ui.setWebViewWidthLimit',
+  data: { enabled: true },
+  id: 'width_limit_1'
+})
+```
+
+- `enabled` 必填，仅接受 JSON boolean；`false` 关闭，`true` 开启。缺失、数字或字符串返回 `{ "success": false, "msg": "enabled 必须为 boolean" }`，保留原值。
+- 默认关闭，填满原有内容区域。开启后，仅在确认 Duo 内屏且**所属窗口宽大于高**时生效：宽度为 `min(原内容容器宽度, 所属窗口宽度 × 0.57)`，在容器内水平居中。内屏竖向、外屏、普通设备、iOS 27.1 以下或环境未知均保持全宽。
+- 成功回调 `{ "msg": "success" }` 表示开关已保存；不代表当前姿态触发了限宽，也不代表网页已完成重排。回调沿用本 SDK 现有 `id` 协议。
+- 设置仅影响当前容器，刷新、游戏重新开始、SPA 路由及同 WebView 的文档跳转均保留；关闭容器后重新创建默认关闭。进入其他独立游戏页不会继承。
+- 支持独立/内嵌游戏中心、游戏页及普通活动页。游戏的更多/关闭菜单仍在整页范围拖拽、吸边；原生失败页随 WebView 区域布局。
+- 尺寸与环境变化只调整约束，不重建或重新加载网页，也不派发自定义 resize bridge。H5 按浏览器正常 viewport 变化处理布局。
+- 顶部、底部及状态栏沉浸式规则保持现有行为；内嵌模式由宿主负责容器外安全区，SDK 不重复扣除。
+
+SDK 在容器布局或挂窗时，通过 `container.window` 查询 iOS 27.1+ 的 `.division` 保留区域（包括 inactive 区域，覆盖设备铺平的情况）。未挂窗或系统未返回区域时保持全宽，等下次布局重算；不创建探测视图，也不按机型尺寸猜测。SDK 不依赖 HPUI/HPPublicBase，Duo 检测需使用包含该 API 的 Swift 6.4+ 工具链构建；旧编译器构建时仍接受开关但保持全宽，运行最低版本仍为 iOS 12。
+
+本地验证：打开 `LampsSDK-Example`，点 Demo 首页右上角「限宽测试」。测试页显示 Bridge 回包和 H5 viewport 宽度；在外屏或内屏竖向开启后，不重新发消息，切到内屏横向观察宽度变化。
 
 ### 状态栏 Bridge
 
