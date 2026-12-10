@@ -2,34 +2,48 @@ import UIKit
 import LampsSDK
 
 @objc(LAMPSSDKViewController)
-final class LAMPSSDKViewController: UIViewController {
+final class LAMPSSDKViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     private static let demoGameId = "10001"
 
-    private lazy var stackView: UIStackView = {
-        let stack = UIStackView(arrangedSubviews: [
-            makeButton(title: "打开游戏中心", action: #selector(openGameCenter)),
-            makeButton(title: "打开单个游戏", action: #selector(openGame)),
-            makeButton(title: "makeGameCenterView 测试", action: #selector(openGameCenterEmbed)),
-            makeButton(title: "模拟 Custom Adapter", action: #selector(openMockCustomReward)),
-            makeButton(title: "调试工具", action: #selector(openDevTools))
+    private struct Item {
+        let title: String
+        let action: Selector
+    }
+
+    private struct Section {
+        let title: String
+        let items: [Item]
+    }
+
+    private let sections: [Section] = [
+        Section(title: "功能", items: [
+            Item(title: "打开游戏中心", action: #selector(openGameCenter)),
+            Item(title: "打开单个游戏", action: #selector(openGame))
+        ]),
+        Section(title: "调试", items: [
+            Item(title: "makeGameCenterView 测试", action: #selector(openGameCenterEmbed)),
+            Item(title: "模拟 Custom Adapter", action: #selector(openMockCustomReward)),
+            Item(title: "Bridge 测试", action: #selector(openBridgeTest)),
+            Item(title: "调试工具", action: #selector(openDevTools))
         ])
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.axis = .vertical
-        stack.spacing = 16
-        stack.distribution = .fillEqually
-        return stack
+    ]
+
+    private lazy var tableView: UITableView = {
+        let tableView = UITableView(frame: .zero, style: .insetGrouped)
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.rowHeight = 52
+        tableView.backgroundColor = UIColor(red: 0.95, green: 0.95, blue: 0.96, alpha: 1)
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "item")
+        return tableView
     }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Lamps Demo"
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "限宽测试",
-            style: .plain,
-            target: self,
-            action: #selector(openWebWidthTest)
-        )
         if #available(iOS 13.0, *) {
+            overrideUserInterfaceStyle = .light
             let appearance = UINavigationBarAppearance()
             appearance.configureWithOpaqueBackground()
             appearance.backgroundColor = .white
@@ -44,13 +58,13 @@ final class LAMPSSDKViewController: UIViewController {
                 .foregroundColor: UIColor.black
             ]
         }
-        view.backgroundColor = .white
-        view.addSubview(stackView)
+        view.backgroundColor = UIColor(red: 0.95, green: 0.95, blue: 0.96, alpha: 1)
+        view.addSubview(tableView)
         NSLayoutConstraint.activate([
-            stackView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            stackView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 80),
-            stackView.widthAnchor.constraint(equalToConstant: 320),
-            stackView.heightAnchor.constraint(equalToConstant: 480)
+            tableView.topAnchor.constraint(equalTo: view.topAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
 
@@ -61,14 +75,32 @@ final class LAMPSSDKViewController: UIViewController {
         return .default
     }
 
-    private func makeButton(title: String, action: Selector) -> UIButton {
-        let button = UIButton(type: .system)
-        button.setTitle(title, for: .normal)
-        button.titleLabel?.font = .systemFont(ofSize: 16)
-        button.backgroundColor = UIColor(red: 0.95, green: 0.95, blue: 0.96, alpha: 1)
-        button.layer.cornerRadius = 8
-        button.addTarget(self, action: action, for: .touchUpInside)
-        return button
+    func numberOfSections(in tableView: UITableView) -> Int {
+        sections.count
+    }
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        sections[section].items.count
+    }
+
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        sections[section].title
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "item", for: indexPath)
+        let item = sections[indexPath.section].items[indexPath.row]
+        cell.textLabel?.text = item.title
+        cell.textLabel?.font = .systemFont(ofSize: 16)
+        cell.textLabel?.textColor = .black
+        cell.accessoryType = .disclosureIndicator
+        cell.backgroundColor = .white
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        perform(sections[indexPath.section].items[indexPath.row].action)
     }
 
     @objc private func openGameCenter() {
@@ -95,8 +127,48 @@ final class LAMPSSDKViewController: UIViewController {
         navigationController?.pushViewController(LAMPSSDKMockCustomRewardDebugViewController(), animated: true)
     }
 
+    @objc private func openBridgeTest() {
+        navigationController?.pushViewController(LAMPSSDKBridgeTestViewController(), animated: true)
+    }
+
     @objc private func openDevTools() {
         LampsDevTools.push(from: self)
+    }
+}
+
+/// Bridge 调试列表。单项测试页从这里进入。
+final class LAMPSSDKBridgeTestViewController: UIViewController {
+    private lazy var stackView: UIStackView = {
+        let stack = UIStackView(arrangedSubviews: [
+            makeButton(title: "限宽测试", action: #selector(openWebWidthTest))
+        ])
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        stack.axis = .vertical
+        stack.spacing = 16
+        return stack
+    }()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Bridge 测试"
+        view.backgroundColor = .white
+        view.addSubview(stackView)
+        NSLayoutConstraint.activate([
+            stackView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            stackView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 80),
+            stackView.widthAnchor.constraint(equalToConstant: 320)
+        ])
+    }
+
+    private func makeButton(title: String, action: Selector) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 16)
+        button.backgroundColor = UIColor(red: 0.95, green: 0.95, blue: 0.96, alpha: 1)
+        button.layer.cornerRadius = 8
+        button.addTarget(self, action: action, for: .touchUpInside)
+        button.heightAnchor.constraint(equalToConstant: 56).isActive = true
+        return button
     }
 
     @objc private func openWebWidthTest() {
@@ -119,7 +191,7 @@ final class LAMPSSDKViewController: UIViewController {
               <button onclick="setWidthLimit(true)">开启限宽</button>
               <button onclick="setWidthLimit(false)">关闭限宽</button>
               <button onclick="setWidthLimit(1)">测试非法参数</button>
-              <button onclick="post('lamps.ui.pageclose', {})">返回 Demo</button>
+              <button onclick="post('lamps.ui.pageclose', {})">返回</button>
               <p id="width"></p>
               <pre id="result">还没有回包</pre>
               <script>
