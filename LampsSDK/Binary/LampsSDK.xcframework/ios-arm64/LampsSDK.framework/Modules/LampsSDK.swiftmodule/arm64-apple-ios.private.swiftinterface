@@ -1,10 +1,11 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
-// swift-module-flags: -target arm64-apple-ios12.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name LampsSDK
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name LampsSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import AdSupport
 import AppTrackingTransparency
 import CommonCrypto
+import CoreFoundation
 import CoreGraphics
 import CoreTelephony
 import Darwin
@@ -18,270 +19,247 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import zlib
-public typealias LampsStartCompletion = (Swift.Bool, (any Swift.Error)?) -> Swift.Void
-public typealias LampsShowGameCenterCompletion = (Swift.Bool, (any Swift.Error)?) -> Swift.Void
-@objc @_inheritsConvenienceInitializers @objcMembers final public class Lamps : ObjectiveC.NSObject {
-  @objc public static let sdkVersion: Swift.String
-  @objc public static let alipayURLScheme: Swift.String
-  @objc public static var trackHandler: LampsSDK.LampsTrackHandler?
-  @nonobjc public static var behaviorHandler: LampsSDK.LampsBehaviorHandler?
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(setBehaviorHandler:) public static func setBehaviorHandler(_ handler: ((LampsSDK.LampsBehavior) -> Swift.Void)?)
-  #endif
-  @objc(behaviorNameForEvent:) public static func behaviorName(for event: LampsSDK.LampsBehaviorEvent) -> Swift.String
-  @objc(behaviorPageTypeNameForPageType:) public static func behaviorPageTypeName(for pageType: LampsSDK.LampsBehaviorPageType) -> Swift.String
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(startWithConfig:completion:) public static func start(config: LampsSDK.LampsSDKConfig, completion: LampsSDK.LampsStartCompletion? = nil)
-  #endif
-  @objc public static var isStarted: Swift.Bool {
+public typealias LampsStartCompletion = (Swift::Bool, (any Swift::Error)?) -> Swift::Void
+public typealias LampsShowGameCenterCompletion = (Swift::Bool, (any Swift::Error)?) -> Swift::Void
+@objc @_inheritsConvenienceInitializers @objcMembers final public class Lamps : ObjectiveC::NSObject {
+  @objc public static let sdkVersion: Swift::String
+  @objc public static let alipayURLScheme: Swift::String
+  @objc public static var trackHandler: LampsSDK::LampsTrackHandler?
+  @nonobjc public static var behaviorHandler: LampsSDK::LampsBehaviorHandler?
+  @objc(setBehaviorHandler:) public static func setBehaviorHandler(_ handler: ((LampsSDK::LampsBehavior) -> Swift::Void)?)
+  @objc(behaviorNameForEvent:) public static func behaviorName(for event: LampsSDK::LampsBehaviorEvent) -> Swift::String
+  @objc(behaviorPageTypeNameForPageType:) public static func behaviorPageTypeName(for pageType: LampsSDK::LampsBehaviorPageType) -> Swift::String
+  @objc(registerCustomRewardAdapter:) public static func registerCustomRewardAdapter(_ factory: @escaping () -> any LampsSDK::LampsCustomRewardAdapting)
+  @objc(startWithConfig:completion:) public static func start(config: LampsSDK::LampsSDKConfig, completion: LampsSDK::LampsStartCompletion? = nil)
+  @objc public static var isStarted: Swift::Bool {
     @objc get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc public static var config: LampsSDK.LampsSDKConfig? {
+  @objc public static var config: LampsSDK::LampsSDKConfig? {
     @objc get
   }
-  #endif
-  @objc(setUserInfo:) public static func setUserInfo(_ userInfo: LampsSDK.LampsUserInfo)
+  @objc(refreshUserPortraits:) public static func refreshUserPortraits(_ portraits: [Swift::String])
+  @objc(setUserInfo:) public static func setUserInfo(_ userInfo: LampsSDK::LampsUserInfo)
   @objc(clearUserInfo) public static func clearUserInfo()
   @discardableResult
-  @objc(handleOpenURL:) public static func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(showGameCenterFromViewController:config:completion:) public static func showGameCenter(from viewController: UIKit.UIViewController? = nil, config: LampsSDK.LampsGameCenterConfig? = nil, completion: LampsSDK.LampsShowGameCenterCompletion? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(presentGameCenterFromViewController:config:completion:) public static func presentGameCenter(from viewController: UIKit.UIViewController? = nil, config: LampsSDK.LampsGameCenterConfig? = nil, completion: LampsSDK.LampsShowGameCenterCompletion? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(showGameWithGameId:fromViewController:config:completion:) public static func showGame(gameId: Swift.String, from viewController: UIKit.UIViewController? = nil, config: LampsSDK.LampsGameConfig? = nil, completion: LampsSDK.LampsShowGameCenterCompletion? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(presentGameWithGameId:fromViewController:config:completion:) public static func presentGame(gameId: Swift.String, from viewController: UIKit.UIViewController? = nil, config: LampsSDK.LampsGameConfig? = nil, completion: LampsSDK.LampsShowGameCenterCompletion? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc(makeGameCenterViewWithConfig:) public static func makeGameCenterView(config: LampsSDK.LampsGameCenterConfig? = nil) -> LampsSDK.LampsGameCenterView?
-  #endif
-  @_spi(LampsDevTools) @nonobjc public static var debugEnvironment: LampsSDK.LampsSDKEnvironment {
+  @objc(handleOpenURL:) public static func handleOpenURL(_ url: Foundation::URL) -> Swift::Bool
+  @objc(showGameCenterFromViewController:config:completion:) public static func showGameCenter(from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameCenterConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
+  @objc(presentGameCenterFromViewController:config:completion:) public static func presentGameCenter(from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameCenterConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
+  @objc(showGameWithGameId:fromViewController:config:completion:) public static func showGame(gameId: Swift::String, from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
+  @objc(presentGameWithGameId:fromViewController:config:completion:) public static func presentGame(gameId: Swift::String, from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
+  @objc(makeGameCenterViewWithConfig:) public static func makeGameCenterView(config: LampsSDK::LampsGameCenterConfig? = nil) -> LampsSDK::LampsGameCenterView?
+  @_spi(LampsDevTools) @nonobjc public static var debugEnvironment: LampsSDK::LampsSDKEnvironment {
     @_spi(LampsDevTools) get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsDevTools) @nonobjc public static func debugSwitchEnvironment(_ environment: LampsSDK.LampsSDKEnvironment, completion: LampsSDK.LampsStartCompletion? = nil)
-  #endif
-  @_spi(LampsDevTools) @nonobjc public static func debugClearConfigCache() -> Swift.Bool
-  @_spi(LampsDevTools) @nonobjc public static var debugStatusText: Swift.String {
+  @_spi(LampsDevTools) @nonobjc public static func debugSwitchEnvironment(_ environment: LampsSDK::LampsSDKEnvironment, completion: LampsSDK::LampsStartCompletion? = nil)
+  @_spi(LampsDevTools) @nonobjc public static func debugClearConfigCache() -> Swift::Bool
+  @_spi(LampsDevTools) @nonobjc public static var debugStatusText: Swift::String {
     @_spi(LampsDevTools) get
   }
-  @_spi(LampsDevTools) @nonobjc public static var debugBasicStatusText: Swift.String {
+  @_spi(LampsDevTools) @nonobjc public static var debugBasicStatusText: Swift::String {
     @_spi(LampsDevTools) get
   }
-  @_spi(LampsDevTools) @nonobjc public static var debugConfigStatusText: Swift.String {
+  @_spi(LampsDevTools) @nonobjc public static var debugConfigStatusText: Swift::String {
     @_spi(LampsDevTools) get
   }
   @objc override dynamic public init()
   @objc deinit
 }
 @_spi(LampsAdapter) public struct LampsAlipayPayOutcome {
-  @_spi(LampsAdapter) public var resultStatus: Swift.String
-  @_spi(LampsAdapter) public var result: Swift.String
-  @_spi(LampsAdapter) public var memo: Swift.String
-  @_spi(LampsAdapter) public var message: Swift.String
-  @_spi(LampsAdapter) public init(resultStatus: Swift.String, result: Swift.String, memo: Swift.String, message: Swift.String)
+  @_spi(LampsAdapter) public var resultStatus: Swift::String
+  @_spi(LampsAdapter) public var result: Swift::String
+  @_spi(LampsAdapter) public var memo: Swift::String
+  @_spi(LampsAdapter) public var message: Swift::String
+  @_spi(LampsAdapter) public init(resultStatus: Swift::String, result: Swift::String, memo: Swift::String, message: Swift::String)
 }
 @_spi(LampsAdapter) public protocol LampsAlipayPaying : AnyObject {
-  @_spi(LampsAdapter) func pay(order: Swift.String, scheme: Swift.String, completion: @escaping (LampsSDK.LampsAlipayPayOutcome) -> Swift.Void) -> Swift.Bool
-  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
+  @_spi(LampsAdapter) func pay(order: Swift::String, scheme: Swift::String, completion: @escaping (LampsSDK::LampsAlipayPayOutcome) -> Swift::Void) -> Swift::Bool
+  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation::URL) -> Swift::Bool
 }
 @_spi(LampsAdapter) public enum LampsAlipayPay {
-  @_spi(LampsAdapter) public static func register(_ payer: any LampsSDK.LampsAlipayPaying)
+  @_spi(LampsAdapter) public static func register(_ payer: any LampsSDK::LampsAlipayPaying)
 }
-@objc public enum LampsBehaviorEvent : Swift.Int {
+@objc public enum LampsBehaviorEvent : Swift::Int {
   case openPage
   case exitPage
-  public var name: Swift.String {
+  public var name: Swift::String {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc public enum LampsBehaviorPageType : Swift.Int {
+@objc public enum LampsBehaviorPageType : Swift::Int {
   case gameCenter
   case game
-  public var name: Swift.String {
+  public var name: Swift::String {
     get
   }
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc @_hasMissingDesignatedInitializers @objcMembers final public class LampsBehavior : ObjectiveC.NSObject {
-  @objc final public let event: LampsSDK.LampsBehaviorEvent
-  @objc final public let pageType: LampsSDK.LampsBehaviorPageType
-  @objc final public let data: [Swift.String : Any]
-  @objc final public let trackParams: [Swift.String : Swift.String]
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class LampsBehavior : ObjectiveC::NSObject {
+  @objc final public let event: LampsSDK::LampsBehaviorEvent
+  @objc final public let pageType: LampsSDK::LampsBehaviorPageType
+  @objc final public let data: [Swift::String : Any]
+  @objc final public let trackParams: [Swift::String : Swift::String]
   @objc deinit
 }
-public typealias LampsBehaviorHandler = (LampsSDK.LampsBehavior) -> Swift.Void
-@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsGameCenterConfig : ObjectiveC.NSObject {
-  @objc final public var dayNightMode: LampsSDK.LampsDayNightMode
-  @objc final public var hideTitle: Swift.Bool
-  @objc final public var urlQuery: [Swift.String : Swift.String]
-  @objc final public var trackParams: [Swift.String : Swift.String]
+public typealias LampsBehaviorHandler = (LampsSDK::LampsBehavior) -> Swift::Void
+@objc public protocol LampsCustomRewardAdapting : ObjectiveC::NSObjectProtocol {
+  @objc weak var delegate: (any LampsSDK::LampsCustomRewardDelegate)? { get set }
+  @objc func load()
+  @objc func show(from viewController: UIKit::UIViewController?)
+  @objc optional func notifyAuctionWin(secondPrice: CoreFoundation::CGFloat)
+  @objc optional func notifyAuctionLoss(winnerPrice: CoreFoundation::CGFloat)
+}
+@objc public protocol LampsCustomRewardDelegate : ObjectiveC::NSObjectProtocol {
+  @objc func customRewardDidFinishLoad(success: Swift::Bool, price: CoreFoundation::CGFloat, error: (any Swift::Error)?)
+  @objc func customRewardDidShow()
+  @objc func customRewardDidFailToShow(_ error: (any Swift::Error)?)
+  @objc func customRewardDidReceiveReward()
+  @objc func customRewardDidClose(hasRewarded: Swift::Bool)
+  @objc func customRewardDidClick()
+}
+@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsGameCenterConfig : ObjectiveC::NSObject {
+  @objc final public var dayNightMode: LampsSDK::LampsDayNightMode
+  @objc final public var hideTitle: Swift::Bool
+  @objc final public var urlQuery: [Swift::String : Swift::String]
+  @objc final public var trackParams: [Swift::String : Swift::String]
   @objc override dynamic public init()
-  @objc convenience public init(dayNightMode: LampsSDK.LampsDayNightMode)
+  @objc convenience public init(dayNightMode: LampsSDK::LampsDayNightMode)
   @objc deinit
 }
-@objc @_hasMissingDesignatedInitializers @objcMembers @_Concurrency.MainActor @preconcurrency final public class LampsGameCenterView : UIKit.UIView {
-  @objc @_Concurrency.MainActor @preconcurrency final public var dayNightMode: LampsSDK.LampsDayNightMode {
+@objc @_hasMissingDesignatedInitializers @objcMembers @_Concurrency::MainActor @preconcurrency final public class LampsGameCenterView : UIKit::UIView {
+  @objc @_Concurrency::MainActor @preconcurrency final public var dayNightMode: LampsSDK::LampsDayNightMode {
     get
   }
-  @objc(updateDayNightMode:) @_Concurrency.MainActor @preconcurrency final public func updateDayNightMode(_ mode: LampsSDK.LampsDayNightMode)
+  @_Concurrency::MainActor @preconcurrency @objc override final public func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override final public func safeAreaInsetsDidChange()
+  @objc(updateDayNightMode:) @_Concurrency::MainActor @preconcurrency final public func updateDayNightMode(_ mode: LampsSDK::LampsDayNightMode)
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsGameConfig : ObjectiveC.NSObject {
-  @objc final public var urlQuery: [Swift.String : Swift.String]
-  @objc final public var trackParams: [Swift.String : Swift.String]
+@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsGameConfig : ObjectiveC::NSObject {
+  @objc final public var urlQuery: [Swift::String : Swift::String]
+  @objc final public var trackParams: [Swift::String : Swift::String]
   @objc override dynamic public init()
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @objcMembers @_Concurrency.MainActor @preconcurrency final public class LampsGameWebViewController : LampsSDK.LampsWebViewController {
-  @_Concurrency.MainActor @preconcurrency @objc override final public func viewDidLoad()
-  @_Concurrency.MainActor @preconcurrency @objc override final public func viewDidAppear(_ animated: Swift.Bool)
-  @_Concurrency.MainActor @preconcurrency @objc override final public func viewDidLayoutSubviews()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_Concurrency.MainActor @preconcurrency @objc override public init(urlString: Swift.String, htmlString: Swift.String?)
-  #endif
+@objc @_inheritsConvenienceInitializers @objcMembers @_Concurrency::MainActor @preconcurrency final public class LampsGameWebViewController : LampsSDK::LampsWebViewController {
+  @_Concurrency::MainActor @preconcurrency @objc override final public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override final public func viewDidAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override final public func viewDidLayoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override public init(urlString: Swift::String, htmlString: Swift::String?)
   @objc deinit
 }
 @_spi(LampsAdapter) public protocol LampsRewardAdapting : AnyObject {
-  @_spi(LampsAdapter) var model: LampsSDK.LampsRewardAdModel { get }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) var delegate: (any LampsSDK.LampsRewardAdapterDelegate)? { get set }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) func load(from viewController: UIKit.UIViewController?)
-  #endif
+  @_spi(LampsAdapter) var model: LampsSDK::LampsRewardAdModel { get }
+  @_spi(LampsAdapter) var delegate: (any LampsSDK::LampsRewardAdapterDelegate)? { get set }
+  @_spi(LampsAdapter) func load(from viewController: UIKit::UIViewController?)
   @_spi(LampsAdapter) func show()
-  @_spi(LampsAdapter) func notifyAuctionWin(secondPrice: CoreFoundation.CGFloat)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) func notifyAuctionLoss(winnerPrice: CoreFoundation.CGFloat, winner: LampsSDK.LampsRewardAdModel?)
-  #endif
+  @_spi(LampsAdapter) func notifyAuctionWin(secondPrice: CoreFoundation::CGFloat)
+  @_spi(LampsAdapter) func notifyAuctionLoss(winnerPrice: CoreFoundation::CGFloat, winner: LampsSDK::LampsRewardAdModel?)
 }
 @_spi(LampsAdapter) public protocol LampsRewardAdapterDelegate : AnyObject {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) func rewardAdapter(_ adapter: any LampsSDK.LampsRewardAdapting, didFinishLoad success: Swift.Bool, error: (any Swift.Error)?)
-  #endif
-  @_spi(LampsAdapter) func rewardAdapterDidShow(_ adapter: any LampsSDK.LampsRewardAdapting)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) func rewardAdapter(_ adapter: any LampsSDK.LampsRewardAdapting, didFailToShow error: (any Swift.Error)?)
-  #endif
-  @_spi(LampsAdapter) func rewardAdapterDidReceiveReward(_ adapter: any LampsSDK.LampsRewardAdapting)
-  @_spi(LampsAdapter) func rewardAdapterDidClose(_ adapter: any LampsSDK.LampsRewardAdapting, hasRewarded: Swift.Bool)
-  @_spi(LampsAdapter) func rewardAdapterDidClick(_ adapter: any LampsSDK.LampsRewardAdapting)
+  @_spi(LampsAdapter) func rewardAdapter(_ adapter: any LampsSDK::LampsRewardAdapting, didFinishLoad success: Swift::Bool, error: (any Swift::Error)?)
+  @_spi(LampsAdapter) func rewardAdapterDidShow(_ adapter: any LampsSDK::LampsRewardAdapting)
+  @_spi(LampsAdapter) func rewardAdapter(_ adapter: any LampsSDK::LampsRewardAdapting, didFailToShow error: (any Swift::Error)?)
+  @_spi(LampsAdapter) func rewardAdapterDidReceiveReward(_ adapter: any LampsSDK::LampsRewardAdapting)
+  @_spi(LampsAdapter) func rewardAdapterDidClose(_ adapter: any LampsSDK::LampsRewardAdapting, hasRewarded: Swift::Bool)
+  @_spi(LampsAdapter) func rewardAdapterDidClick(_ adapter: any LampsSDK::LampsRewardAdapting)
 }
-@_spi(LampsAdapter) public enum LampsRewardChannel : Swift.Int {
+@_spi(LampsAdapter) public enum LampsRewardChannel : Swift::Int {
   @_spi(LampsAdapter) case csj
   @_spi(LampsAdapter) case gdt
   @_spi(LampsAdapter) case noah
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) public init?(rawValue: Swift.Int)
-  #endif
-  @_spi(LampsAdapter) public typealias RawValue = Swift.Int
-  @_spi(LampsAdapter) public var rawValue: Swift.Int {
+  @_spi(LampsAdapter) case taku
+  @_spi(LampsAdapter) case custom
+  @_spi(LampsAdapter) public init?(rawValue: Swift::Int)
+  @_spi(LampsAdapter) public typealias RawValue = Swift::Int
+  @_spi(LampsAdapter) public var rawValue: Swift::Int {
     @_spi(LampsAdapter) get
   }
 }
-@_spi(LampsAdapter) @objc @_hasMissingDesignatedInitializers final public class LampsRewardAdModel : ObjectiveC.NSObject {
-  @_spi(LampsAdapter) final public let channel: LampsSDK.LampsRewardChannel
-  @_spi(LampsAdapter) final public let requestId: Swift.String
-  @_spi(LampsAdapter) final public var price: CoreFoundation.CGFloat
-  @_spi(LampsAdapter) final public var timeoutMs: Swift.Int
-  @_spi(LampsAdapter) final public var userId: Swift.String
-  @_spi(LampsAdapter) final public var forwardSource: Swift.String
-  @_spi(LampsAdapter) final public var slotId: Swift.String {
+@_spi(LampsAdapter) @objc @_hasMissingDesignatedInitializers final public class LampsRewardAdModel : ObjectiveC::NSObject {
+  @_spi(LampsAdapter) final public let channel: LampsSDK::LampsRewardChannel
+  @_spi(LampsAdapter) final public let requestId: Swift::String
+  @_spi(LampsAdapter) final public var price: CoreFoundation::CGFloat
+  @_spi(LampsAdapter) final public var timeoutMs: Swift::Int
+  @_spi(LampsAdapter) final public var userId: Swift::String
+  @_spi(LampsAdapter) final public var forwardSource: Swift::String
+  @_spi(LampsAdapter) final public var slotId: Swift::String {
     @_spi(LampsAdapter) get
   }
-  @_spi(LampsAdapter) final public var isPD: Swift.Bool {
+  @_spi(LampsAdapter) final public var isPD: Swift::Bool {
     @_spi(LampsAdapter) get
   }
-  @_spi(LampsAdapter) final public var isBD: Swift.Bool {
+  @_spi(LampsAdapter) final public var isBD: Swift::Bool {
     @_spi(LampsAdapter) get
   }
-  @_spi(LampsAdapter) final public var adInfo: [Swift.AnyHashable : Any] {
+  @_spi(LampsAdapter) final public var adInfo: [Swift::AnyHashable : Any] {
     @_spi(LampsAdapter) get
   }
   @_spi(LampsAdapter) @objc deinit
 }
 @_spi(LampsAdapter) public enum LampsRewardMonitorReporter {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) public static func reportRM(model: LampsSDK.LampsRewardAdModel, isSuccess: Swift.Bool, error: (any Swift.Error)? = nil)
-  #endif
-  @_spi(LampsAdapter) public static func reportPM(model: LampsSDK.LampsRewardAdModel)
-  @_spi(LampsAdapter) public static func reportCM(model: LampsSDK.LampsRewardAdModel)
-  @_spi(LampsAdapter) public static func reportWM(model: LampsSDK.LampsRewardAdModel)
-  @_spi(LampsAdapter) public static func reportREM(model: LampsSDK.LampsRewardAdModel)
+  @_spi(LampsAdapter) public static func reportRM(model: LampsSDK::LampsRewardAdModel, isSuccess: Swift::Bool, error: (any Swift::Error)? = nil)
+  @_spi(LampsAdapter) public static func reportPM(model: LampsSDK::LampsRewardAdModel)
+  @_spi(LampsAdapter) public static func reportCM(model: LampsSDK::LampsRewardAdModel)
+  @_spi(LampsAdapter) public static func reportWM(model: LampsSDK::LampsRewardAdModel)
+  @_spi(LampsAdapter) public static func reportREM(model: LampsSDK::LampsRewardAdModel)
 }
 @_spi(LampsAdapter) public struct LampsRewardServerBidResult {
-  @_spi(LampsAdapter) public let adm: Swift.String
-  @_spi(LampsAdapter) public let price: CoreFoundation.CGFloat
+  @_spi(LampsAdapter) public let adm: Swift::String
+  @_spi(LampsAdapter) public let price: CoreFoundation::CGFloat
 }
 @_spi(LampsAdapter) public enum LampsRewardServerBid {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) public static func fetch(ttToken: Swift.String, slotId: Swift.String, requestId: Swift.String, completion: @escaping (Swift.Result<LampsSDK.LampsRewardServerBidResult, any Swift.Error>) -> Swift.Void)
-  #endif
+  @_spi(LampsAdapter) public static func fetch(ttToken: Swift::String, slotId: Swift::String, requestId: Swift::String, completion: @escaping (Swift::Result<LampsSDK::LampsRewardServerBidResult, any Swift::Error>) -> Swift::Void)
 }
-@_spi(LampsAdapter) public typealias LampsRewardAdapterMaker = (LampsSDK.LampsRewardAdModel) -> any LampsSDK.LampsRewardAdapting
+@_spi(LampsAdapter) public typealias LampsRewardAdapterMaker = (LampsSDK::LampsRewardAdModel) -> any LampsSDK::LampsRewardAdapting
 @_spi(LampsAdapter) public enum LampsSDKAdapterCenter {
-  @_spi(LampsAdapter) public static func register(channel: LampsSDK.LampsRewardChannel, maker: @escaping LampsSDK.LampsRewardAdapterMaker)
-  @_spi(LampsAdapter) public static func registerInitializer(channel: LampsSDK.LampsRewardChannel, initializer: any LampsSDK.LampsSDKInitializing.Type)
+  @_spi(LampsAdapter) public static func register(channel: LampsSDK::LampsRewardChannel, maker: @escaping LampsSDK::LampsRewardAdapterMaker)
+  @_spi(LampsAdapter) public static func registerInitializer(channel: LampsSDK::LampsRewardChannel, initializer: any LampsSDK::LampsSDKInitializing.Type)
 }
-@objc public enum LampsDayNightMode : Swift.Int {
+@objc public enum LampsDayNightMode : Swift::Int {
   case day
   case night
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
-@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsSDKConfig : ObjectiveC.NSObject, Foundation.NSCopying {
-  @objc final public var appId: Swift.String
-  @objc final public var dayNightMode: LampsSDK.LampsDayNightMode
-  @objc final public var debugLogEnabled: Swift.Bool
-  @objc final public var personalizedRecommendEnabled: Swift.Bool
-  @objc final public var shakeAdsEnabled: Swift.Bool
-  @objc final public var allowLocation: Swift.Bool
-  @objc final public var initializeCSJEnabled: Swift.Bool
-  @objc final public var initializeYlhEnabled: Swift.Bool
-  @objc final public var initializeNoahEnabled: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc final public func copy(with zone: ObjectiveC.NSZone? = nil) -> Any
-  #endif
+@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsSDKConfig : ObjectiveC::NSObject, Foundation::NSCopying {
+  @objc final public var appId: Swift::String
+  @objc final public var dayNightMode: LampsSDK::LampsDayNightMode
+  @objc final public var debugLogEnabled: Swift::Bool
+  @objc final public var userPortraits: [Swift::String]
+  @objc final public var personalizedRecommendEnabled: Swift::Bool
+  @objc final public var shakeAdsEnabled: Swift::Bool
+  @objc final public var allowLocation: Swift::Bool
+  @objc final public var initializeCSJEnabled: Swift::Bool
+  @objc final public var initializeYlhEnabled: Swift::Bool
+  @objc final public var initializeNoahEnabled: Swift::Bool
+  @objc final public var initializeTakuEnabled: Swift::Bool
+  @objc final public func copy(with zone: ObjectiveC::NSZone? = nil) -> Any
   @objc override dynamic public init()
   @objc deinit
 }
-@_spi(LampsDevTools) public enum LampsSDKEnvironment : Swift.Int {
+@_spi(LampsDevTools) public enum LampsSDKEnvironment : Swift::Int {
   @_spi(LampsDevTools) case prd
   @_spi(LampsDevTools) case dev
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsDevTools) public init?(rawValue: Swift.Int)
-  #endif
-  @_spi(LampsDevTools) public typealias RawValue = Swift.Int
-  @_spi(LampsDevTools) public var rawValue: Swift.Int {
+  @_spi(LampsDevTools) public init?(rawValue: Swift::Int)
+  @_spi(LampsDevTools) public typealias RawValue = Swift::Int
+  @_spi(LampsDevTools) public var rawValue: Swift::Int {
     @_spi(LampsDevTools) get
   }
 }
-public let LampsSDKErrorDomain: Swift.String
-@objc public enum LampsSDKErrorCode : Swift.Int {
+public let LampsSDKErrorDomain: Swift::String
+@objc public enum LampsSDKErrorCode : Swift::Int {
   case notStarted = -1001
   case invalidConfig = -1002
   case configURLError = -1003
@@ -293,124 +271,119 @@ public let LampsSDKErrorDomain: Swift.String
   case gameCenterUnavailable = -1009
   case noHostViewController = -1010
   case gamePageUnavailable = -1011
-  #if compiler(>=5.3) && $NonescapableTypes
-  public init?(rawValue: Swift.Int)
-  #endif
-  public typealias RawValue = Swift.Int
-  public var rawValue: Swift.Int {
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
     get
   }
 }
 @_spi(LampsAdapter) public enum LampsSDKError {
-  @_spi(LampsAdapter) case notStarted(Swift.String)
-  @_spi(LampsAdapter) case invalidConfig(Swift.String)
-  @_spi(LampsAdapter) case configURLError(Swift.String)
-  @_spi(LampsAdapter) case configFetchError(Swift.String)
-  @_spi(LampsAdapter) case adSDKInitializeError(Swift.String)
-  @_spi(LampsAdapter) case rewardBusy(Swift.String)
-  @_spi(LampsAdapter) case rewardLoadError(Swift.String)
-  @_spi(LampsAdapter) case rewardShowError(Swift.String)
-  @_spi(LampsAdapter) case gameCenterUnavailable(Swift.String)
-  @_spi(LampsAdapter) case noHostViewController(Swift.String)
-  @_spi(LampsAdapter) case gamePageUnavailable(Swift.String)
-  @_spi(LampsAdapter) public var nsError: Foundation.NSError {
+  @_spi(LampsAdapter) case notStarted(Swift::String)
+  @_spi(LampsAdapter) case invalidConfig(Swift::String)
+  @_spi(LampsAdapter) case configURLError(Swift::String)
+  @_spi(LampsAdapter) case configFetchError(Swift::String)
+  @_spi(LampsAdapter) case adSDKInitializeError(Swift::String)
+  @_spi(LampsAdapter) case rewardBusy(Swift::String)
+  @_spi(LampsAdapter) case rewardLoadError(Swift::String)
+  @_spi(LampsAdapter) case rewardShowError(Swift::String)
+  @_spi(LampsAdapter) case gameCenterUnavailable(Swift::String)
+  @_spi(LampsAdapter) case noHostViewController(Swift::String)
+  @_spi(LampsAdapter) case gamePageUnavailable(Swift::String)
+  @_spi(LampsAdapter) public var nsError: Foundation::NSError {
     @_spi(LampsAdapter) get
   }
 }
 @_spi(LampsAdapter) public protocol LampsSDKInitializing {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(LampsAdapter) static func initialize(config: LampsSDK.LampsSDKConfig, channelAppId: Swift.String, completion: @escaping (Swift.Bool, (any Swift.Error)?) -> Swift.Void)
-  #endif
+  @_spi(LampsAdapter) static func initialize(config: LampsSDK::LampsSDKConfig, channelAppId: Swift::String, channelAppKey: Swift::String, completion: @escaping (Swift::Bool, (any Swift::Error)?) -> Swift::Void)
 }
-@_spi(LampsDevTools) @_spi(LampsAdapter) public enum LampsSDKLogCategory : Swift.CaseIterable {
+@_spi(LampsDevTools) @_spi(LampsAdapter) public enum LampsSDKLogCategory : Swift::CaseIterable {
   @_spi(LampsDevTools) @_spi(LampsAdapter) case startup
   @_spi(LampsDevTools) @_spi(LampsAdapter) case reward
   @_spi(LampsDevTools) @_spi(LampsAdapter) case monitor
   @_spi(LampsDevTools) @_spi(LampsAdapter) case behavior
   @_spi(LampsDevTools) @_spi(LampsAdapter) case other
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public var title: Swift.String {
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public var title: Swift::String {
     @_spi(LampsDevTools) @_spi(LampsAdapter) get
   }
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func == (a: LampsSDK.LampsSDKLogCategory, b: LampsSDK.LampsSDKLogCategory) -> Swift.Bool
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public typealias AllCases = [LampsSDK.LampsSDKLogCategory]
-  @_spi(LampsDevTools) @_spi(LampsAdapter) nonisolated public static var allCases: [LampsSDK.LampsSDKLogCategory] {
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func == (a: LampsSDK::LampsSDKLogCategory, b: LampsSDK::LampsSDKLogCategory) -> Swift::Bool
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public typealias AllCases = [LampsSDK::LampsSDKLogCategory]
+  @_spi(LampsDevTools) @_spi(LampsAdapter) nonisolated public static var allCases: [LampsSDK::LampsSDKLogCategory] {
     @_spi(LampsDevTools) @_spi(LampsAdapter) get
   }
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public var hashValue: Swift.Int {
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public func hash(into hasher: inout Swift::Hasher)
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public var hashValue: Swift::Int {
     @_spi(LampsDevTools) @_spi(LampsAdapter) get
   }
 }
 @_spi(LampsDevTools) @_spi(LampsAdapter) public struct LampsSDKLogEntry {
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public let id: Swift.UInt64
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public let date: Foundation.Date
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public let category: LampsSDK.LampsSDKLogCategory
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public let message: Swift.String
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public let id: Swift::UInt64
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public let date: Foundation::Date
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public let category: LampsSDK::LampsSDKLogCategory
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public let message: Swift::String
 }
 @_spi(LampsDevTools) @_spi(LampsAdapter) public enum LampsSDKLog {
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public static let didAppendNotification: Foundation.Notification.Name
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func debug(_ message: Swift.String, category: LampsSDK.LampsSDKLogCategory = .other)
-  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func snapshot() -> [LampsSDK.LampsSDKLogEntry]
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public static let didAppendNotification: Foundation::Notification.Foundation::Name
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func debug(_ message: Swift::String, category: LampsSDK::LampsSDKLogCategory = .other)
+  @_spi(LampsDevTools) @_spi(LampsAdapter) public static func snapshot() -> [LampsSDK::LampsSDKLogEntry]
   @_spi(LampsDevTools) @_spi(LampsAdapter) public static func clear()
 }
-public typealias LampsTrackHandler = (LampsSDK.LampsTrackEvent) -> Swift.Void
-@objc @_hasMissingDesignatedInitializers @objcMembers final public class LampsTrackEvent : ObjectiveC.NSObject {
-  @objc final public let action: Swift.String
-  @objc final public let type: Swift.String
-  @objc final public let visitTime: Swift.Int64
-  @objc final public let leaveTime: Swift.Int64
-  @objc final public let pdata: [Swift.String : Any]
+public typealias LampsTrackHandler = (LampsSDK::LampsTrackEvent) -> Swift::Void
+@objc @_hasMissingDesignatedInitializers @objcMembers final public class LampsTrackEvent : ObjectiveC::NSObject {
+  @objc final public let action: Swift::String
+  @objc final public let type: Swift::String
+  @objc final public let visitTime: Swift::Int64
+  @objc final public let leaveTime: Swift::Int64
+  @objc final public let pdata: [Swift::String : Any]
   @objc deinit
 }
-@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsUserInfo : ObjectiveC.NSObject, Foundation.NSCopying {
-  @objc final public var userId: Swift.String
-  @objc final public var nickname: Swift.String
-  @objc final public var avatar: Swift.String
+@objc @_inheritsConvenienceInitializers @objcMembers final public class LampsUserInfo : ObjectiveC::NSObject, Foundation::NSCopying {
+  @objc final public var userId: Swift::String
+  @objc final public var nickname: Swift::String
+  @objc final public var avatar: Swift::String
   @objc override dynamic public init()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc final public func copy(with zone: ObjectiveC.NSZone? = nil) -> Any
-  #endif
+  @objc final public func copy(with zone: ObjectiveC::NSZone? = nil) -> Any
   @objc deinit
 }
-@objc @_hasMissingDesignatedInitializers @objcMembers @_Concurrency.MainActor @preconcurrency public class LampsWebViewController : UIKit.UIViewController {
-  @objc @_Concurrency.MainActor @preconcurrency final public let urlString: Swift.String
-  @objc @_Concurrency.MainActor @preconcurrency final public let htmlString: Swift.String?
-  @objc(initWithURLString:) @_Concurrency.MainActor @preconcurrency convenience public init(urlString: Swift.String)
-  @objc(initWithHTMLString:) @_Concurrency.MainActor @preconcurrency convenience public init(htmlString: Swift.String)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @objc @_Concurrency.MainActor @preconcurrency public init(urlString: Swift.String, htmlString: Swift.String?)
-  #endif
+@objc @_hasMissingDesignatedInitializers @objcMembers @_Concurrency::MainActor @preconcurrency public class LampsWebViewController : UIKit::UIViewController {
+  @objc @_Concurrency::MainActor @preconcurrency final public let urlString: Swift::String
+  @objc @_Concurrency::MainActor @preconcurrency final public let htmlString: Swift::String?
+  @objc(initWithURLString:) @_Concurrency::MainActor @preconcurrency convenience public init(urlString: Swift::String)
+  @objc(initWithHTMLString:) @_Concurrency::MainActor @preconcurrency convenience public init(htmlString: Swift::String)
+  @objc @_Concurrency::MainActor @preconcurrency public init(urlString: Swift::String, htmlString: Swift::String?)
   @objc deinit
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var prefersStatusBarHidden: Swift.Bool {
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public var prefersStatusBarHidden: Swift::Bool {
     @objc get
   }
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public var preferredStatusBarStyle: UIKit.UIStatusBarStyle {
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public var preferredStatusBarStyle: UIKit::UIStatusBarStyle {
     @objc get
   }
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewWillAppear(_ animated: Swift.Bool)
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidDisappear(_ animated: Swift.Bool)
-  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewWillDisappear(_ animated: Swift.Bool)
-  @objc @_Concurrency.MainActor @preconcurrency public func closePage()
-  @objc @_Concurrency.MainActor @preconcurrency public func reloadPage()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLayoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewSafeAreaInsetsDidChange()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidDisappear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillDisappear(_ animated: Swift::Bool)
+  @objc @_Concurrency::MainActor @preconcurrency public func closePage()
+  @objc @_Concurrency::MainActor @preconcurrency public func addDebugScript(_ source: Swift::String)
+  @objc @_Concurrency::MainActor @preconcurrency public func reloadPage()
 }
-extension LampsSDK.LampsBehaviorEvent : Swift.Equatable {}
-extension LampsSDK.LampsBehaviorEvent : Swift.Hashable {}
-extension LampsSDK.LampsBehaviorEvent : Swift.RawRepresentable {}
-extension LampsSDK.LampsBehaviorPageType : Swift.Equatable {}
-extension LampsSDK.LampsBehaviorPageType : Swift.Hashable {}
-extension LampsSDK.LampsBehaviorPageType : Swift.RawRepresentable {}
-@_spi(LampsAdapter) extension LampsSDK.LampsRewardChannel : Swift.Equatable {}
-@_spi(LampsAdapter) extension LampsSDK.LampsRewardChannel : Swift.Hashable {}
-@_spi(LampsAdapter) extension LampsSDK.LampsRewardChannel : Swift.RawRepresentable {}
-extension LampsSDK.LampsDayNightMode : Swift.Equatable {}
-extension LampsSDK.LampsDayNightMode : Swift.Hashable {}
-extension LampsSDK.LampsDayNightMode : Swift.RawRepresentable {}
-@_spi(LampsDevTools) extension LampsSDK.LampsSDKEnvironment : Swift.Equatable {}
-@_spi(LampsDevTools) extension LampsSDK.LampsSDKEnvironment : Swift.Hashable {}
-@_spi(LampsDevTools) extension LampsSDK.LampsSDKEnvironment : Swift.RawRepresentable {}
-extension LampsSDK.LampsSDKErrorCode : Swift.Equatable {}
-extension LampsSDK.LampsSDKErrorCode : Swift.Hashable {}
-extension LampsSDK.LampsSDKErrorCode : Swift.RawRepresentable {}
-@_spi(LampsDevTools) @_spi(LampsAdapter) extension LampsSDK.LampsSDKLogCategory : Swift.Equatable {}
-@_spi(LampsDevTools) @_spi(LampsAdapter) extension LampsSDK.LampsSDKLogCategory : Swift.Hashable {}
+extension LampsSDK::LampsBehaviorEvent : Swift::Equatable {}
+extension LampsSDK::LampsBehaviorEvent : Swift::Hashable {}
+extension LampsSDK::LampsBehaviorEvent : Swift::RawRepresentable {}
+extension LampsSDK::LampsBehaviorPageType : Swift::Equatable {}
+extension LampsSDK::LampsBehaviorPageType : Swift::Hashable {}
+extension LampsSDK::LampsBehaviorPageType : Swift::RawRepresentable {}
+@_spi(LampsAdapter) extension LampsSDK::LampsRewardChannel : Swift::Equatable {}
+@_spi(LampsAdapter) extension LampsSDK::LampsRewardChannel : Swift::Hashable {}
+@_spi(LampsAdapter) extension LampsSDK::LampsRewardChannel : Swift::RawRepresentable {}
+extension LampsSDK::LampsDayNightMode : Swift::Equatable {}
+extension LampsSDK::LampsDayNightMode : Swift::Hashable {}
+extension LampsSDK::LampsDayNightMode : Swift::RawRepresentable {}
+@_spi(LampsDevTools) extension LampsSDK::LampsSDKEnvironment : Swift::Equatable {}
+@_spi(LampsDevTools) extension LampsSDK::LampsSDKEnvironment : Swift::Hashable {}
+@_spi(LampsDevTools) extension LampsSDK::LampsSDKEnvironment : Swift::RawRepresentable {}
+extension LampsSDK::LampsSDKErrorCode : Swift::Equatable {}
+extension LampsSDK::LampsSDKErrorCode : Swift::Hashable {}
+extension LampsSDK::LampsSDKErrorCode : Swift::RawRepresentable {}
+@_spi(LampsDevTools) @_spi(LampsAdapter) extension LampsSDK::LampsSDKLogCategory : Swift::Equatable {}
+@_spi(LampsDevTools) @_spi(LampsAdapter) extension LampsSDK::LampsSDKLogCategory : Swift::Hashable {}

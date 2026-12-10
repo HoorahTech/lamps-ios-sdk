@@ -7,5 +7,4 @@ framework module LampsGDTAdapter {
 
 module LampsGDTAdapter.Swift {
   header "LampsGDTAdapter-Swift.h"
-  requires objc
 }

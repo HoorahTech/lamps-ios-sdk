@@ -1,0 +1,109 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "LampsTakuAdapter",
+    "printedName": "LampsTakuAdapter",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "AnyThinkSDK",
+        "printedName": "AnyThinkSDK",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "AnyThinkSDK",
+        "printedName": "AnyThinkSDK",
+        "declKind": "Import",
+        "moduleName": "LampsTakuAdapter"
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "kind": "IntegerLiteral",
+      "offset": 587,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "kind": "BooleanLiteral",
+      "offset": 616,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "kind": "BooleanLiteral",
+      "offset": 652,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "kind": "BooleanLiteral",
+      "offset": 684,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "kind": "BooleanLiteral",
+      "offset": 8089,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuSDKInitializer.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1749,
+      "length": 5,
+      "value": "false"
+    }
+  ]
+}

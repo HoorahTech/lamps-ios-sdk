@@ -1,0 +1,10 @@
+framework module LampsTakuAdapter {
+  umbrella header "LampsTakuAdapter-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module LampsTakuAdapter.Swift {
+  header "LampsTakuAdapter-Swift.h"
+}

@@ -7,5 +7,4 @@ framework module LampsCSJAdapter {
 
 module LampsCSJAdapter.Swift {
   header "LampsCSJAdapter-Swift.h"
-  requires objc
 }

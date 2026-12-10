@@ -7,5 +7,4 @@ framework module LampsNoahAdapter {
 
 module LampsNoahAdapter.Swift {
   header "LampsNoahAdapter-Swift.h"
-  requires objc
 }

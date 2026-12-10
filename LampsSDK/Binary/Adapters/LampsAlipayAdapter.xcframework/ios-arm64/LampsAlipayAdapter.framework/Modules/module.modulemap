@@ -7,5 +7,4 @@ framework module LampsAlipayAdapter {
 
 module LampsAlipayAdapter.Swift {
   header "LampsAlipayAdapter-Swift.h"
-  requires objc
 }

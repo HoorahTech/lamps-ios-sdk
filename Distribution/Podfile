@@ -1,8 +1,10 @@
 # 仅用于打 xcframework，不改变主工程 / Example 的 Pod 接入方式。
 # 用法：见 ../scripts/build_xcframeworks.sh
+# Xcode 27.2 拒绝低于 15.0 的部署目标。这里只抬出包宿主，不改各 podspec 的 12.0。
 
 use_frameworks! :linkage => :static
-platform :ios, '12.0'
+build_ios_target = '15.0'
+platform :ios, build_ios_target
 
 # 固定出包时广告 SDK 版本（宿主侧请尽量对齐）
 # Ads-CN / GDTMobSDK / AnyThinkiOS 版本以 pod install 解析结果为准，发布说明中钉死。
@@ -22,4 +24,16 @@ target 'XCBuildHost' do
   pod 'AlipaySDK-iOS', '15.8.16'
   pod 'LampsAlipayAdapter', :path => '../'
   pod 'LampsDevTools', :path => '../'
+end
+
+post_install do |installer|
+  minimum = Gem::Version.new(build_ios_target)
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current.nil? || Gem::Version.new(current) < minimum
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = build_ios_target
+      end
+    end
+  end
 end

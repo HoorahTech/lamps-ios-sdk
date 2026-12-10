@@ -7,5 +7,4 @@ framework module LampsSDK {
 
 module LampsSDK.Swift {
   header "LampsSDK-Swift.h"
-  requires objc
 }
