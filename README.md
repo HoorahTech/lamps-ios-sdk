@@ -318,11 +318,13 @@ window.webkit.messageHandlers.chatMessage.postMessage({
 - `lamps.common.bridgeReady`
 - `lamps.ui.pageclose`
 - `lamps.common.statusBar`
+- `lamps.common.reload`
 - `lamps.ui.setWebViewWidthLimit`
 - `lamps.ad.showRewardedVideo`
 - `lamps.common.request`
 - `lamps.common.track`
 - `lamps.game.open`
+- `lamps.game.actionBar`
 - `lamps.thirdPartyPay.order`
 
 `lamps.common.bridgeReady` 成功回调带回客户端参数。与本次相关的字段：
@@ -456,6 +458,12 @@ webView.closeHandler = { /* 关闭页面 */ }
 
 成功 `{ "msg": "success" }`；找不到可关闭容器走 error 回调。
 
+### 刷新当前页 Bridge
+
+H5 调用 `lamps.common.reload`，客户端对当前 WebView 执行 `reload()`。重新加载当前 URL，不改地址，也不新增历史记录。无入参。游戏中心、游戏页和普通活动页都可以调。
+
+成功 `{ "msg": "success" }`；找不到 WebView 走 error 回调。
+
 ### WebView 可选限宽（Duo）
 
 H5 调用 `lamps.ui.setWebViewWidthLimit` 设置当前 WebView 的限宽开关。SDK 自行识别环境，宿主无需接入 Duo 库。
@@ -478,7 +486,7 @@ window.webkit.messageHandlers.chatMessage.postMessage({
 
 SDK 在容器布局或挂窗时，通过 `container.window` 查询 iOS 27.1+ 的 `.division` 保留区域（包括 inactive 区域，覆盖设备铺平的情况）。未挂窗或系统未返回区域时保持全宽，等下次布局重算；不创建探测视图，也不按机型尺寸猜测。SDK 不依赖 HPUI/HPPublicBase，Duo 检测需使用包含该 API 的 Swift 6.4+ 工具链构建；旧编译器构建时仍接受开关但保持全宽，运行最低版本仍为 iOS 12。
 
-本地验证：打开 `LampsSDK-Example`，点 Demo 首页右上角「限宽测试」。测试页显示 Bridge 回包和 H5 viewport 宽度；在外屏或内屏竖向开启后，不重新发消息，切到内屏横向观察宽度变化。
+本地验证：打开 `LampsSDK-Example`，从 Demo 首页进入「Bridge 测试」再点「限宽测试」。测试页显示 Bridge 回包和 H5 viewport 宽度；在外屏或内屏竖向开启后，不重新发消息，切到内屏横向观察宽度变化。
 
 ### 状态栏 Bridge
 
@@ -522,6 +530,22 @@ H5 调用 `lamps.common.statusBar`，控制状态栏显隐、沉浸式布局、�
 ```
 
 成功 `{ "msg": "success" }`；`url` 非法或找不到宿主页面走 error 回调。
+
+### 游戏页操作栏 Bridge
+
+H5 调用 `lamps.game.actionBar`，显示或隐藏游戏页悬浮操作栏（更多 / 关闭）。只对 `LampsGameWebViewController` 生效。H5 自己提供退出、重开入口时，可以关掉这条原生操作栏。
+
+入参 `data`：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `visible` | boolean | 是 | `true` 显示操作栏，`false` 隐藏。只接受 boolean，字符串、数字或 `null` 都按参数错误返回 |
+
+```json
+{ "visible": false }
+```
+
+成功 `{ "msg": "success" }`。`visible` 不是 boolean 时 error 为 `{ "msg": "visible 必须为 boolean" }`，保持原显隐。当前容器不是游戏页时 error 为 `{ "msg": "只对游戏页生效" }`。
 
 ### 日夜间变化 Bridge
 

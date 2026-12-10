@@ -3,6 +3,12 @@ import UIKit
 @testable import LampsSDK
 
 final class Tests: XCTestCase {
+    override func tearDown() {
+        attachedWindows.forEach { $0.isHidden = true }
+        attachedWindows.removeAll()
+        super.tearDown()
+    }
+
     func testWidthPolicyAndFallbacks() {
         let inner = CGSize(width: 951, height: 669)
         let container = CGSize(width: 900, height: 600)
@@ -67,6 +73,110 @@ final class Tests: XCTestCase {
         XCTAssertEqual(successCount, 3)
         withExtendedLifetime(other) {}
     }
+
+    @MainActor
+    func testGameActionBarRejectsNonBooleanAndIgnoresOtherPages() throws {
+        let page = try makeGamePage()
+        let bar = try XCTUnwrap(page.view.subviews.compactMap { $0 as? LampsGameMenuBar }.first)
+        XCTAssertFalse(bar.isHidden)
+        let handler = try gameActionBarHandler(in: page)
+
+        var successes = 0
+        var errors: [String] = []
+        func call(_ data: [AnyHashable: Any]) {
+            handler.handle(
+                method: "lamps.game.actionBar",
+                data: data,
+                success: { payload in
+                    XCTAssertEqual(payload["msg"] as? String, "success")
+                    successes += 1
+                },
+                error: { payload in
+                    errors.append(payload["msg"] as? String ?? "")
+                }
+            )
+        }
+
+        call(["visible": false])
+        XCTAssertTrue(bar.isHidden)
+        XCTAssertEqual(successes, 1)
+        for data: [AnyHashable: Any] in [[:], ["visible": 1], ["visible": 0], ["visible": "false"], ["visible": NSNull()]] {
+            call(data)
+            XCTAssertTrue(bar.isHidden)
+        }
+        XCTAssertEqual(errors, Array(repeating: "visible 必须为 boolean", count: 5))
+
+        call(["visible": true])
+        XCTAssertFalse(bar.isHidden)
+        XCTAssertEqual(successes, 2)
+
+        let plain = LampsWebViewController(htmlString: "<html><body>plain</body></html>")
+        attach(plain)
+        let plainHandler = try XCTUnwrap(webView(in: plain).bridge.handlers.first {
+            $0.supportedMethods.contains("lamps.game.actionBar")
+        })
+        var plainError = ""
+        plainHandler.handle(
+            method: "lamps.game.actionBar",
+            data: ["visible": false],
+            success: { _ in XCTFail("普通活动页不应隐藏操作栏") },
+            error: { plainError = $0["msg"] as? String ?? "" }
+        )
+        XCTAssertEqual(plainError, "只对游戏页生效")
+        XCTAssertFalse(bar.isHidden)
+    }
+
+    @MainActor
+    func testReloadBridgeReloadsCurrentWebView() throws {
+        let page = LampsWebViewController(htmlString: "<html><body>reload</body></html>")
+        attach(page)
+        let web = webView(in: page)
+        let handler = try XCTUnwrap(web.bridge.handlers.first {
+            $0.supportedMethods.contains("lamps.common.reload")
+        })
+        let before = web.url
+        var message = ""
+        handler.handle(
+            method: "lamps.common.reload",
+            data: ["ignored": 1],
+            success: { message = $0["msg"] as? String ?? "" },
+            error: { _ in XCTFail("reload 不应失败") }
+        )
+        XCTAssertEqual(message, "success")
+        XCTAssertEqual(web.url, before)
+    }
+
+    @MainActor
+    private func makeGamePage() throws -> LampsGameWebViewController {
+        let page = LampsGameWebViewController(htmlString: "<html><body>game</body></html>")
+        attach(page)
+        XCTAssertFalse(try XCTUnwrap(page.view.subviews.compactMap { $0 as? LampsGameMenuBar }.first).isHidden)
+        return page
+    }
+
+    @MainActor
+    private func gameActionBarHandler(in page: LampsGameWebViewController) throws -> LampsBridgeHandler {
+        try XCTUnwrap(webView(in: page).bridge.handlers.first {
+            $0.supportedMethods.contains("lamps.game.actionBar")
+        })
+    }
+
+    @MainActor
+    private func webView(in page: UIViewController) -> LampsWebView {
+        page.view.subviews.compactMap { $0 as? LampsWebView }.first!
+    }
+
+    @MainActor
+    private func attach(_ page: UIViewController) {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = page
+        window.isHidden = false
+        window.layoutIfNeeded()
+        page.view.layoutIfNeeded()
+        attachedWindows.append(window)
+    }
+
+    private var attachedWindows: [UIWindow] = []
 
     @MainActor
     func testDefaultAndUnknownEnvironmentFollowContainerResize() {

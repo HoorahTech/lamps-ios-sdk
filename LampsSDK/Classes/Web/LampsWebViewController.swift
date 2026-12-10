@@ -1,4 +1,5 @@
 import UIKit
+import WebKit
 
 /// 全屏活动容器：隐藏系统导航栏，整页交给 H5。
 ///
@@ -221,6 +222,12 @@ public class LampsWebViewController: UIViewController {
             return
         }
         navigationController?.popViewController(animated: true)
+    }
+
+    /// 调试用。在主帧文档开始时执行这段脚本，`reload()` 之后仍会执行。须在页面开始加载前调用。正式接入不要用。
+    public func addDebugScript(_ source: String) {
+        let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        webView.configuration.userContentController.addUserScript(script)
     }
 
     /// 重新加载当前页：本地 HTML 再注入一次，否则按原 URL 重新请求。

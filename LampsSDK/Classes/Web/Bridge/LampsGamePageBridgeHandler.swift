@@ -1,14 +1,14 @@
 import Foundation
 import UIKit
 
-/// 打开游戏页：H5 `lamps.game.open`，原生打开 `LampsGameWebViewController`。
+/// 游戏页 Bridge：`lamps.game.open` 打开 `LampsGameWebViewController`，`lamps.game.actionBar` 显示或隐藏悬浮操作栏。
 /// 内嵌游戏中心（`displayMode=embed`）走 present；独立游戏中心页走 `pushOrPresent`。
 @objcMembers
 final class LampsGamePageBridgeHandler: NSObject, LampsBridgeHandler {
     weak var bridge: LampsBridge?
 
     var supportedMethods: [String] {
-        [Method.open]
+        [Method.open, Method.actionBar]
     }
 
     func handle(
@@ -17,11 +17,23 @@ final class LampsGamePageBridgeHandler: NSObject, LampsBridgeHandler {
         success: LampsBridgeToH5Callback?,
         error: LampsBridgeToH5Callback?
     ) {
-        guard method == Method.open else {
+        switch method {
+        case Method.open:
+            openGame(data: data, success: success, error: error)
+        case Method.actionBar:
+            applyActionBar(data: data, success: success, error: error)
+        default:
             error?(["msg": "unsupported method: \(method)"])
-            return
         }
+    }
+}
 
+private extension LampsGamePageBridgeHandler {
+    func openGame(
+        data: [AnyHashable: Any],
+        success: LampsBridgeToH5Callback?,
+        error: LampsBridgeToH5Callback?
+    ) {
         let urlString = LampsJSONValue.stringValue(data["url"], trim: true)
         guard let url = LampsWebView.makeURL(from: urlString),
               let scheme = url.scheme?.lowercased(),
@@ -64,11 +76,38 @@ final class LampsGamePageBridgeHandler: NSObject, LampsBridgeHandler {
         }
         success?(["msg": "success"])
     }
+
+    func applyActionBar(
+        data: [AnyHashable: Any],
+        success: LampsBridgeToH5Callback?,
+        error: LampsBridgeToH5Callback?
+    ) {
+        guard let visible = LampsJSONValue.strictBool(data["visible"]) else {
+            error?(["msg": "visible 必须为 boolean"])
+            return
+        }
+        let apply = { [weak self] in
+            guard let page = self?.hostViewController() as? LampsGameWebViewController else {
+                LampsSDKLog.debug("bridge game.actionBar skip: not game page")
+                error?(["msg": "只对游戏页生效"])
+                return
+            }
+            page.setActionBarVisible(visible)
+            LampsSDKLog.debug("bridge game.actionBar visible=\(visible)")
+            success?(["msg": "success"])
+        }
+        if Thread.isMainThread {
+            apply()
+        } else {
+            DispatchQueue.main.async(execute: apply)
+        }
+    }
 }
 
 private extension LampsGamePageBridgeHandler {
     enum Method {
         static let open = "lamps.game.open"
+        static let actionBar = "lamps.game.actionBar"
     }
 
     /// `makeGameCenterView` 会把 WebView 标成 `embed`。

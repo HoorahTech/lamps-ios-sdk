@@ -1,6 +1,6 @@
 import Foundation
-import CoreFoundation
 import UIKit
+import WebKit
 
 /// UI 相关 Bridge：关闭 H5 页、状态栏等。
 @objcMembers
@@ -8,7 +8,7 @@ final class LampsUIBridgeHandler: NSObject, LampsBridgeHandler {
     weak var bridge: LampsBridge?
 
     var supportedMethods: [String] {
-        [Method.pageClose, Method.statusBar, Method.webViewWidthLimit]
+        [Method.pageClose, Method.statusBar, Method.webViewWidthLimit, Method.reload]
     }
 
     func handle(
@@ -22,6 +22,8 @@ final class LampsUIBridgeHandler: NSObject, LampsBridgeHandler {
             closePage(success: success, error: error)
         case Method.webViewWidthLimit:
             applyWebViewWidthLimit(data: data, success: success, error: error)
+        case Method.reload:
+            reloadPage(success: success, error: error)
         case Method.statusBar:
             applyStatusBar(data: data, success: success, error: error)
         default:
@@ -35,6 +37,7 @@ private extension LampsUIBridgeHandler {
         static let webViewWidthLimit = "lamps.ui.setWebViewWidthLimit"
         static let pageClose = "lamps.ui.pageclose"
         static let statusBar = "lamps.common.statusBar"
+        static let reload = "lamps.common.reload"
     }
 
     enum StatusBarKey {
@@ -49,13 +52,10 @@ private extension LampsUIBridgeHandler {
         success: LampsBridgeToH5Callback?,
         error: LampsBridgeToH5Callback?
     ) {
-        // JSON true/false 与 0/1 均可桥接为 NSNumber，必须校验 CFBoolean 类型。
-        guard let value = data["enabled"] as? NSNumber,
-              CFGetTypeID(value) == CFBooleanGetTypeID() else {
+        guard let enabled = LampsJSONValue.strictBool(data["enabled"]) else {
             error?(["success": false, "msg": "enabled 必须为 boolean"])
             return
         }
-        let enabled = value.boolValue
         let apply = { [weak self] in
             guard let layout = self?.bridge?.webView?.widthLayout else {
                 error?(["success": false, "msg": "找不到 WebView 布局容器"])
@@ -106,6 +106,25 @@ private extension LampsUIBridgeHandler {
             fontStyle: fontStyle
         )
         success?(["msg": "success"])
+    }
+
+    func reloadPage(success: LampsBridgeToH5Callback?, error: LampsBridgeToH5Callback?) {
+        let apply = { [weak self] in
+            guard let webView = self?.bridge?.webView else {
+                LampsSDKLog.debug("bridge common.reload skip: no webView")
+                error?(["msg": "找不到 WebView"])
+                return
+            }
+            // reload() 刷新当前文档，不改 URL，也不往前进后退历史里压一条新记录。
+            webView.reload()
+            LampsSDKLog.debug("bridge common.reload")
+            success?(["msg": "success"])
+        }
+        if Thread.isMainThread {
+            apply()
+        } else {
+            DispatchQueue.main.async(execute: apply)
+        }
     }
 
     func closePage(success: LampsBridgeToH5Callback?, error: LampsBridgeToH5Callback?) {

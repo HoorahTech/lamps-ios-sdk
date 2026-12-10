@@ -1,3 +1,4 @@
+import CoreFoundation
 import Foundation
 
 enum LampsJSONValue {
@@ -41,5 +42,14 @@ enum LampsJSONValue {
             }
         }
         return defaultValue
+    }
+
+    /// 只接受 JSON boolean。数字、字符串、`null` 和缺失都返回 `nil`。
+    static func strictBool(_ value: Any?) -> Bool? {
+        guard let number = value as? NSNumber,
+              CFGetTypeID(number) == CFBooleanGetTypeID() else {
+            return nil
+        }
+        return number.boolValue
     }
 }

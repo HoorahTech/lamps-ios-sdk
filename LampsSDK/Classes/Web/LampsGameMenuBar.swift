@@ -17,6 +17,7 @@ final class LampsGameMenuBar: UIView {
     private weak var dragGuideView: LampsGameMenuDragGuideView?
 
     private var dockEdge: DockEdge = .right
+    private var actionBarVisible = true
     private var isCollapsed = false
     private var isDragging = false
     private var needsInitialPlacement = true
@@ -54,9 +55,31 @@ final class LampsGameMenuBar: UIView {
         bounds.insetBy(dx: -Metrics.hitSlop, dy: -Metrics.hitSlop).contains(point)
     }
 
+    /// `lamps.game.actionBar`：`false` 收起悬浮栏、下拉菜单和拖动引导。
+    func setActionBarVisible(_ visible: Bool) {
+        actionBarVisible = visible
+        if !visible {
+            isDragging = false
+            dismissDropdown(animated: false)
+            dismissDragGuide(animated: false, resumeCollapse: false)
+            stopCollapseTimer()
+            isHidden = true
+            return
+        }
+        let alreadyPlaced = !needsInitialPlacement
+        relayoutForSuperviewBoundsChange()
+        guard alreadyPlaced, superview != nil else { return }
+        isHidden = false
+        scheduleCollapse()
+    }
+
     /// 宿主 `viewDidLayoutSubviews` 时调用：首次落到右上角，旋转后保持吸边。
     func relayoutForSuperviewBoundsChange() {
         guard !isDragging, let superview, superview.bounds.width > 0, superview.bounds.height > 0 else { return }
+        guard actionBarVisible else {
+            isHidden = true
+            return
+        }
         if needsInitialPlacement {
             needsInitialPlacement = false
             lastSuperviewSize = superview.bounds.size
