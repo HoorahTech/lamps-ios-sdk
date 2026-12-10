@@ -20,6 +20,7 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
         let config = LampsSDKConfig()
         config.appId = "10002"
         config.debugLogEnabled = true
+        config.userPortraits = ["sports", "game"]
         Lamps.start(config: config) { success, error in
             if !success {
                 NSLog("[LampsSDK Demo] start failed: %@", error?.localizedDescription ?? "")

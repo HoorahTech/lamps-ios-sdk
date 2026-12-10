@@ -10,6 +10,7 @@ final class LAMPSSDKViewController: UIViewController {
             makeButton(title: "打开游戏中心", action: #selector(openGameCenter)),
             makeButton(title: "打开单个游戏", action: #selector(openGame)),
             makeButton(title: "makeGameCenterView 测试", action: #selector(openGameCenterEmbed)),
+            makeButton(title: "模拟 Custom Adapter", action: #selector(openMockCustomReward)),
             makeButton(title: "调试工具", action: #selector(openDevTools))
         ])
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -49,7 +50,7 @@ final class LAMPSSDKViewController: UIViewController {
             stackView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             stackView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 80),
             stackView.widthAnchor.constraint(equalToConstant: 320),
-            stackView.heightAnchor.constraint(equalToConstant: 400)
+            stackView.heightAnchor.constraint(equalToConstant: 480)
         ])
     }
 
@@ -90,8 +91,12 @@ final class LAMPSSDKViewController: UIViewController {
         navigationController?.pushViewController(LAMPSSDKGameCenterEmbedViewController(), animated: true)
     }
 
+    @objc private func openMockCustomReward() {
+        navigationController?.pushViewController(LAMPSSDKMockCustomRewardDebugViewController(), animated: true)
+    }
+
     @objc private func openDevTools() {
-//        LampsDevTools.push(from: self)
+        LampsDevTools.push(from: self)
     }
 
     @objc private func openWebWidthTest() {
