@@ -4,8 +4,6 @@ import LampsSDK
 @main
 @objc(LAMPSSDKAppDelegate)
 final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
@@ -29,13 +27,20 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
             }
             NSLog("[LampsSDK Demo] start success")
         }
-
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        let root = LAMPSSDKViewController()
-        window.rootViewController = LAMPSSDKNavigationController(rootViewController: root)
-        window.makeKeyAndVisible()
-        self.window = window
         return true
+    }
+
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting connectingSceneSession: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(
+            name: "Default Configuration",
+            sessionRole: connectingSceneSession.role
+        )
+        configuration.delegateClass = LAMPSSDKSceneDelegate.self
+        return configuration
     }
 
     func application(
@@ -44,6 +49,35 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
         options: [UIApplication.OpenURLOptionsKey: Any] = [:]
     ) -> Bool {
         Lamps.handleOpenURL(url)
+    }
+}
+
+final class LAMPSSDKSceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        window.rootViewController = LAMPSSDKNavigationController(
+            rootViewController: LAMPSSDKViewController()
+        )
+        window.makeKeyAndVisible()
+        self.window = window
+        handle(connectionOptions.urlContexts)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        handle(URLContexts)
+    }
+
+    private func handle(_ contexts: Set<UIOpenURLContext>) {
+        for context in contexts {
+            _ = Lamps.handleOpenURL(context.url)
+        }
     }
 }
 

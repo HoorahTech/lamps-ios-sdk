@@ -1,6 +1,6 @@
 PODS:
-  - Ads-CN/BUAdSDK (7.7.0.7)
-  - Ads-CN/BUAdTestMeasurement (7.7.0.7)
+  - Ads-CN/BUAdSDK (7.9.0.5)
+  - Ads-CN/BUAdTestMeasurement (7.9.0.5)
   - AFNetworking (4.0.1):
     - AFNetworking/NSURLSession (= 4.0.1)
     - AFNetworking/Reachability (= 4.0.1)
@@ -17,28 +17,28 @@ PODS:
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
   - GDTDevToolSDK (1.9)
-  - GDTMobSDK (4.16.05)
-  - LampsSDK/Core (0.0.3)
-  - LampsSDK/CSJ (0.0.3):
+  - GDTMobSDK (4.16.12)
+  - LampsSDK/Core (1.0.4)
+  - LampsSDK/CSJ (1.0.4):
     - Ads-CN/BUAdSDK
     - LampsSDK/CSJAdapter
-  - LampsSDK/CSJAdapter (0.0.3):
+  - LampsSDK/CSJAdapter (1.0.4):
     - LampsSDK/Core
-  - LampsSDK/DevTools (0.0.3):
+  - LampsSDK/DevTools (1.0.4):
     - Ads-CN/BUAdTestMeasurement
     - GDTDevToolSDK
     - LampsSDK/Core
-  - LampsSDK/GDT (0.0.3):
+  - LampsSDK/GDT (1.0.4):
     - GDTMobSDK
     - LampsSDK/GDTAdapter
-  - LampsSDK/GDTAdapter (0.0.3):
+  - LampsSDK/GDTAdapter (1.0.4):
     - LampsSDK/Core
-  - LampsSDK/Noah (0.0.3):
+  - LampsSDK/Noah (1.0.4):
     - AFNetworking
     - LampsSDK/NoahAdapter
     - SDWebImage
     - YYModel
-  - LampsSDK/NoahAdapter (0.0.3):
+  - LampsSDK/NoahAdapter (1.0.4):
     - LampsSDK/Core
   - SDWebImage (5.21.7):
     - SDWebImage/Core (= 5.21.7)
@@ -66,14 +66,14 @@ EXTERNAL SOURCES:
     :path: "../"
 
 SPEC CHECKSUMS:
-  Ads-CN: 371e2b74beeb100c70daae4e7a7823858cb81e7c
+  Ads-CN: b8df0694488a620451b706b2a8c555c316659e61
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
   GDTDevToolSDK: 18424c3599f830bd7f37975fc267d998f904f632
-  GDTMobSDK: 29605d509a4c2ff68afce3736ffc32d6e7290e71
-  LampsSDK: 74e2fa29f02ea86266c249e19314a63ca4d0769c
+  GDTMobSDK: 1e7818880063ba81fa87762c01cfcfb99779ee06
+  LampsSDK: d19cb69c465e744329d316512556157730411350
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
 
-PODFILE CHECKSUM: f8deab38c0abd79dfe22f4cc76d6f1d60addd106
+PODFILE CHECKSUM: 084e1234b0dbb279a94d2086e0ead68a156fa110
 
 COCOAPODS: 1.16.2

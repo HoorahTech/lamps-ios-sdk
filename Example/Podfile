@@ -1,7 +1,8 @@
 #use_frameworks! :linkage => :static
 use_modular_headers!
 
-platform :ios, '12.0'
+demo_ios_target = '15.0' # Xcode 27.2 构建 Demo 的最低要求，不影响 SDK podspec。
+platform :ios, demo_ios_target
 
 target 'LampsSDK_Example' do
   # 静态链接，避免 Ads-CN 等静态 xcframework 与动态 Framework 冲突
@@ -17,5 +18,30 @@ target 'LampsSDK_Example' do
 
   target 'LampsSDK_Tests' do
     inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  minimum = Gem::Version.new(demo_ios_target)
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      current = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current.nil? || Gem::Version.new(current) < minimum
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = demo_ios_target
+      end
+    end
+  end
+
+  # iOS 27 SDK 将 netinet6/in6.h 标为私有；这两个 AFNetworking 文件已引入公开的 netinet/in.h。
+  afnetworking_sources = installer.sandbox.pod_dir('AFNetworking') / 'AFNetworking'
+  %w[AFHTTPSessionManager.m AFNetworkReachabilityManager.m].each do |filename|
+    source = afnetworking_sources / filename
+    next unless source.file?
+
+    original = source.read
+    next unless original.include?('#import <netinet/in.h>')
+
+    patched = original.gsub(/^#import <netinet6\/in6\.h>\r?\n/, '')
+    source.write(patched) if patched != original
   end
 end

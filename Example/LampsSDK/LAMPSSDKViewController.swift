@@ -22,6 +22,12 @@ final class LAMPSSDKViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Lamps Demo"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            title: "限宽测试",
+            style: .plain,
+            target: self,
+            action: #selector(openWebWidthTest)
+        )
         if #available(iOS 13.0, *) {
             let appearance = UINavigationBarAppearance()
             appearance.configureWithOpaqueBackground()
@@ -85,6 +91,62 @@ final class LAMPSSDKViewController: UIViewController {
     }
 
     @objc private func openDevTools() {
-        LampsDevTools.push(from: self)
+//        LampsDevTools.push(from: self)
+    }
+
+    @objc private func openWebWidthTest() {
+        let page = LampsWebViewController(htmlString: """
+            <!doctype html>
+            <html lang="zh-CN">
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <style>
+                html { background: #dbeafe; color: #172554; }
+                body { margin: 0; padding: 16px; font: 16px -apple-system, sans-serif; }
+                button { margin: 0 8px 8px 0; padding: 8px 12px; font: inherit; }
+                pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+              </style>
+            </head>
+            <body>
+              <h2>WebView 限宽 Bridge 测试</h2>
+              <p>在外屏或内屏竖向点一次「开启限宽」，保持当前页面，切到内屏横向查看宽度。</p>
+              <button onclick="setWidthLimit(true)">开启限宽</button>
+              <button onclick="setWidthLimit(false)">关闭限宽</button>
+              <button onclick="setWidthLimit(1)">测试非法参数</button>
+              <button onclick="post('lamps.ui.pageclose', {})">返回 Demo</button>
+              <p id="width"></p>
+              <pre id="result">还没有回包</pre>
+              <script>
+                let sequence = 0;
+                const result = document.getElementById('result');
+                const width = document.getElementById('width');
+
+                function post(method, data) {
+                  const id = 'width_test_' + (++sequence);
+                  result.textContent = '等待回包：' + id;
+                  window.webkit.messageHandlers.chatMessage.postMessage({ method, data, id });
+                }
+
+                function setWidthLimit(enabled) {
+                  post('lamps.ui.setWebViewWidthLimit', { enabled });
+                }
+
+                window.receiveNativeMessage = function (message) {
+                  result.textContent = JSON.stringify(message, null, 2);
+                };
+
+                function showWidth() {
+                  width.textContent = 'H5 viewport 宽度：' + window.innerWidth + ' CSS px';
+                }
+
+                window.addEventListener('resize', showWidth);
+                showWidth();
+              </script>
+            </body>
+            </html>
+            """)
+        page.modalPresentationStyle = .fullScreen
+        present(page, animated: true)
     }
 }
