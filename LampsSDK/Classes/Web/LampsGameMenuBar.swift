@@ -17,7 +17,7 @@ final class LampsGameMenuBar: UIView {
     private weak var dragGuideView: LampsGameMenuDragGuideView?
 
     private var dockEdge: DockEdge = .right
-    private var actionBarVisible = true
+    private var actionBarVisible = false
     private var isCollapsed = false
     private var isDragging = false
     private var needsInitialPlacement = true
@@ -55,7 +55,7 @@ final class LampsGameMenuBar: UIView {
         bounds.insetBy(dx: -Metrics.hitSlop, dy: -Metrics.hitSlop).contains(point)
     }
 
-    /// `lamps.game.actionBar`：`false` 收起悬浮栏、下拉菜单和拖动引导。
+    /// `lamps.game.actionBar`。默认隐藏；`true` 显示，`false` 收起悬浮栏、下拉菜单和拖动引导。
     func setActionBarVisible(_ visible: Bool) {
         actionBarVisible = visible
         if !visible {

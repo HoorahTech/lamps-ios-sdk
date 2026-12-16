@@ -78,7 +78,7 @@ final class Tests: XCTestCase {
     func testGameActionBarRejectsNonBooleanAndIgnoresOtherPages() throws {
         let page = try makeGamePage()
         let bar = try XCTUnwrap(page.view.subviews.compactMap { $0 as? LampsGameMenuBar }.first)
-        XCTAssertFalse(bar.isHidden)
+        XCTAssertTrue(bar.isHidden)
         let handler = try gameActionBarHandler(in: page)
 
         var successes = 0
@@ -97,9 +97,6 @@ final class Tests: XCTestCase {
             )
         }
 
-        call(["visible": false])
-        XCTAssertTrue(bar.isHidden)
-        XCTAssertEqual(successes, 1)
         for data: [AnyHashable: Any] in [[:], ["visible": 1], ["visible": 0], ["visible": "false"], ["visible": NSNull()]] {
             call(data)
             XCTAssertTrue(bar.isHidden)
@@ -108,7 +105,11 @@ final class Tests: XCTestCase {
 
         call(["visible": true])
         XCTAssertFalse(bar.isHidden)
-        XCTAssertEqual(successes, 2)
+        call(["visible": false])
+        XCTAssertTrue(bar.isHidden)
+        call(["visible": true])
+        XCTAssertFalse(bar.isHidden)
+        XCTAssertEqual(successes, 3)
 
         let plain = LampsWebViewController(htmlString: "<html><body>plain</body></html>")
         attach(plain)
@@ -150,7 +151,7 @@ final class Tests: XCTestCase {
     private func makeGamePage() throws -> LampsGameWebViewController {
         let page = LampsGameWebViewController(htmlString: "<html><body>game</body></html>")
         attach(page)
-        XCTAssertFalse(try XCTUnwrap(page.view.subviews.compactMap { $0 as? LampsGameMenuBar }.first).isHidden)
+        XCTAssertTrue(try XCTUnwrap(page.view.subviews.compactMap { $0 as? LampsGameMenuBar }.first).isHidden)
         return page
     }
 

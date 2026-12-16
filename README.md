@@ -514,7 +514,7 @@ H5 调用 `lamps.common.statusBar`，控制状态栏显隐、沉浸式布局、�
 
 ### 打开游戏页 Bridge
 
-游戏中心仍走 `LampsWebViewController` / `makeGameCenterView()`。从中心跳进具体游戏时，H5 调用 `lamps.game.open`，客户端打开带右上角关闭按钮的 `LampsGameWebViewController`。
+游戏中心仍走 `LampsWebViewController` / `makeGameCenterView()`。从中心跳进具体游戏时，H5 调用 `lamps.game.open`，客户端打开 `LampsGameWebViewController`。悬浮操作栏默认隐藏。
 
 - `showGameCenter` / `presentGameCenter`：有导航栈则 `push`，否则全屏 `present`。
 - `makeGameCenterView`：全屏 present 到 SDK 自有导航容器，不进入宿主导航栈，避免宿主侧滑手势介入。
@@ -533,7 +533,7 @@ H5 调用 `lamps.common.statusBar`，控制状态栏显隐、沉浸式布局、�
 
 ### 游戏页操作栏 Bridge
 
-H5 调用 `lamps.game.actionBar`，显示或隐藏游戏页悬浮操作栏（更多 / 关闭）。只对 `LampsGameWebViewController` 生效。H5 自己提供退出、重开入口时，可以关掉这条原生操作栏。
+游戏页悬浮操作栏（更多 / 关闭）默认隐藏。H5 调用 `lamps.game.actionBar` 显示或隐藏，只对 `LampsGameWebViewController` 生效。需要原生退出、重开时传 `visible: true`。
 
 入参 `data`：
 
