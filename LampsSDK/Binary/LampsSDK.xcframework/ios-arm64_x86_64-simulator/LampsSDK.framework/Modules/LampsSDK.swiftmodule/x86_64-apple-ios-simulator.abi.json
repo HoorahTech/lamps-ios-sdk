@@ -14258,90 +14258,90 @@
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
       "offset": 1031,
-      "length": 7,
-      "value": "\"1.0.5\""
+      "length": 9,
+      "value": "\"1.0.5.1\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 1260,
+      "offset": 1262,
       "length": 13,
       "value": "\"lampsalipay\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 3888,
+      "offset": 3890,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "IntegerLiteral",
-      "offset": 4027,
+      "offset": 4029,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "IntegerLiteral",
-      "offset": 4031,
+      "offset": 4033,
       "length": 2,
       "value": "60"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 4422,
+      "offset": 4424,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 4473,
+      "offset": 4475,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 16691,
+      "offset": 16693,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 16885,
+      "offset": 16887,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 17104,
+      "offset": 17106,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 17253,
+      "offset": 17255,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 17402,
+      "offset": 17404,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "Array",
-      "offset": 31533,
+      "offset": 31535,
       "length": 2,
       "value": "[]"
     },
@@ -14790,307 +14790,307 @@
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "BooleanLiteral",
       "offset": 837,
-      "length": 4,
-      "value": "true"
-    },
-    {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
-      "kind": "BooleanLiteral",
-      "offset": 872,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "BooleanLiteral",
-      "offset": 907,
+      "offset": 873,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "BooleanLiteral",
-      "offset": 953,
+      "offset": 908,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
+      "kind": "BooleanLiteral",
+      "offset": 954,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "BooleanLiteral",
-      "offset": 14950,
+      "offset": 14982,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 18888,
+      "offset": 18920,
       "length": 2,
       "value": "32"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 18926,
+      "offset": 18958,
       "length": 2,
       "value": "18"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "FloatLiteral",
-      "offset": 18973,
+      "offset": 19005,
       "length": 4,
       "value": "12.5"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19012,
+      "offset": 19044,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "FloatLiteral",
-      "offset": 19053,
+      "offset": 19085,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19097,
+      "offset": 19129,
       "length": 2,
       "value": "19"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19138,
+      "offset": 19170,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19185,
+      "offset": 19217,
       "length": 2,
       "value": "40"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19222,
+      "offset": 19254,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19261,
+      "offset": 19293,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19308,
+      "offset": 19340,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19350,
+      "offset": 19382,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19406,
+      "offset": 19438,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19546,
+      "offset": 19578,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19558,
+      "offset": 19590,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19622,
+      "offset": 19654,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19637,
+      "offset": 19669,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19651,
+      "offset": 19683,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19790,
+      "offset": 19822,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19800,
+      "offset": 19832,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19809,
+      "offset": 19841,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "FloatLiteral",
-      "offset": 19819,
+      "offset": 19851,
       "length": 4,
       "value": "0.10"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19860,
+      "offset": 19892,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19905,
+      "offset": 19937,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19949,
+      "offset": 19981,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 19996,
+      "offset": 20028,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20047,
+      "offset": 20079,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20097,
+      "offset": 20129,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20139,
+      "offset": 20171,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20187,
+      "offset": 20219,
       "length": 3,
       "value": "137"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20193,
+      "offset": 20225,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20205,
+      "offset": 20237,
       "length": 3,
       "value": "144"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20211,
+      "offset": 20243,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20222,
+      "offset": 20254,
       "length": 3,
       "value": "159"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20228,
+      "offset": 20260,
       "length": 3,
       "value": "255"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 20240,
+      "offset": 20272,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "StringLiteral",
-      "offset": 23473,
+      "offset": 23505,
       "length": 43,
       "value": "\"com.hupu.lamps.sdk.gameMenuDragGuideShown\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "IntegerLiteral",
-      "offset": 23900,
+      "offset": 23932,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Web\/LampsGameMenuBar.swift",
       "kind": "BooleanLiteral",
-      "offset": 23965,
+      "offset": 23997,
       "length": 4,
       "value": "true"
     },

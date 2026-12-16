@@ -652,7 +652,7 @@ SWIFT_CLASS("_TtC8LampsSDK22LampsWebViewController")
 
 /// 游戏 H5 容器：在 <code>LampsWebViewController</code> 之上增加悬浮菜单条（更多 + 关闭）。
 /// 菜单可拖拽吸边，静止 3s 收成贴边半圆弧。首次进入在菜单下提示可拖动，安装周期内只出现一次。
-/// H5 用 <code>lamps.game.actionBar</code> 显示或隐藏这条菜单。Bridge、加载、导航栏隐藏与 <code>closePage()</code> 行为与父类一致。
+/// 悬浮菜单默认隐藏。H5 用 <code>lamps.game.actionBar</code> 显示或隐藏。Bridge、加载、导航栏隐藏与 <code>closePage()</code> 行为与父类一致。
 SWIFT_CLASS("_TtC8LampsSDK26LampsGameWebViewController")
 @interface LampsGameWebViewController : LampsWebViewController
 - (void)viewDidLoad;
