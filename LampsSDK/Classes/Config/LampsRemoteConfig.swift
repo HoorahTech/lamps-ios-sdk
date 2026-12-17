@@ -88,7 +88,6 @@ final class LampsRewardAdSlot: NSObject {
         slot.channelName = LampsJSONValue.stringValue(dict["channelName"])
         slot.channelId = LampsJSONValue.stringValue(dict["channelId"])
         slot.price = cgFloatValue(dict["price"])
-        guard !slot.slotId.isEmpty else { return nil }
         return slot
     }
 

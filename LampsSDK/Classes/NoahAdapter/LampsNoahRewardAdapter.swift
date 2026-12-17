@@ -29,6 +29,10 @@ final class LampsNoahRewardAdapter: NSObject, LampsRewardAdapting {
 
     func load(from viewController: UIViewController?) {
         self.viewController = viewController
+        guard !model.slotId.isEmpty else {
+            finishLoad(success: false, error: LampsSDKError.invalidConfig("汇川 slotId 为空").nsError)
+            return
+        }
         hasRewarded = false
         startLoadTime = Date()
         startTimer()
