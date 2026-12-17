@@ -14259,7 +14259,7 @@
       "kind": "StringLiteral",
       "offset": 1031,
       "length": 9,
-      "value": "\"1.0.5.1\""
+      "value": "\"1.0.5.2\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
@@ -15258,63 +15258,63 @@
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4295,
+      "offset": 4240,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4398,
+      "offset": 4343,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4493,
+      "offset": 4438,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4611,
+      "offset": 4556,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "Array",
-      "offset": 5208,
+      "offset": 5153,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "Array",
-      "offset": 5234,
+      "offset": 5179,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "Array",
-      "offset": 5260,
+      "offset": 5205,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "Array",
-      "offset": 5286,
+      "offset": 5231,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Config\/LampsRemoteConfig.swift",
       "kind": "Array",
-      "offset": 5312,
+      "offset": 5257,
       "length": 2,
       "value": "[]"
     },
