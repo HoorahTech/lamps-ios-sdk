@@ -1,5 +1,8 @@
 import UIKit
 import LampsSDK
+#if canImport(LampsDevTools)
+import LampsDevTools
+#endif
 
 @objc(LAMPSSDKViewController)
 final class LAMPSSDKViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
