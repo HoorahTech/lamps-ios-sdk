@@ -12,6 +12,8 @@ final class LampsAlipaySDKPay: LampsAlipayPaying {
     static let shared = LampsAlipaySDKPay()
 
     private var completion: ((LampsAlipayPayOutcome) -> Void)?
+    /// 本次 `payOrder` 使用的回跳 Scheme。回跳只认这个值，避免中途改配置后对不上。
+    private var callbackScheme: String?
 
     func pay(
         order: String,
@@ -23,6 +25,7 @@ final class LampsAlipaySDKPay: LampsAlipayPaying {
             return false
         }
         self.completion = completion
+        self.callbackScheme = scheme
         LampsSDKLog.debug("alipay pay scheme=\(scheme) orderLen=\(order.count)")
         service.payOrder(order, fromScheme: scheme) { [weak self] result in
             let outcome = LampsAlipaySDKPay.outcome(from: result)
@@ -46,15 +49,17 @@ final class LampsAlipaySDKPay: LampsAlipayPaying {
     private func finish(_ outcome: LampsAlipayPayOutcome) {
         guard let current = completion else { return }
         completion = nil
+        callbackScheme = nil
         LampsSDKLog.debug(
             "alipay result status=\(outcome.resultStatus) memoLen=\(outcome.memo.count)"
         )
         current(outcome)
     }
 
-    /// 只认 SDK 固定 Scheme 下的支付宝回跳，宿主自己的 Scheme 在这里直接放过。
+    /// 只认本次支付传入的 Scheme。宿主自己的 Scheme，以及其它 App 的回跳，在这里直接放过。
     private func isLampsPayCallback(_ url: URL) -> Bool {
-        url.scheme?.caseInsensitiveCompare(Lamps.alipayURLScheme) == .orderedSame
+        guard let callbackScheme, !callbackScheme.isEmpty else { return false }
+        return url.scheme?.caseInsensitiveCompare(callbackScheme) == .orderedSame
             && url.host?.caseInsensitiveCompare("safepay") == .orderedSame
     }
 

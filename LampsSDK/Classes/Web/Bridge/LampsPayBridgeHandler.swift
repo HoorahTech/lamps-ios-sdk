@@ -40,12 +40,18 @@ final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
             return
         }
 
+        let scheme = Lamps.alipayURLScheme
+        guard !scheme.isEmpty else {
+            fail(error, message: "未配置支付宝回跳 Scheme")
+            return
+        }
+
         guard LampsAlipayPay.isAvailable else {
             fail(error, message: "宿主未集成支付宝 SDK")
             return
         }
 
-        let started = LampsAlipayPay.pay(order: order, scheme: Lamps.alipayURLScheme) { [weak self] outcome in
+        let started = LampsAlipayPay.pay(order: order, scheme: scheme) { [weak self] outcome in
             self?.complete(outcome, success: success, error: error)
         }
         if !started {

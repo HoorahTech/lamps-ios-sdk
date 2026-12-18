@@ -20,9 +20,12 @@ public final class Lamps: NSObject {
     /// 当前 SDK 版本号。
     public static let sdkVersion = "1.0.5.2"
 
-    /// 支付宝支付回跳 Scheme。宿主写入 Info.plist 的 `CFBundleURLSchemes`，不要带 `://`。
-    /// 这个值由 SDK 固定，不通过 `LampsSDKConfig` 设置。
-    public static let alipayURLScheme = "lampsalipay"
+    /// 最近一次 `start` 配置的支付宝回跳 Scheme，即 `LampsSDKConfig.alipayURLScheme`。
+    /// 尚未启动或未配置时为空。宿主把同一个值写入 Info.plist 的 `CFBundleURLSchemes`，不要带 `://`。
+    public static var alipayURLScheme: String {
+        storedConfig?.alipayURLScheme
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
 
     /// 埋点回调。`access` / `click` / `exposure` 都在 SDK 自行上报之前于主线程调用。
     ///
@@ -165,7 +168,7 @@ public final class Lamps: NSObject {
 
     /// 把支付宝 App 支付回跳交给 SDK。请在 `application(_:open:options:)` 或 Scene 的 `openURLContexts` 里调用，宿主不用判断 Scheme。
     ///
-    /// 仅当 `url.scheme` 为 `alipayURLScheme`、`url.host` 为 `safepay`，且存在进行中的 `lamps.thirdPartyPay.order` 时返回 `true`。
+    /// 仅当 `url.scheme` 为本次支付使用的 `alipayURLScheme`、`url.host` 为 `safepay`，且存在进行中的 `lamps.thirdPartyPay.order` 时返回 `true`。
     /// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
     /// 返回 `false` 时，宿主继续处理自己的 URL，包括宿主自己的支付宝支付。
     @discardableResult

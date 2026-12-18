@@ -19,6 +19,7 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
 
         let config = LampsSDKConfig()
         config.appId = "10002"
+        config.alipayURLScheme = "lampsalipay"
         config.debugLogEnabled = true
         config.userPortraits = ["sports", "game"]
         Lamps.start(config: config) { success, error in
