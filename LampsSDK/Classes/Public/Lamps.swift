@@ -18,7 +18,7 @@ public typealias LampsShowGameCenterCompletion = (Bool, Error?) -> Void
 @objcMembers
 public final class Lamps: NSObject {
     /// 当前 SDK 版本号。
-    public static let sdkVersion = "1.0.5.2"
+    public static let sdkVersion = "1.0.5.3"
 
     /// 最近一次 `start` 配置的支付宝回跳 Scheme，即 `LampsSDKConfig.alipayURLScheme`。
     /// 尚未启动或未配置时为空。宿主把同一个值写入 Info.plist 的 `CFBundleURLSchemes`，不要带 `://`。
