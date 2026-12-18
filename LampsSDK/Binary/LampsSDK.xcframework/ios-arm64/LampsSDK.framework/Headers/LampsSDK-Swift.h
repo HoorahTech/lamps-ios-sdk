@@ -393,8 +393,8 @@ SWIFT_CLASS("_TtC8LampsSDK5Lamps")
 /// 当前 SDK 版本号。
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull sdkVersion;)
 + (NSString * _Nonnull)sdkVersion SWIFT_WARN_UNUSED_RESULT;
-/// 支付宝支付回跳 Scheme。宿主写入 Info.plist 的 <code>CFBundleURLSchemes</code>，不要带 <code>://</code>。
-/// 这个值由 SDK 固定，不通过 <code>LampsSDKConfig</code> 设置。
+/// 最近一次 <code>start</code> 配置的支付宝回跳 Scheme，即 <code>LampsSDKConfig.alipayURLScheme</code>。
+/// 尚未启动或未配置时为空。宿主把同一个值写入 Info.plist 的 <code>CFBundleURLSchemes</code>，不要带 <code>://</code>。
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull alipayURLScheme;)
 + (NSString * _Nonnull)alipayURLScheme SWIFT_WARN_UNUSED_RESULT;
 /// 埋点回调。<code>access</code> / <code>click</code> / <code>exposure</code> 都在 SDK 自行上报之前于主线程调用。
@@ -438,7 +438,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) LampsSDKConf
 /// 清除当前用户。之后 <code>bridgeReady</code> 的 <code>uid</code> / <code>nickname</code> / <code>avatar</code> 为空。请在主线程调用。
 + (void)clearUserInfo;
 /// 把支付宝 App 支付回跳交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用，宿主不用判断 Scheme。
-/// 仅当 <code>url.scheme</code> 为 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
+/// 仅当 <code>url.scheme</code> 为本次支付使用的 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
 /// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
 /// 返回 <code>false</code> 时，宿主继续处理自己的 URL，包括宿主自己的支付宝支付。
 + (BOOL)handleOpenURL:(NSURL * _Nonnull)url;
@@ -674,6 +674,9 @@ SWIFT_CLASS("_TtC8LampsSDK14LampsSDKConfig")
 @interface LampsSDKConfig : NSObject <NSCopying>
 /// 分配给宿主 App 的应用 ID，必填。
 @property (nonatomic, copy) NSString * _Nonnull appId;
+/// 支付宝支付回跳 Scheme。与本包 Info.plist 的 <code>CFBundleURLSchemes</code> 保持一致，不要带 <code>://</code>。
+/// 每个宿主使用自己的值。未设置时不影响启动，发起支付宝支付会失败。
+@property (nonatomic, copy) NSString * _Nonnull alipayURLScheme;
 /// 日夜间，默认日间。打开游戏中心时未传 <code>LampsGameCenterConfig</code> 则用该值。
 @property (nonatomic) enum LampsDayNightMode dayNightMode;
 /// 是否打印 <code>[LampsSDK]</code> 调试日志。正式包请保持关闭。

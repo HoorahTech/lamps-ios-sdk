@@ -23,7 +23,9 @@ public typealias LampsStartCompletion = (Swift::Bool, (any Swift::Error)?) -> Sw
 public typealias LampsShowGameCenterCompletion = (Swift::Bool, (any Swift::Error)?) -> Swift::Void
 @objc @_inheritsConvenienceInitializers @objcMembers final public class Lamps : ObjectiveC::NSObject {
   @objc public static let sdkVersion: Swift::String
-  @objc public static let alipayURLScheme: Swift::String
+  @objc public static var alipayURLScheme: Swift::String {
+    @objc get
+  }
   @objc public static var trackHandler: LampsSDK::LampsTrackHandler?
   @nonobjc public static var behaviorHandler: LampsSDK::LampsBehaviorHandler?
   @objc(setBehaviorHandler:) public static func setBehaviorHandler(_ handler: ((LampsSDK::LampsBehavior) -> Swift::Void)?)
@@ -139,6 +141,7 @@ public typealias LampsBehaviorHandler = (LampsSDK::LampsBehavior) -> Swift::Void
 }
 @objc @_inheritsConvenienceInitializers @objcMembers final public class LampsSDKConfig : ObjectiveC::NSObject, Foundation::NSCopying {
   @objc final public var appId: Swift::String
+  @objc final public var alipayURLScheme: Swift::String
   @objc final public var dayNightMode: LampsSDK::LampsDayNightMode
   @objc final public var debugLogEnabled: Swift::Bool
   @objc final public var userPortraits: [Swift::String]
