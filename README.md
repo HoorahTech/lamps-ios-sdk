@@ -47,6 +47,7 @@ pod 'LampsSDK', :git => 'git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git', :branch 
 # pod 'LampsSDK/NoahAdapter'   # 已有 NoahSDK 时用这个，勿与 Noah 同时开
 # pod 'LampsSDK/TakuAdapter'   # 已有 AnyThinkiOS 时用这个，勿与 Taku 同时开
 # pod 'LampsSDK/AlipayAdapter' # 宿主已有 AlipaySDK 时打开。不拉支付宝 SDK，须挂搜索路径
+# pod 'LampsSDK/WeChatAdapter' # 宿主已有微信 SDK 时打开。不拉微信 SDK，须挂头文件路径
 #
 # 注意：*Adapter 不声明三方 dependency，但源码无条件 import 对应 module。
 # 宿主须在 post_install 把已有 SDK 的 FRAMEWORK_SEARCH_PATHS 挂到 LampsSDK（并建议 add_dependency），
@@ -98,6 +99,7 @@ import LampsSDK
 let config = LampsSDKConfig()
 config.appId = "your-app-id"
 config.alipayURLScheme = "your-app-alipay"
+config.wechatUniversalLink = "https://your.domain/path/"
 config.debugLogEnabled = true
 config.userPortraits = ["sports", "game"]
 Lamps.start(config: config) { success, error in
@@ -336,8 +338,9 @@ window.webkit.messageHandlers.chatMessage.postMessage({
 | `uid` | string | `LampsUserInfo.userId`。未传入或已 `clearUserInfo` 时为空串 |
 | `nickname` | string | 昵称 |
 | `avatar` | string | 头像地址 |
+| `payChannels` | string[] | 当前可用支付渠道。未接支付模块为 `[]`；支付宝为 `alipay`，微信为 `wxpay` |
 
-同一份客户端参数也会放进 `lamps.common.track` 的上报 body。
+同一份客户端参数也会放进 `lamps.common.track` 的上报 body。`payChannels` 只在 `bridgeReady` 里。
 
 Native 主动调 H5 会执行（H5 需实现 `window.HoorahBridge._handle_`）：
 
@@ -576,7 +579,9 @@ H5 调用 `lamps.thirdPartyPay.order`。入参对齐虎扑 `hupu.thirdPartyPay.o
 
 二进制由 `LampsAlipayAdapter.podspec` 单独出包，编译期依赖 `AlipaySDK-iOS` 15.8.16，xcframework 不内嵌支付宝。宿主运行时仍使用自己的 `AlipaySDK`。
 
-`lamps.common.bridgeReady` 额外带回 `supportedBridges`：字符串数组，表示当前客户端实际可用的 Bridge。第一版只收录支付；`AlipayAdapter` 已注册时包含 `lamps.thirdPartyPay.order`，未接入时为空数组。这个字段只在 `bridgeReady` 里，不进 `lamps.common.track`。
+`lamps.common.bridgeReady` 额外带回 `supportedBridges`：字符串数组，表示当前客户端实际可用的 Bridge。第一版只收录支付；`AlipayAdapter` 或 `WeChatAdapter` 已注册时包含 `lamps.thirdPartyPay.order`，都未接入时为空数组。这个字段只在 `bridgeReady` 里，不进 `lamps.common.track`。
+
+同一回调还带回 `payChannels`：字符串数组，表示当前可用的支付渠道，方便 H5 在调支付前展示入口。未接支付模块时为 `[]`；只接支付宝为 `["alipay"]`；只接微信为 `["wxpay"]`；两个都接为 `["alipay", "wxpay"]`。下单时微信渠道仍传 `channel: "weixin"`。这个字段只在 `bridgeReady` 里。
 
 回跳 Scheme 由宿主在 `LampsSDKConfig.alipayURLScheme` 设置，每个 App 使用自己的值。同一个字符串写入 Info.plist 的 `CFBundleURLSchemes`，不要带 `://`。`Lamps.alipayURLScheme` 读取最近一次 `start` 的这个值；未设置时为空，发起支付会失败。
 
@@ -605,7 +610,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `channel` | string | 是 | 目前只支持 `alipay` |
+| `channel` | string | 是 | `alipay` 或 `weixin` |
 | `orderInfo` | string | 是 | 支付宝订单串 |
 
 ```json
@@ -637,6 +642,90 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 参数不合法、未配置 `alipayURLScheme`，或未接入 `AlipayAdapter` 时，error 回调只有 `msg`，例如 `未配置支付宝回跳 Scheme`、`宿主未集成支付宝 SDK`。
 
+### 微信支付 Bridge
+
+同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `weixin`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。
+
+源码里是 `import WeChatSDK`。SNS 里的静态库没有 module map，Adapter 补了一份同名 module（`WeChatAdapter/Module`）。podspec 用 `preserve_paths` 留在沙盒里，并把虎扑头文件目录挂到 `HEADER_SEARCH_PATHS`：`${PODS_ROOT}/SNS/SocialKit/weChat`、`${PODS_ROOT}/Headers/Public/SNS`。SDK 放在别处时要自行改路径。本地编虎扑工程时，还要把这些路径挂到 `LampsSDK` target。
+
+二进制由 `LampsWeChatAdapter.podspec` 单独出包，编译期依赖 `WechatOpenSDK-XCFramework` 2.1.0（`.a` 版 `WechatOpenSDK` 排除模拟器 arm64，不能用来出模拟器包），xcframework 不内嵌微信。宿主运行时仍使用自己的微信 SDK。
+
+Universal Link 由宿主在 `LampsSDKConfig.wechatUniversalLink` 设置，每个 App 使用自己的值，并登记到微信开放平台和 Associated Domains。`Lamps.wechatUniversalLink` 读取最近一次 `start` 的这个值；未设置时为空，发起支付会失败。URL Scheme 使用本次订单的微信 AppID。`LSApplicationQueriesSchemes` 需要包含 `weixin`、`weixinULAPI`、`weixinURLParamsAPI`。
+
+微信支付回跳可能走 URL，也可能走 Universal Link。宿主先交给 SDK，返回 `false` 再处理自己的微信分享、登录或支付：
+
+```swift
+func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+) -> Bool {
+    if Lamps.handleOpenURL(url) { return true }
+    return false
+}
+
+func application(
+    _ application: UIApplication,
+    continue userActivity: NSUserActivity,
+    restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+) -> Bool {
+    if Lamps.handleOpenUniversalLink(userActivity) { return true }
+    return false
+}
+```
+
+`handleOpenURL` / `handleOpenUniversalLink` 仅在有进行中的 Lamps 微信支付，且微信 SDK 接住这次回跳时返回 `true`。没有进行中的支付时返回 `false`，避免抢走宿主自己的微信回调。
+
+`weixin` 入参 `data`：
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `channel` | string | 是 | `weixin` |
+| `backInfo` | object | 是 | 微信下单参数 |
+| `backInfo.appid` | string | 是 | 微信 AppID |
+| `backInfo.partnerid` | string | 是 | 商户号 |
+| `backInfo.prepayid` | string | 是 | 预支付单号 |
+| `backInfo.package` | string | 是 | 固定为 `Sign=WXPay` |
+| `backInfo.noncestr` | string | 是 | 随机串 |
+| `backInfo.timestamp` | string / number | 是 | 秒级时间戳 |
+| `backInfo.sign` | string | 是 | 签名 |
+
+```json
+{
+  "channel": "weixin",
+  "backInfo": {
+    "appid": "wx...",
+    "partnerid": "...",
+    "prepayid": "...",
+    "package": "Sign=WXPay",
+    "noncestr": "...",
+    "timestamp": "1412000000",
+    "sign": "..."
+  }
+}
+```
+
+微信 `errCode` 为 `0` 走成功回调，其余走 error 回调：
+
+| `errCode` | 回调 | `msg` |
+| --- | --- | --- |
+| `0` | success | `success` |
+| `-2` | error | `cancel` |
+| 其它 | error | `fail` |
+
+成功示例：
+
+```json
+{
+  "msg": "success",
+  "channel": "weixin",
+  "errCode": 0,
+  "errStr": ""
+}
+```
+
+参数不合法、未配置 `wechatUniversalLink`、未安装微信，或未接入 `WeChatAdapter` 时，error 回调只有 `msg`，例如 `未配置微信 Universal Link`、`未安装微信`、`宿主未集成微信 SDK`。
+
 ## 手动 Framework（xcframework）集成
 
 ### 出包
@@ -646,7 +735,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 # 产物：build/xcframeworks/LampsSDK-iOS-1.0.5.3/
 ```
 
-产出 7 个包：`LampsSDK`（Core）+ 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝不进 `ThirdParty`，宿主自备 `AlipaySDK`。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
+产出 8 个包：`LampsSDK`（Core）+ 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsWeChatAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝、微信不进 `ThirdParty`，宿主自备对应 SDK。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
 
 详细接入（无 / 全有 / 只有部分广告 SDK）见 [scripts/FRAMEWORK_INTEGRATION.md](scripts/FRAMEWORK_INTEGRATION.md)。
 
@@ -669,3 +758,4 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 | `LampsSDK/TakuAdapter` | `Adapters/LampsTakuAdapter.xcframework`（宿主自备 AnyThinkiOS） |
 | `LampsSDK/Taku` | Adapter + `ThirdParty/AnyThinkiOS` |
 | `LampsSDK/AlipayAdapter` | `Adapters/LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK） |
+| `LampsSDK/WeChatAdapter` | `Adapters/LampsWeChatAdapter.xcframework`（宿主自备微信 SDK） |

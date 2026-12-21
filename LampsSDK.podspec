@@ -128,6 +128,26 @@ Pod::Spec.new do |s|
     end
   end
 
+  # 不声明微信 SDK，避免再拉一份。虎扑微信 SDK 在 SNS 里，是静态库，没有 module map。
+  # 这里补一份同名 module，源码才能 `import WeChatSDK`。
+  # 搜索路径按虎扑 SNS 布局写；宿主把 SDK 放在别处时要自行改路径。
+  # Module 不进 source_files。:path 开发库保留原目录，所以能编过；
+  # :git / 版本库会删掉未声明文件，必须 preserve_paths，否则报 No such module 'WeChatSDK'。
+  s.subspec 'WeChatAdapter' do |ss|
+    ss.dependency 'LampsSDK/Core'
+    if use_binary
+      ss.vendored_frameworks = 'LampsSDK/Binary/Adapters/LampsWeChatAdapter.xcframework'
+      ss.pod_target_xcconfig = binary_adapter_xcconfig
+    else
+      ss.source_files = 'LampsSDK/Classes/WeChatAdapter/*.{swift,m,h}'
+      ss.preserve_paths = 'LampsSDK/Classes/WeChatAdapter/Module/*'
+      ss.pod_target_xcconfig = {
+        'SWIFT_INCLUDE_PATHS' => '$(inherited) $(PODS_TARGET_SRCROOT)/LampsSDK/Classes/WeChatAdapter/Module',
+        'HEADER_SEARCH_PATHS' => '$(inherited) "${PODS_ROOT}/SNS/SocialKit/weChat" "${PODS_ROOT}/Headers/Public/SNS"'
+      }
+    end
+  end
+
   s.subspec 'CSJ' do |ss|
     ss.dependency 'LampsSDK/CSJAdapter'
     ss.dependency 'Ads-CN/BUAdSDK'
@@ -191,8 +211,6 @@ Pod::Spec.new do |s|
       ss.pod_target_xcconfig = {
         'OTHER_LDFLAGS' => '$(inherited) -ObjC'
       }
-    else
-      ss.source_files = 'LampsSDK/Classes/Debug/**/*.{swift,m,h}'
     end
   end
 end

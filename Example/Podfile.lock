@@ -16,64 +16,81 @@ PODS:
   - AFNetworking/Serialization (4.0.1)
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
+  - AlipaySDK-iOS (15.8.16)
   - GDTDevToolSDK (1.9)
   - GDTMobSDK (4.16.12)
-  - LampsSDK/Core (1.0.4)
-  - LampsSDK/CSJ (1.0.4):
-    - Ads-CN/BUAdSDK
-    - LampsSDK/CSJAdapter
-  - LampsSDK/CSJAdapter (1.0.4):
-    - LampsSDK/Core
-  - LampsSDK/DevTools (1.0.4):
+  - LampsDevTools (1.0.5.3):
     - Ads-CN/BUAdTestMeasurement
     - GDTDevToolSDK
+    - LampsSDK/Core (= 1.0.5.3)
+  - LampsSDK/AlipayAdapter (1.0.5.3):
     - LampsSDK/Core
-  - LampsSDK/GDT (1.0.4):
+  - LampsSDK/Core (1.0.5.3)
+  - LampsSDK/CSJ (1.0.5.3):
+    - Ads-CN/BUAdSDK
+    - LampsSDK/CSJAdapter
+  - LampsSDK/CSJAdapter (1.0.5.3):
+    - LampsSDK/Core
+  - LampsSDK/GDT (1.0.5.3):
     - GDTMobSDK
     - LampsSDK/GDTAdapter
-  - LampsSDK/GDTAdapter (1.0.4):
+  - LampsSDK/GDTAdapter (1.0.5.3):
     - LampsSDK/Core
-  - LampsSDK/Noah (1.0.4):
+  - LampsSDK/Noah (1.0.5.3):
     - AFNetworking
     - LampsSDK/NoahAdapter
     - SDWebImage
     - YYModel
-  - LampsSDK/NoahAdapter (1.0.4):
+  - LampsSDK/NoahAdapter (1.0.5.3):
+    - LampsSDK/Core
+  - LampsSDK/WeChatAdapter (1.0.5.3):
     - LampsSDK/Core
   - SDWebImage (5.21.7):
     - SDWebImage/Core (= 5.21.7)
   - SDWebImage/Core (5.21.7)
+  - WechatOpenSDK-XCFramework (2.1.0)
   - YYModel (1.0.4)
 
 DEPENDENCIES:
+  - AlipaySDK-iOS (= 15.8.16)
+  - LampsDevTools (from `../`)
+  - LampsSDK/AlipayAdapter (from `../`)
   - LampsSDK/Core (from `../`)
   - LampsSDK/CSJ (from `../`)
-  - LampsSDK/DevTools (from `../`)
   - LampsSDK/GDT (from `../`)
   - LampsSDK/Noah (from `../`)
+  - LampsSDK/WeChatAdapter (from `../`)
+  - WechatOpenSDK-XCFramework (= 2.1.0)
 
 SPEC REPOS:
   trunk:
     - Ads-CN
     - AFNetworking
+    - AlipaySDK-iOS
     - GDTDevToolSDK
     - GDTMobSDK
     - SDWebImage
+    - WechatOpenSDK-XCFramework
     - YYModel
 
 EXTERNAL SOURCES:
+  LampsDevTools:
+    :path: "../"
   LampsSDK:
     :path: "../"
 
 SPEC CHECKSUMS:
   Ads-CN: b8df0694488a620451b706b2a8c555c316659e61
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
+  AlipaySDK-iOS: 5e6011fbd546e7db6b43c1f527d164ee63f3d7cb
   GDTDevToolSDK: 18424c3599f830bd7f37975fc267d998f904f632
   GDTMobSDK: 1e7818880063ba81fa87762c01cfcfb99779ee06
-  LampsSDK: d19cb69c465e744329d316512556157730411350
+  LampsDevTools: 4e881f9bce4c4dbac4fa1428023fc1219d2e083f
+  LampsSDK: 18dfed7ea50104552d292c45936de3d5cc8bbc42
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
+  WechatOpenSDK-XCFramework: 2804ce44eb6364cb5772f2b779a83a524cb6eb2b
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
 
-PODFILE CHECKSUM: 084e1234b0dbb279a94d2086e0ead68a156fa110
+PODFILE CHECKSUM: 4b0bc7590445c25d0b3310062fd02558ecf24a13
 
 COCOAPODS: 1.16.2

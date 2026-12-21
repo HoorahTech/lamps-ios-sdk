@@ -15,6 +15,10 @@ public final class LampsSDKConfig: NSObject, NSCopying {
     ///
     /// 每个宿主使用自己的值。未设置时不影响启动，发起支付宝支付会失败。
     public var alipayURLScheme: String = ""
+    /// 微信支付 Universal Link。与微信开放平台、Associated Domains 中登记的值保持一致。
+    ///
+    /// 每个宿主使用自己的值。未设置时不影响启动，发起微信支付会失败。
+    public var wechatUniversalLink: String = ""
     /// 日夜间，默认日间。打开游戏中心时未传 `LampsGameCenterConfig` 则用该值。
     public var dayNightMode: LampsDayNightMode = .day
     /// 是否打印 `[LampsSDK]` 调试日志。正式包请保持关闭。
@@ -48,6 +52,7 @@ public final class LampsSDKConfig: NSObject, NSCopying {
         let config = LampsSDKConfig()
         config.appId = appId
         config.alipayURLScheme = alipayURLScheme
+        config.wechatUniversalLink = wechatUniversalLink
         config.dayNightMode = dayNightMode
         config.debugLogEnabled = debugLogEnabled
         config.userPortraits = userPortraits

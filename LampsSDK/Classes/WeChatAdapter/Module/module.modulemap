@@ -1,0 +1,4 @@
+module WeChatSDK {
+    header "LampsWeChatSDKUmbrella.h"
+    export *
+}

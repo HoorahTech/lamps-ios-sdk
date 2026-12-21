@@ -11,6 +11,7 @@ LampsSDK/Binary/
     LampsGDTAdapter.xcframework
     LampsNoahAdapter.xcframework
     LampsAlipayAdapter.xcframework
+    LampsWeChatAdapter.xcframework
 ```
 
 切换源码 / 二进制：改 `LampsSDK.podspec` 顶部的 `use_binary`，然后宿主 `pod install`。

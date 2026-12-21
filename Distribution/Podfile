@@ -23,6 +23,10 @@ target 'XCBuildHost' do
   # 与虎扑当前 AlipaySDK-iOS 对齐。只给 LampsAlipayAdapter 编译，不打进 xcframework。
   pod 'AlipaySDK-iOS', '15.8.16'
   pod 'LampsAlipayAdapter', :path => '../'
+  # 只给 LampsWeChatAdapter 编译，不打进 xcframework。
+  # WechatOpenSDK 的 .a 排除模拟器 arm64，出包用官方 XCFramework。宿主运行时仍用 SNS 里的微信 SDK。
+  pod 'WechatOpenSDK-XCFramework', '2.1.0'
+  pod 'LampsWeChatAdapter', :path => '../'
   pod 'LampsDevTools', :path => '../'
 end
 

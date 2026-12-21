@@ -27,6 +27,13 @@ public final class Lamps: NSObject {
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
 
+    /// 最近一次 `start` 配置的微信支付 Universal Link，即 `LampsSDKConfig.wechatUniversalLink`。
+    /// 尚未启动或未配置时为空。宿主把同一个值登记到微信开放平台和 Associated Domains。
+    public static var wechatUniversalLink: String {
+        storedConfig?.wechatUniversalLink
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+
     /// 埋点回调。`access` / `click` / `exposure` 都在 SDK 自行上报之前于主线程调用。
     ///
     /// 请在主线程设置。回调与 SDK 自己的 `/api/v1/event/report` 并行，不表示服务端已收到。
@@ -166,15 +173,29 @@ public final class Lamps: NSObject {
         LampsSDKLog.debug("clear user")
     }
 
-    /// 把支付宝 App 支付回跳交给 SDK。请在 `application(_:open:options:)` 或 Scene 的 `openURLContexts` 里调用，宿主不用判断 Scheme。
+    /// 把支付回跳 URL 交给 SDK。请在 `application(_:open:options:)` 或 Scene 的 `openURLContexts` 里调用，宿主不用判断 Scheme。
     ///
-    /// 仅当 `url.scheme` 为本次支付使用的 `alipayURLScheme`、`url.host` 为 `safepay`，且存在进行中的 `lamps.thirdPartyPay.order` 时返回 `true`。
+    /// 支付宝：仅当 `url.scheme` 为本次支付使用的 `alipayURLScheme`、`url.host` 为 `safepay`，且存在进行中的支付宝 `lamps.thirdPartyPay.order` 时返回 `true`。
     /// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
-    /// 返回 `false` 时，宿主继续处理自己的 URL，包括宿主自己的支付宝支付。
+    /// 微信：仅当存在进行中的微信 `lamps.thirdPartyPay.order`，且微信 SDK 接住该 URL 时返回 `true`。
+    /// 返回 `false` 时，宿主继续处理自己的 URL，包括宿主自己的支付宝或微信支付。
     @discardableResult
     @objc(handleOpenURL:)
     public static func handleOpenURL(_ url: URL) -> Bool {
-        LampsAlipayPay.handleOpenURL(url)
+        if LampsAlipayPay.handleOpenURL(url) {
+            return true
+        }
+        return LampsWeChatPay.handleOpenURL(url)
+    }
+
+    /// 把微信 Universal Link 回跳交给 SDK。请在 `application(_:continue:restorationHandler:)` 或 Scene 的 `continue userActivity` 里调用。
+    ///
+    /// 仅当存在进行中的微信 `lamps.thirdPartyPay.order`，且微信 SDK 接住该 Universal Link 时返回 `true`。
+    /// 返回 `false` 时，宿主继续处理自己的 Universal Link，包括宿主自己的微信分享、登录或支付。
+    @discardableResult
+    @objc(handleOpenUniversalLink:)
+    public static func handleOpenUniversalLink(_ userActivity: NSUserActivity) -> Bool {
+        LampsWeChatPay.handleOpenUniversalLink(userActivity)
     }
 
     /// 在宿主导航栈中打开游戏中心。请先 `start` 成功。

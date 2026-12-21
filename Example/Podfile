@@ -13,15 +13,61 @@ target 'LampsSDK_Example' do
     'CSJ',
     'GDT',
     'Noah',
-    'DevTools'
+    'AlipayAdapter',
+    'WeChatAdapter'
   ]
+
+  # 源码模式调试页走独立模块，模块名与二进制一致：import LampsDevTools。
+  # LampsSDK/DevTools 只在 use_binary = true 时引入 xcframework。
+  pod 'LampsDevTools', :path => '../'
+
+  # Adapter 不声明三方 dependency。Demo 自己拉支付宝 / 微信 SDK，供源码 import。
+  pod 'AlipaySDK-iOS', '15.8.16'
+  # WechatOpenSDK 的 .a 排除模拟器 arm64，Demo 用官方 XCFramework。
+  pod 'WechatOpenSDK-XCFramework', '2.1.0'
 
   target 'LampsSDK_Tests' do
     inherit! :search_paths
   end
 end
 
+# 给 LampsSDK 挂上支付宝 / 微信搜索路径，并保证对应 target 先展开再编译 Adapter。
+def lamps_wire_demo_pay_sdks(installer)
+  lamps = installer.pods_project.targets.find { |t| t.name == 'LampsSDK' }
+  return unless lamps
+
+  framework_paths = [
+    '"${PODS_ROOT}/AlipaySDK-iOS"',
+    '"${PODS_XCFRAMEWORKS_BUILD_DIR}/AlipaySDK-iOS"',
+    '"${PODS_ROOT}/WechatOpenSDK-XCFramework"',
+    '"${PODS_XCFRAMEWORKS_BUILD_DIR}/WechatOpenSDK-XCFramework"'
+  ]
+  header_paths = [
+    '"${PODS_ROOT}/WechatOpenSDK-XCFramework/WechatOpenSDK.xcframework/ios-arm64/WechatOpenSDK.framework/Headers"',
+    '"${PODS_XCFRAMEWORKS_BUILD_DIR}/WechatOpenSDK-XCFramework/WechatOpenSDK.framework/Headers"'
+  ]
+
+  lamps.build_configurations.each do |config|
+    fsp = config.build_settings['FRAMEWORK_SEARCH_PATHS']
+    fsp = fsp.is_a?(Array) ? fsp.dup : [fsp || '$(inherited)']
+    framework_paths.each { |path| fsp << path unless fsp.include?(path) }
+    config.build_settings['FRAMEWORK_SEARCH_PATHS'] = fsp
+
+    hsp = config.build_settings['HEADER_SEARCH_PATHS']
+    hsp = hsp.is_a?(Array) ? hsp.dup : [hsp || '$(inherited)']
+    header_paths.each { |path| hsp << path unless hsp.include?(path) }
+    config.build_settings['HEADER_SEARCH_PATHS'] = hsp
+  end
+
+  %w[AlipaySDK-iOS WechatOpenSDK-XCFramework].each do |pod_name|
+    dep_target = installer.pods_project.targets.find { |t| t.name == pod_name }
+    next unless dep_target
+    lamps.add_dependency(dep_target)
+  end
+end
+
 post_install do |installer|
+  lamps_wire_demo_pay_sdks(installer)
   minimum = Gem::Version.new(demo_ios_target)
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
