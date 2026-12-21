@@ -24,6 +24,25 @@ enum LampsJSONValue {
         return defaultValue
     }
 
+    /// String / NSNumber → Double。`null`、布尔、非数字返回 `nil`。
+    static func doubleValue(_ value: Any?) -> Double? {
+        if value == nil || value is NSNull {
+            return nil
+        }
+        if let number = value as? NSNumber {
+            if CFGetTypeID(number) == CFBooleanGetTypeID() {
+                return nil
+            }
+            return number.doubleValue
+        }
+        if let text = value as? String {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { return nil }
+            return Double(trimmed)
+        }
+        return nil
+    }
+
     /// Bool / NSNumber / `"true"` `"false"` `"1"` `"0"` → Bool；缺失或无法解析返回 `defaultValue`。
     static func boolValue(_ value: Any?, default defaultValue: Bool = false) -> Bool {
         if value == nil || value is NSNull {

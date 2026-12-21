@@ -53,9 +53,10 @@ final class LampsRewardSession: NSObject {
             return
         }
 
-        let timeout = 1500
+        let timeout = Lamps.remoteConfig?.adTimeoutMs
+            ?? Int((LampsRemoteConfig.defaultAdTimeoutTime * 1000).rounded())
         let requestId = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
-        LampsSDKLog.debug("reward session start requestId=\(requestId)", category: .reward)
+        LampsSDKLog.debug("reward session start requestId=\(requestId) timeoutMs=\(timeout)", category: .reward)
         var built: [LampsRewardAdModel] = []
         for slot in slots {
             guard let channel = LampsRewardChannel.from(channelId: slot.channelId) else {

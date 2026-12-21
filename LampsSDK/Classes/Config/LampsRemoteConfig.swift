@@ -18,6 +18,16 @@ final class LampsRemoteConfig: NSObject {
     var gamePlayPageTemplate: String = ""
     /// Config 接口刷新间隔，单位秒。未下发或小于等于 0 时为 5 分钟。
     var autoReloadTime: TimeInterval = 5 * 60
+    /// 激励视频单渠道加载超时，单位秒。未下发、非数字或小于等于 0 时为 2 秒。
+    var adTimeoutTime: TimeInterval = LampsRemoteConfig.defaultAdTimeoutTime
+
+    /// 未下发 `adTimeoutTime` 时的激励加载超时。
+    static let defaultAdTimeoutTime: TimeInterval = 2
+
+    /// `adTimeoutTime` 换成毫秒，供各渠道加载计时使用。
+    var adTimeoutMs: Int {
+        max(1, Int((adTimeoutTime * 1000).rounded()))
+    }
 
     static func parse(from data: [String: Any]?) -> LampsRemoteConfig? {
         guard let data = data else { return nil }
@@ -36,6 +46,9 @@ final class LampsRemoteConfig: NSObject {
         let reloadSeconds = LampsJSONValue.intValue(data["autoReloadTime"])
         if reloadSeconds > 0 {
             config.autoReloadTime = TimeInterval(reloadSeconds)
+        }
+        if let timeoutSeconds = LampsJSONValue.doubleValue(data["adTimeoutTime"]), timeoutSeconds > 0 {
+            config.adTimeoutTime = timeoutSeconds
         }
         if let links = data["monitorLinks"] as? [String: Any] {
             config.monitorLinks = LampsMonitorLinks.parse(from: links)

@@ -60,7 +60,7 @@ enum LampsConfigService {
                     environment: LampsEnvironmentStore.current
                 )
                 LampsSDKLog.debug(
-                    "config ok slots=\(remote.rewardAdSlots.count) tokenLen=\(remote.token.count) cidLen=\(remote.cid.count) ip=\(remote.clientIp) gameCenter=\(!remote.gameCenterPage.isEmpty) gamePage=\(!remote.gamePlayPageTemplate.isEmpty)",
+                    "config ok slots=\(remote.rewardAdSlots.count) tokenLen=\(remote.token.count) cidLen=\(remote.cid.count) ip=\(remote.clientIp) gameCenter=\(!remote.gameCenterPage.isEmpty) gamePage=\(!remote.gamePlayPageTemplate.isEmpty) adTimeout=\(remote.adTimeoutTime)",
                     category: .startup
                 )
                 completion(.success(remote))

@@ -444,6 +444,7 @@ public final class Lamps: NSObject {
         clientIp: \(remote?.clientIp ?? "-")
         channels(\(remote?.channelList.count ?? 0)): \(channels)
         slots(\(remote?.rewardAdSlots.count ?? 0)): \(slots)
+        adTimeoutTime: \(remote?.adTimeoutTime ?? LampsRemoteConfig.defaultAdTimeoutTime)
         gameCenterPage: \(gameCenter.isEmpty ? "-" : gameCenter)
         gamePageUrl: \(gamePage.isEmpty ? "-" : gamePage)
         personalizedRecommend: \(config?.personalizedRecommendEnabled ?? true)

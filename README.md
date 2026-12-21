@@ -237,7 +237,7 @@ SDK 自己发出的 HTTP 请求（配置、竞价、事件上报、监测、H5 `
 
 流程对齐 `HCADCommonRewardVideoManager`（无 getOther）。穿山甲 BD 走服务端竞价 adm，PD 仍客户端加载。
 
-1. 读内部 `remoteConfig.rewardAdSlots`
+1. 读内部 `remoteConfig.rewardAdSlots`。单渠道加载超时读 `adTimeoutTime`（秒，支持小数）；未下发、非数字或小于等于 0 时默认 2 秒。穿山甲、优量汇、汇川、Taku、宿主自定义渠道共用这一超时。穿山甲服务端竞价超时仍固定 3 秒。
 2. `channelId` 映射渠道：`CSJ`→穿山甲，`GDT`→优量汇，`NOAH`→汇川，`TAKU`→Taku
 3. 已注册 Adapter **并行 load**
 4. 全部返回后按真实价格竞价，只展示赢家（汇川/穿山甲 win-loss 回告）
