@@ -1,6 +1,6 @@
 import Foundation
 
-/// 第三方支付。对齐虎扑 `hupu.thirdPartyPay.order` 的 `alipay` / `weixin` 渠道。
+/// 第三方支付。渠道为 `alipay` / `wxpay`。
 /// 真正调支付宝在 `AlipayAdapter`，调微信在 `WeChatAdapter`。Core 未注册对应 Adapter 时直接失败。
 @objcMembers
 final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
@@ -33,7 +33,7 @@ final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
         switch channel.lowercased() {
         case "alipay":
             handleAlipay(data: data, success: success, error: error)
-        case "weixin":
+        case "wxpay":
             handleWeixin(data: data, success: success, error: error)
         default:
             fail(error, message: "暂不支持该支付渠道: \(channel)")
@@ -86,7 +86,7 @@ private extension LampsPayBridgeHandler {
             appId: LampsJSONValue.stringValue(backInfo["appid"], trim: true),
             partnerId: LampsJSONValue.stringValue(backInfo["partnerid"], trim: true),
             prepayId: LampsJSONValue.stringValue(backInfo["prepayid"], trim: true),
-            package: LampsJSONValue.stringValue(backInfo["package"], trim: true),
+            packageValue: LampsJSONValue.stringValue(backInfo["package"], trim: true),
             nonceStr: LampsJSONValue.stringValue(backInfo["noncestr"], trim: true),
             timeStamp: UInt32(clamping: LampsJSONValue.intValue(backInfo["timestamp"])),
             sign: LampsJSONValue.stringValue(backInfo["sign"], trim: true)
@@ -94,7 +94,7 @@ private extension LampsPayBridgeHandler {
         guard !request.appId.isEmpty,
               !request.partnerId.isEmpty,
               !request.prepayId.isEmpty,
-              !request.package.isEmpty,
+              !request.packageValue.isEmpty,
               !request.nonceStr.isEmpty,
               request.timeStamp > 0,
               !request.sign.isEmpty else {
@@ -173,7 +173,7 @@ private extension LampsPayBridgeHandler {
         }
         let body: [AnyHashable: Any] = [
             "msg": msg,
-            "channel": "weixin",
+            "channel": "wxpay",
             "errCode": outcome.errCode,
             "errStr": outcome.errStr
         ]

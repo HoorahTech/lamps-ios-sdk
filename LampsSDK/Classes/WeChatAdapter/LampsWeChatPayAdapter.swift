@@ -42,7 +42,7 @@ final class LampsWeChatSDKPay: NSObject, LampsWeChatPaying, WXApiDelegate {
         let payReq = PayReq()
         payReq.partnerId = request.partnerId
         payReq.prepayId = request.prepayId
-        payReq.package = request.package
+        payReq.package = request.packageValue
         payReq.nonceStr = request.nonceStr
         payReq.timeStamp = request.timeStamp
         payReq.sign = request.sign

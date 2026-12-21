@@ -6,7 +6,8 @@ final class LAMPSSDKBridgeTestViewController: UIViewController {
     private lazy var stackView: UIStackView = {
         let stack = UIStackView(arrangedSubviews: [
             makeButton(title: "限宽测试", action: #selector(openWebWidthTest)),
-            makeButton(title: "操作栏和刷新", action: #selector(openGameBridgeTest))
+            makeButton(title: "操作栏和刷新", action: #selector(openGameBridgeTest)),
+            makeButton(title: "支付测试", action: #selector(openPayBridgeTest))
         ])
         stack.translatesAutoresizingMaskIntoConstraints = false
         stack.axis = .vertical
@@ -93,6 +94,12 @@ final class LAMPSSDKBridgeTestViewController: UIViewController {
         present(page, animated: true)
     }
 
+    @objc private func openPayBridgeTest() {
+        let page = LampsWebViewController(htmlString: Self.payBridgeTestHTML)
+        page.modalPresentationStyle = .fullScreen
+        present(page, animated: true)
+    }
+
     @objc private func openGameBridgeTest() {
         let page = LampsGameWebViewController(
             urlString: "https://www.lampsgame.com/lamps/index.html#/play?gameId=2&inClient=Y&appid=10002&v=12"
@@ -101,6 +108,104 @@ final class LAMPSSDKBridgeTestViewController: UIViewController {
         page.modalPresentationStyle = .fullScreen
         present(page, animated: true)
     }
+
+    /// 支付 Bridge 测试页。先读 bridgeReady.payChannels，再按渠道调 lamps.thirdPartyPay.order。
+    private static let payBridgeTestHTML = """
+        <!doctype html>
+        <html lang="zh-CN">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <style>
+            html { background: #dbeafe; color: #172554; }
+            body { margin: 0; padding: 16px; font: 16px -apple-system, sans-serif; }
+            button { margin: 0 8px 8px 0; padding: 8px 12px; font: inherit; }
+            textarea { width: 100%; min-height: 88px; margin: 0 0 12px; font: 13px ui-monospace, monospace; }
+            pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+            .hint { color: #1e3a8a; font-size: 14px; }
+          </style>
+        </head>
+        <body>
+          <h2>支付 Bridge 测试</h2>
+          <p class="hint">先点「读取 payChannels」。真实支付需要服务端签好的订单；下面的占位参数用来走通 Bridge 和错误回调。</p>
+          <button onclick="loadReady()">读取 payChannels</button>
+          <button onclick="post('lamps.ui.pageclose', {})">返回</button>
+          <p id="channels">payChannels：还没读取</p>
+          <h3>支付宝</h3>
+          <textarea id="alipayOrder" placeholder="orderInfo JSON"></textarea>
+          <button onclick="payAlipay()">支付宝支付</button>
+          <h3>微信</h3>
+          <textarea id="weixinBackInfo" placeholder="backInfo JSON"></textarea>
+          <button onclick="payWeixin()">微信支付</button>
+          <h3>异常入参</h3>
+          <button onclick="post('lamps.thirdPartyPay.order', {})">缺少 channel</button>
+          <button onclick="post('lamps.thirdPartyPay.order', { channel: 'apple' })">不支持渠道</button>
+          <pre id="result">还没有回包</pre>
+          <script>
+            let sequence = 0;
+            const result = document.getElementById('result');
+            const channels = document.getElementById('channels');
+            document.getElementById('alipayOrder').value = JSON.stringify({
+              orderInfo: 'app_id=demo&method=alipay.trade.app.pay'
+            }, null, 2);
+            document.getElementById('weixinBackInfo').value = JSON.stringify({
+              appid: 'wxdemo',
+              partnerid: '1900000109',
+              prepayid: 'wxdemo_prepay',
+              package: 'Sign=WXPay',
+              noncestr: 'demo_nonce',
+              timestamp: '1412000000',
+              sign: 'demo_sign'
+            }, null, 2);
+
+            function post(method, data) {
+              const id = 'pay_test_' + (++sequence);
+              result.textContent = '等待回包：' + id;
+              window.webkit.messageHandlers.chatMessage.postMessage({ method, data, id });
+            }
+
+            function loadReady() {
+              post('lamps.common.bridgeReady', {});
+            }
+
+            function payAlipay() {
+              let payload = {};
+              try {
+                payload = JSON.parse(document.getElementById('alipayOrder').value || '{}');
+              } catch (e) {
+                result.textContent = 'orderInfo JSON 解析失败：' + e;
+                return;
+              }
+              post('lamps.thirdPartyPay.order', {
+                channel: 'alipay',
+                orderInfo: payload.orderInfo || ''
+              });
+            }
+
+            function payWeixin() {
+              let backInfo = {};
+              try {
+                backInfo = JSON.parse(document.getElementById('weixinBackInfo').value || '{}');
+              } catch (e) {
+                result.textContent = 'backInfo JSON 解析失败：' + e;
+                return;
+              }
+              post('lamps.thirdPartyPay.order', { channel: 'wxpay', backInfo: backInfo });
+            }
+
+            window.receiveNativeMessage = function (message) {
+              result.textContent = JSON.stringify(message, null, 2);
+              const data = message && message.data;
+              if (data && Array.isArray(data.payChannels)) {
+                channels.textContent = 'payChannels：' + JSON.stringify(data.payChannels);
+              }
+            };
+
+            loadReady();
+          </script>
+        </body>
+        </html>
+        """
 
     /// 盖在线上游戏页底部。按钮走和 H5 一样的 Bridge，刷新后脚本会重新挂上。
     private static let gameBridgeTestScript = """

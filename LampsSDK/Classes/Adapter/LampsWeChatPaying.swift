@@ -6,7 +6,7 @@ public struct LampsWeChatPayRequest {
     public var appId: String
     public var partnerId: String
     public var prepayId: String
-    public var package: String
+    public var packageValue: String
     public var nonceStr: String
     public var timeStamp: UInt32
     public var sign: String
@@ -15,7 +15,7 @@ public struct LampsWeChatPayRequest {
         appId: String,
         partnerId: String,
         prepayId: String,
-        package: String,
+        packageValue: String,
         nonceStr: String,
         timeStamp: UInt32,
         sign: String
@@ -23,7 +23,7 @@ public struct LampsWeChatPayRequest {
         self.appId = appId
         self.partnerId = partnerId
         self.prepayId = prepayId
-        self.package = package
+        self.packageValue = packageValue
         self.nonceStr = nonceStr
         self.timeStamp = timeStamp
         self.sign = sign

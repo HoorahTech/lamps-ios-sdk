@@ -581,7 +581,7 @@ H5 调用 `lamps.thirdPartyPay.order`。入参对齐虎扑 `hupu.thirdPartyPay.o
 
 `lamps.common.bridgeReady` 额外带回 `supportedBridges`：字符串数组，表示当前客户端实际可用的 Bridge。第一版只收录支付；`AlipayAdapter` 或 `WeChatAdapter` 已注册时包含 `lamps.thirdPartyPay.order`，都未接入时为空数组。这个字段只在 `bridgeReady` 里，不进 `lamps.common.track`。
 
-同一回调还带回 `payChannels`：字符串数组，表示当前可用的支付渠道，方便 H5 在调支付前展示入口。未接支付模块时为 `[]`；只接支付宝为 `["alipay"]`；只接微信为 `["wxpay"]`；两个都接为 `["alipay", "wxpay"]`。下单时微信渠道仍传 `channel: "weixin"`。这个字段只在 `bridgeReady` 里。
+同一回调还带回 `payChannels`：字符串数组，表示当前可用的支付渠道，方便 H5 在调支付前展示入口。未接支付模块时为 `[]`；只接支付宝为 `["alipay"]`；只接微信为 `["wxpay"]`；两个都接为 `["alipay", "wxpay"]`。下单时微信渠道传 `channel: "wxpay"`。这个字段只在 `bridgeReady` 里。
 
 回跳 Scheme 由宿主在 `LampsSDKConfig.alipayURLScheme` 设置，每个 App 使用自己的值。同一个字符串写入 Info.plist 的 `CFBundleURLSchemes`，不要带 `://`。`Lamps.alipayURLScheme` 读取最近一次 `start` 的这个值；未设置时为空，发起支付会失败。
 
@@ -610,7 +610,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `channel` | string | 是 | `alipay` 或 `weixin` |
+| `channel` | string | 是 | `alipay` 或 `wxpay` |
 | `orderInfo` | string | 是 | 支付宝订单串 |
 
 ```json
@@ -644,7 +644,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 ### 微信支付 Bridge
 
-同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `weixin`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。
+同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `wxpay`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。
 
 源码里是 `import WeChatSDK`。SNS 里的静态库没有 module map，Adapter 补了一份同名 module（`WeChatAdapter/Module`）。podspec 用 `preserve_paths` 留在沙盒里，并把虎扑头文件目录挂到 `HEADER_SEARCH_PATHS`：`${PODS_ROOT}/SNS/SocialKit/weChat`、`${PODS_ROOT}/Headers/Public/SNS`。SDK 放在别处时要自行改路径。本地编虎扑工程时，还要把这些路径挂到 `LampsSDK` target。
 
@@ -676,11 +676,11 @@ func application(
 
 `handleOpenURL` / `handleOpenUniversalLink` 仅在有进行中的 Lamps 微信支付，且微信 SDK 接住这次回跳时返回 `true`。没有进行中的支付时返回 `false`，避免抢走宿主自己的微信回调。
 
-`weixin` 入参 `data`：
+`wxpay` 入参 `data`：
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `channel` | string | 是 | `weixin` |
+| `channel` | string | 是 | `wxpay` |
 | `backInfo` | object | 是 | 微信下单参数 |
 | `backInfo.appid` | string | 是 | 微信 AppID |
 | `backInfo.partnerid` | string | 是 | 商户号 |
@@ -692,7 +692,7 @@ func application(
 
 ```json
 {
-  "channel": "weixin",
+  "channel": "wxpay",
   "backInfo": {
     "appid": "wx...",
     "partnerid": "...",
@@ -718,7 +718,7 @@ func application(
 ```json
 {
   "msg": "success",
-  "channel": "weixin",
+  "channel": "wxpay",
   "errCode": 0,
   "errStr": ""
 }

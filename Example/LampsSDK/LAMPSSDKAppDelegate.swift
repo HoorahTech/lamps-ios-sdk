@@ -20,6 +20,7 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
         let config = LampsSDKConfig()
         config.appId = "10002"
         config.alipayURLScheme = "lampsalipay"
+        config.wechatUniversalLink = "https://www.lampsgame.com/"
         config.debugLogEnabled = true
         config.userPortraits = ["sports", "game"]
         Lamps.start(config: config) { success, error in
@@ -52,6 +53,14 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
     ) -> Bool {
         Lamps.handleOpenURL(url)
     }
+
+    func application(
+        _ application: UIApplication,
+        continue userActivity: NSUserActivity,
+        restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
+    ) -> Bool {
+        Lamps.handleOpenUniversalLink(userActivity)
+    }
 }
 
 final class LAMPSSDKSceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -70,15 +79,26 @@ final class LAMPSSDKSceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
         handle(connectionOptions.urlContexts)
+        handle(connectionOptions.userActivities)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         handle(URLContexts)
     }
 
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        _ = Lamps.handleOpenUniversalLink(userActivity)
+    }
+
     private func handle(_ contexts: Set<UIOpenURLContext>) {
         for context in contexts {
             _ = Lamps.handleOpenURL(context.url)
+        }
+    }
+
+    private func handle(_ activities: Set<NSUserActivity>) {
+        for activity in activities {
+            _ = Lamps.handleOpenUniversalLink(activity)
         }
     }
 }
