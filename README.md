@@ -604,7 +604,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 }
 ```
 
-`handleOpenURL` 仅在 Scheme 为本次支付使用的 `alipayURLScheme`、`url.host` 为 `safepay`，且有进行中的 Lamps 支付时返回 `true`，并用空的 standbyCallback 把结果交回本次 Bridge。返回 `false` 时继续走宿主自己的跳转，包括宿主自己的支付宝支付。未配置 Scheme 时，error 回调 `msg` 为 `未配置支付宝回跳 Scheme`。
+`handleOpenURL` 仅在 Scheme 为本次支付使用的 `alipayURLScheme`、`url.host` 为 `safepay`，且有进行中的 Lamps 支付时返回 `true`，并用空的 standbyCallback 把结果交回本次 Bridge。返回 `false` 时继续走宿主自己的跳转，包括宿主自己的支付宝支付。未配置 Scheme 时，error 回调 `status` 为 `fail`，`detail.msg` 为 `未配置支付宝回跳 Scheme`。
 
 入参 `data`：
 
@@ -620,9 +620,11 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 }
 ```
 
-支付宝 `resultStatus` 为 `9000` 走成功回调，其余走 error 回调：
+支付宝和微信回包结构相同：`channel` 仍为渠道名，`status` 为原来的 `success` / `cancel` / `fail`，`detail.code` 为渠道原始状态码，`detail.msg` 为渠道原始说明。
 
-| `resultStatus` | 回调 | `msg` |
+支付宝 `resultStatus` 为 `9000` 走成功回调，其余走 error 回调。`detail.code` 为 `resultStatus`，`detail.msg` 为 `memo`：
+
+| `resultStatus` | 回调 | `status` |
 | --- | --- | --- |
 | `9000` | success | `success` |
 | `6001` | error | `cancel` |
@@ -632,15 +634,16 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 ```json
 {
-  "msg": "success",
   "channel": "alipay",
-  "resultStatus": "9000",
-  "result": "",
-  "memo": ""
+  "status": "success",
+  "detail": {
+    "code": "9000",
+    "msg": ""
+  }
 }
 ```
 
-参数不合法、未配置 `alipayURLScheme`，或未接入 `AlipayAdapter` 时，error 回调只有 `msg`，例如 `未配置支付宝回跳 Scheme`、`宿主未集成支付宝 SDK`。
+参数不合法、未配置 `alipayURLScheme`，或未接入 `AlipayAdapter` 时，error 回调 `status` 为 `fail`，`detail.code` 为空，`detail.msg` 为原因，例如 `未配置支付宝回跳 Scheme`、`宿主未集成支付宝 SDK`。缺少 `channel` 时 `channel` 为空串。
 
 ### 微信支付 Bridge
 
@@ -705,9 +708,9 @@ func application(
 }
 ```
 
-微信 `errCode` 为 `0` 走成功回调，其余走 error 回调：
+微信 `errCode` 为 `0` 走成功回调，其余走 error 回调。`detail.code` 为 `errCode` 的字符串，`detail.msg` 为 `errStr`：
 
-| `errCode` | 回调 | `msg` |
+| `errCode` | 回调 | `status` |
 | --- | --- | --- |
 | `0` | success | `success` |
 | `-2` | error | `cancel` |
@@ -717,14 +720,16 @@ func application(
 
 ```json
 {
-  "msg": "success",
   "channel": "wxpay",
-  "errCode": 0,
-  "errStr": ""
+  "status": "success",
+  "detail": {
+    "code": "0",
+    "msg": ""
+  }
 }
 ```
 
-参数不合法、未配置 `wechatUniversalLink`、未安装微信，或未接入 `WeChatAdapter` 时，error 回调只有 `msg`，例如 `未配置微信 Universal Link`、`未安装微信`、`宿主未集成微信 SDK`。
+参数不合法、未配置 `wechatUniversalLink`、未安装微信，或未接入 `WeChatAdapter` 时，error 回调 `status` 为 `fail`，`detail.code` 为空，`detail.msg` 为原因，例如 `未配置微信 Universal Link`、`未安装微信`、`宿主未集成微信 SDK`。
 
 ## 手动 Framework（xcframework）集成
 

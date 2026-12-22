@@ -26,7 +26,7 @@ final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
 
         let channel = LampsJSONValue.stringValue(data["channel"], trim: true)
         guard !channel.isEmpty else {
-            fail(error, message: "缺少 channel")
+            fail(error, channel: "", message: "缺少 channel")
             return
         }
 
@@ -36,7 +36,7 @@ final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
         case "wxpay":
             handleWeixin(data: data, success: success, error: error)
         default:
-            fail(error, message: "暂不支持该支付渠道: \(channel)")
+            fail(error, channel: channel, message: "暂不支持该支付渠道: \(channel)")
         }
     }
 }
@@ -49,18 +49,18 @@ private extension LampsPayBridgeHandler {
     ) {
         let order = LampsJSONValue.stringValue(data["orderInfo"], trim: true)
         guard !order.isEmpty else {
-            fail(error, message: "orderInfo 为空")
+            fail(error, channel: "alipay", message: "orderInfo 为空")
             return
         }
 
         let scheme = Lamps.alipayURLScheme
         guard !scheme.isEmpty else {
-            fail(error, message: "未配置支付宝回跳 Scheme")
+            fail(error, channel: "alipay", message: "未配置支付宝回跳 Scheme")
             return
         }
 
         guard LampsAlipayPay.isAvailable else {
-            fail(error, message: "宿主未集成支付宝 SDK")
+            fail(error, channel: "alipay", message: "宿主未集成支付宝 SDK")
             return
         }
 
@@ -68,7 +68,7 @@ private extension LampsPayBridgeHandler {
             self?.completeAlipay(outcome, success: success, error: error)
         }
         if !started {
-            fail(error, message: "宿主未集成支付宝 SDK")
+            fail(error, channel: "alipay", message: "宿主未集成支付宝 SDK")
         }
     }
 
@@ -78,7 +78,7 @@ private extension LampsPayBridgeHandler {
         error: LampsBridgeToH5Callback?
     ) {
         guard let backInfo = dictionary(data["backInfo"]), !backInfo.isEmpty else {
-            fail(error, message: "backInfo 为空")
+            fail(error, channel: "wxpay", message: "backInfo 为空")
             return
         }
 
@@ -98,18 +98,18 @@ private extension LampsPayBridgeHandler {
               !request.nonceStr.isEmpty,
               request.timeStamp > 0,
               !request.sign.isEmpty else {
-            fail(error, message: "backInfo 不完整")
+            fail(error, channel: "wxpay", message: "backInfo 不完整")
             return
         }
 
         let universalLink = Lamps.wechatUniversalLink
         guard !universalLink.isEmpty else {
-            fail(error, message: "未配置微信 Universal Link")
+            fail(error, channel: "wxpay", message: "未配置微信 Universal Link")
             return
         }
 
         guard LampsWeChatPay.isAvailable else {
-            fail(error, message: "宿主未集成微信 SDK")
+            fail(error, channel: "wxpay", message: "宿主未集成微信 SDK")
             return
         }
 
@@ -117,7 +117,7 @@ private extension LampsPayBridgeHandler {
             self?.completeWeixin(outcome, success: success, error: error)
         }
         if !started {
-            fail(error, message: "宿主未集成微信 SDK")
+            fail(error, channel: "wxpay", message: "宿主未集成微信 SDK")
         }
     }
 
@@ -127,25 +127,28 @@ private extension LampsPayBridgeHandler {
         error: LampsBridgeToH5Callback?
     ) {
         guard !outcome.resultStatus.isEmpty else {
-            fail(error, message: outcome.message.isEmpty ? "fail" : outcome.message)
+            fail(
+                error,
+                channel: "alipay",
+                message: outcome.message.isEmpty ? "fail" : outcome.message
+            )
             return
         }
-        let msg: String
+        let status: String
         switch outcome.resultStatus {
         case "9000":
-            msg = "success"
+            status = "success"
         case "6001":
-            msg = "cancel"
+            status = "cancel"
         default:
-            msg = "fail"
+            status = "fail"
         }
-        let body: [AnyHashable: Any] = [
-            "msg": msg,
-            "channel": "alipay",
-            "resultStatus": outcome.resultStatus,
-            "result": outcome.result,
-            "memo": outcome.memo
-        ]
+        let body = callbackBody(
+            channel: "alipay",
+            status: status,
+            code: outcome.resultStatus,
+            msg: outcome.memo
+        )
         if outcome.resultStatus == "9000" {
             success?(body)
         } else {
@@ -159,24 +162,24 @@ private extension LampsPayBridgeHandler {
         error: LampsBridgeToH5Callback?
     ) {
         guard outcome.message.isEmpty else {
-            fail(error, message: outcome.message)
+            fail(error, channel: "wxpay", message: outcome.message)
             return
         }
-        let msg: String
+        let status: String
         switch outcome.errCode {
         case 0:
-            msg = "success"
+            status = "success"
         case -2:
-            msg = "cancel"
+            status = "cancel"
         default:
-            msg = "fail"
+            status = "fail"
         }
-        let body: [AnyHashable: Any] = [
-            "msg": msg,
-            "channel": "wxpay",
-            "errCode": outcome.errCode,
-            "errStr": outcome.errStr
-        ]
+        let body = callbackBody(
+            channel: "wxpay",
+            status: status,
+            code: String(outcome.errCode),
+            msg: outcome.errStr
+        )
         if outcome.errCode == 0 {
             success?(body)
         } else {
@@ -203,8 +206,24 @@ private extension LampsPayBridgeHandler {
         return nil
     }
 
-    func fail(_ error: LampsBridgeToH5Callback?, message: String) {
+    func callbackBody(
+        channel: String,
+        status: String,
+        code: String,
+        msg: String
+    ) -> [AnyHashable: Any] {
+        [
+            "channel": channel,
+            "status": status,
+            "detail": [
+                "code": code,
+                "msg": msg
+            ]
+        ]
+    }
+
+    func fail(_ error: LampsBridgeToH5Callback?, channel: String, message: String) {
         LampsSDKLog.debug("bridge thirdPartyPay.order fail: \(message)")
-        error?(["msg": message])
+        error?(callbackBody(channel: channel, status: "fail", code: "", msg: message))
     }
 }
