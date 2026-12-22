@@ -737,7 +737,7 @@ func application(
 
 ```bash
 ./scripts/build_xcframeworks.sh
-# 产物：build/xcframeworks/LampsSDK-iOS-1.0.5.3/
+# 产物：build/xcframeworks/LampsSDK-iOS-1.0.5.4/
 ```
 
 产出 8 个包：`LampsSDK`（Core）+ 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsWeChatAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝、微信不进 `ThirdParty`，宿主自备对应 SDK。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
