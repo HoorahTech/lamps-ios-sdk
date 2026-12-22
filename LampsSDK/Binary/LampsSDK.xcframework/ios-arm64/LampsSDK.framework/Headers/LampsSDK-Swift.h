@@ -382,6 +382,7 @@ SWIFT_ENUM_FWD_DECL(NSInteger, LampsBehaviorPageType)
 @class LampsSDKConfig;
 @class LampsUserInfo;
 @class NSURL;
+@class NSUserActivity;
 @class UIViewController;
 @class LampsGameCenterConfig;
 @class LampsGameConfig;
@@ -397,6 +398,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 /// 尚未启动或未配置时为空。宿主把同一个值写入 Info.plist 的 <code>CFBundleURLSchemes</code>，不要带 <code>://</code>。
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull alipayURLScheme;)
 + (NSString * _Nonnull)alipayURLScheme SWIFT_WARN_UNUSED_RESULT;
+/// 最近一次 <code>start</code> 配置的微信支付 Universal Link，即 <code>LampsSDKConfig.wechatUniversalLink</code>。
+/// 尚未启动或未配置时为空。宿主把同一个值登记到微信开放平台和 Associated Domains。
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull wechatUniversalLink;)
++ (NSString * _Nonnull)wechatUniversalLink SWIFT_WARN_UNUSED_RESULT;
 /// 埋点回调。<code>access</code> / <code>click</code> / <code>exposure</code> 都在 SDK 自行上报之前于主线程调用。
 /// 请在主线程设置。回调与 SDK 自己的 <code>/api/v1/event/report</code> 并行，不表示服务端已收到。
 /// 未设置时只走 SDK 自己的上报。回调里不要做耗时操作。
@@ -437,11 +442,16 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) LampsSDKConf
 + (void)setUserInfo:(LampsUserInfo * _Nonnull)userInfo;
 /// 清除当前用户。之后 <code>bridgeReady</code> 的 <code>uid</code> / <code>nickname</code> / <code>avatar</code> 为空。请在主线程调用。
 + (void)clearUserInfo;
-/// 把支付宝 App 支付回跳交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用，宿主不用判断 Scheme。
-/// 仅当 <code>url.scheme</code> 为本次支付使用的 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
+/// 把支付回跳 URL 交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用，宿主不用判断 Scheme。
+/// 支付宝：仅当 <code>url.scheme</code> 为本次支付使用的 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的支付宝 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
 /// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
-/// 返回 <code>false</code> 时，宿主继续处理自己的 URL，包括宿主自己的支付宝支付。
+/// 微信：仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 URL 时返回 <code>true</code>。
+/// 返回 <code>false</code> 时，宿主继续处理自己的 URL，包括宿主自己的支付宝或微信支付。
 + (BOOL)handleOpenURL:(NSURL * _Nonnull)url;
+/// 把微信 Universal Link 回跳交给 SDK。请在 <code>application(_:continue:restorationHandler:)</code> 或 Scene 的 <code>continue userActivity</code> 里调用。
+/// 仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 Universal Link 时返回 <code>true</code>。
+/// 返回 <code>false</code> 时，宿主继续处理自己的 Universal Link，包括宿主自己的微信分享、登录或支付。
++ (BOOL)handleOpenUniversalLink:(NSUserActivity * _Nonnull)userActivity;
 /// 在宿主导航栈中打开游戏中心。请先 <code>start</code> 成功。
 /// 当前页有导航栈则 <code>push</code>，否则全屏 <code>present</code>。关闭由 H5 触发，或调用页内关闭。
 /// 若希望独立全屏打开、不进入宿主导航栈，请用 <code>presentGameCenter</code>。
@@ -677,6 +687,9 @@ SWIFT_CLASS("_TtC8LampsSDK14LampsSDKConfig")
 /// 支付宝支付回跳 Scheme。与本包 Info.plist 的 <code>CFBundleURLSchemes</code> 保持一致，不要带 <code>://</code>。
 /// 每个宿主使用自己的值。未设置时不影响启动，发起支付宝支付会失败。
 @property (nonatomic, copy) NSString * _Nonnull alipayURLScheme;
+/// 微信支付 Universal Link。与微信开放平台、Associated Domains 中登记的值保持一致。
+/// 每个宿主使用自己的值。未设置时不影响启动，发起微信支付会失败。
+@property (nonatomic, copy) NSString * _Nonnull wechatUniversalLink;
 /// 日夜间，默认日间。打开游戏中心时未传 <code>LampsGameCenterConfig</code> 则用该值。
 @property (nonatomic) enum LampsDayNightMode dayNightMode;
 /// 是否打印 <code>[LampsSDK]</code> 调试日志。正式包请保持关闭。

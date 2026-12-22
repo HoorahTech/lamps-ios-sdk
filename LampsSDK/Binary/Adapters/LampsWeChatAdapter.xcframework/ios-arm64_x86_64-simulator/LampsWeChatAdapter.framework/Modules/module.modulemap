@@ -1,0 +1,10 @@
+framework module LampsWeChatAdapter {
+  umbrella header "LampsWeChatAdapter-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module LampsWeChatAdapter.Swift {
+  header "LampsWeChatAdapter-Swift.h"
+}

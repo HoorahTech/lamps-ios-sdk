@@ -1,0 +1,47 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "LampsWeChatAdapter",
+    "printedName": "LampsWeChatAdapter",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsWeChatAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsWeChatAdapter"
+      },
+      {
+        "kind": "Import",
+        "name": "WeChatSDK",
+        "printedName": "WeChatSDK",
+        "declKind": "Import",
+        "moduleName": "LampsWeChatAdapter",
+        "declAttributes": [
+          "ImplementationOnly",
+          "RawDocComment"
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/WeChatAdapter\/LampsWeChatPayAdapter.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3986,
+      "length": 5,
+      "value": "false"
+    }
+  ]
+}

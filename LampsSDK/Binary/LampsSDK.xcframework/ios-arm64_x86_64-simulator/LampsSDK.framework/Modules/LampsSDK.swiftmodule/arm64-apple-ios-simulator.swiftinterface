@@ -26,6 +26,9 @@ public typealias LampsShowGameCenterCompletion = (Swift::Bool, (any Swift::Error
   @objc public static var alipayURLScheme: Swift::String {
     @objc get
   }
+  @objc public static var wechatUniversalLink: Swift::String {
+    @objc get
+  }
   @objc public static var trackHandler: LampsSDK::LampsTrackHandler?
   @nonobjc public static var behaviorHandler: LampsSDK::LampsBehaviorHandler?
   @objc(setBehaviorHandler:) public static func setBehaviorHandler(_ handler: ((LampsSDK::LampsBehavior) -> Swift::Void)?)
@@ -44,6 +47,8 @@ public typealias LampsShowGameCenterCompletion = (Swift::Bool, (any Swift::Error
   @objc(clearUserInfo) public static func clearUserInfo()
   @discardableResult
   @objc(handleOpenURL:) public static func handleOpenURL(_ url: Foundation::URL) -> Swift::Bool
+  @discardableResult
+  @objc(handleOpenUniversalLink:) public static func handleOpenUniversalLink(_ userActivity: Foundation::NSUserActivity) -> Swift::Bool
   @objc(showGameCenterFromViewController:config:completion:) public static func showGameCenter(from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameCenterConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
   @objc(presentGameCenterFromViewController:config:completion:) public static func presentGameCenter(from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameCenterConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
   @objc(showGameWithGameId:fromViewController:config:completion:) public static func showGame(gameId: Swift::String, from viewController: UIKit::UIViewController? = nil, config: LampsSDK::LampsGameConfig? = nil, completion: LampsSDK::LampsShowGameCenterCompletion? = nil)
@@ -142,6 +147,7 @@ public typealias LampsBehaviorHandler = (LampsSDK::LampsBehavior) -> Swift::Void
 @objc @_inheritsConvenienceInitializers @objcMembers final public class LampsSDKConfig : ObjectiveC::NSObject, Foundation::NSCopying {
   @objc final public var appId: Swift::String
   @objc final public var alipayURLScheme: Swift::String
+  @objc final public var wechatUniversalLink: Swift::String
   @objc final public var dayNightMode: LampsSDK::LampsDayNightMode
   @objc final public var debugLogEnabled: Swift::Bool
   @objc final public var userPortraits: [Swift::String]
