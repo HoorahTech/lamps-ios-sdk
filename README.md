@@ -4,7 +4,7 @@
 
 当前仓库：`git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git`
 
-日常在 GitLab 开发，发版再同步 GitHub / CocoaPods。流程见 [`docs/开发与发版流程.md`](docs/开发与发版流程.md)。
+日常在 GitLab 开发，发版再同步 GitHub / CocoaPods。流程见 [`docs/开发与发版流程.md`](docs/开发与发版流程.md)。微信支付接入见 [`docs/WeChatAdapter接入.md`](docs/WeChatAdapter接入.md)。
 
 实现语言以 **Swift** 为主。公开 API 带 `@objc`，ObjC 宿主仍可调用。
 
@@ -647,7 +647,7 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 ### 微信支付 Bridge
 
-同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `wxpay`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。
+同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `wxpay`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。三方 App 接入步骤见 [`docs/WeChatAdapter接入.md`](docs/WeChatAdapter接入.md)。
 
 源码里是 `import WeChatSDK`。SNS 里的静态库没有 module map，Adapter 补了一份同名 module（`WeChatAdapter/Module`）。podspec 用 `preserve_paths` 留在沙盒里，并把虎扑头文件目录挂到 `HEADER_SEARCH_PATHS`：`${PODS_ROOT}/SNS/SocialKit/weChat`、`${PODS_ROOT}/Headers/Public/SNS`。SDK 放在别处时要自行改路径。本地编虎扑工程时，还要把这些路径挂到 `LampsSDK` target。
 
