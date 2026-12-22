@@ -116,7 +116,7 @@ final class LAMPSSDKViewController: UIViewController, UITableViewDataSource, UIT
     }
 
     @objc private func openGame() {
-        Lamps.showGame(gameId: "2", from: self) { success, error in
+        Lamps.showGame(gameId: "697", from: self) { success, error in
             if !success {
                 NSLog("[LampsSDK Demo] %@", error?.localizedDescription ?? "game unavailable")
             }

@@ -20,7 +20,7 @@ final class LAMPSSDKAppDelegate: UIResponder, UIApplicationDelegate {
         let config = LampsSDKConfig()
         config.appId = "10002"
         config.alipayURLScheme = "lampsalipay"
-        config.wechatUniversalLink = "https://www.lampsgame.com/"
+        config.wechatUniversalLink = "https://static.hoorahgo.com/share/"
         config.debugLogEnabled = true
         config.userPortraits = ["sports", "game"]
         Lamps.start(config: config) { success, error in
