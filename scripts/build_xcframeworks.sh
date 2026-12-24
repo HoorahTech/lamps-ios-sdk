@@ -18,6 +18,41 @@ VERSION="${LAMPS_SDK_VERSION:-1.0.6}"
 export LANG="${LANG:-en_US.UTF-8}"
 export LC_ALL="${LC_ALL:-en_US.UTF-8}"
 
+# 固定最低受支持工具链；SDK 仍要求兼容 iOS 12。
+EXPECTED_SWIFTLANG="6.2.0.19.9"
+MINIMUM_IOS="12.0"
+fail() { echo "error: $*" >&2; exit 1; }
+
+[[ -d "${DEVELOPER_DIR:-}" ]] || fail "请通过 DEVELOPER_DIR 指定 Xcode 26。"
+export DEVELOPER_DIR
+XCODE_VERSION="$(xcodebuild -version)"
+SWIFT_COMPILER="$(xcrun swiftc --version)"
+grep -Eq '^Xcode 26([.]|$)' <<< "$XCODE_VERSION" || fail "请使用 Xcode 26 出包。"
+[[ "$SWIFT_COMPILER" == *"swiftlang-${EXPECTED_SWIFTLANG} "* ]] || fail "需要 Swift 6.2（swiftlang-${EXPECTED_SWIFTLANG}）。"
+XCODE_BUILD="$(awk '/^Build version / { print $3 }' <<< "$XCODE_VERSION")"
+printf '==> Build toolchain:\n%s\n%s\n' "$XCODE_VERSION" "$SWIFT_COMPILER"
+grep -Eq '^[[:space:]]*use_binary[[:space:]]*=[[:space:]]*false[[:space:]]*(#.*)?$' "$ROOT/LampsSDK.podspec" || fail "出包前请将 use_binary 改为 false。"
+
+# 同步前检查接口及真实二进制的最低系统版本。
+validate_framework() {
+  local framework="$1" executable
+  [[ "$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$framework/Info.plist")" == "$MINIMUM_IOS" ]] || fail "$framework 最低系统版本必须为 iOS ${MINIMUM_IOS}。"
+  compgen -G "$framework/Modules/*.swiftmodule/*.swiftinterface" > /dev/null || fail "$framework 缺少 .swiftinterface。"
+  executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$framework/Info.plist")"
+  xcrun otool -arch all -l "$framework/$executable" | awk -v maximum="$MINIMUM_IOS" '
+    $1 == "cmd" { build = ($2 == "LC_BUILD_VERSION"); legacy = ($2 == "LC_VERSION_MIN_IPHONEOS") }
+    (build && $1 == "minos") || (legacy && $1 == "version") {
+      count++
+      split($2, actual, "."); split(maximum, limit, ".")
+      for (i = 1; i <= 3; i++) {
+        if (actual[i] + 0 > limit[i] + 0) { bad = 1; break }
+        if (actual[i] + 0 < limit[i] + 0) break
+      }
+    }
+    END { if (!count || bad) exit 1 }
+  ' || fail "$framework 含高于 iOS ${MINIMUM_IOS} 的二进制，或无法确认最低系统版本。"
+}
+
 # 将 xcassets 编成独立 bundle。静态二进制下必须与 xcframework 并列，由宿主拷进 App。
 compile_resource_bundle() {
   local dest="$1"
@@ -42,7 +77,7 @@ compile_resource_bundle() {
     --enable-on-demand-resources NO \
     --output-partial-info-plist "$partial" \
     --platform iphoneos \
-    --minimum-deployment-target 12.0 \
+    --minimum-deployment-target "$MINIMUM_IOS" \
     --target-device iphone \
     --target-device ipad \
     --compile "$dest" \
@@ -74,7 +109,7 @@ compile_resource_bundle() {
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>MinimumOSVersion</key>
-	<string>12.0</string>
+	<string>${MINIMUM_IOS}</string>
 </dict>
 </plist>
 EOF
@@ -83,7 +118,6 @@ EOF
 
 echo "==> Root: $ROOT"
 echo "==> Output: $OUT"
-echo "==> 提示: 出包前请确保 LampsSDK.podspec 中 use_binary = false（从源码编 Core）"
 
 rm -rf "$OUT" "$ARCHIVES"
 mkdir -p "$OUT" "$ARCHIVES"
@@ -147,6 +181,8 @@ build_xcframework() {
   local fw_ios fw_sim
   fw_ios="$(find_framework "$ARCHIVES/${name}-ios.xcarchive" "$name")"
   fw_sim="$(find_framework "$ARCHIVES/${name}-ios-simulator.xcarchive" "$name")"
+  validate_framework "$fw_ios"
+  validate_framework "$fw_sim"
 
   echo "==> create-xcframework $name"
   rm -rf "$OUT/${name}.xcframework"
@@ -221,6 +257,10 @@ fi
 cat > "$RELEASE/VERSIONS.txt" <<EOF
 LampsSDK=$VERSION
 BuiltAt=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+Xcode=$(head -n 1 <<< "$XCODE_VERSION")
+XcodeBuild=$XCODE_BUILD
+SwiftCompiler=$(head -n 1 <<< "$SWIFT_COMPILER")
+MinimumOSVersion=$MINIMUM_IOS
 Note=对齐宿主广告 SDK 主版本；详见 README-手动集成.md / scripts/FRAMEWORK_INTEGRATION.md
 EOF
 

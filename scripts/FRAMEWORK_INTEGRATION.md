@@ -88,7 +88,24 @@ LampsSDK-iOS-x.y.z/
 
 ## 出包命令
 
+出包基线固定为 **Xcode 26 / Apple Swift 6.2（swiftlang-6.2.0.19.9）**，SDK 最低系统版本为 iOS 12.0。需要安装对应工具链；仅设置 Swift 5 语言模式不能使新编译器产物兼容旧编译器。
+
+先将 `LampsSDK.podspec` 的 `use_binary` 改为 `false`，再执行（路径按本机实际安装位置调整）：
+
 ```bash
-./scripts/build_xcframeworks.sh
+DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh
 # 产物目录：build/xcframeworks/
 ```
+
+脚本在清理产物前检查工具链和源码模式；同步 `Binary/` 前检查各 framework 的 iOS 12.0 部署目标、Mach-O 成员最低系统版本及 `.swiftinterface` 是否存在。`VERSIONS.txt` 会记录工具链信息。完成后切回 `use_binary = true`，分别在 Xcode 26 和 Xcode 27 宿主中编译、链接并验证实际使用的模块。
+
+**现有 1.0.5～1.0.6 标签中的二进制仍由 Swift 6.4.2 编译，最低系统版本为 iOS 15.0。** 修改脚本不会修复这些已发布产物；必须用上述工具链重打全部模块，完成宿主验证后以新版本发布，不覆盖旧标签。
+
+
+### Xcode 27 特性检查
+
+当前 `LampsWebWidthLayout.hasDivision` 使用 `#if compiler(>=6.4)`：Xcode 26 / Swift 6.2 出包会移除 Duo 分隔区域检测，`lamps.ui.setWebViewWidthLimit` 仍保存开关并返回成功，但始终保持全宽。在 Xcode 27 宿主中使用该预编译包也不会恢复检测。
+
+这是当前出包基线变更后的已知功能差异，不能把“能导入模块”当成完整功能验收。若交付要求保留 Duo 限宽，须先实现并验证兼容旧编译器的检测桥接。Xcode 27.2 的 UIKit 公共头文件提供了 Objective-C 入口 `reservedRegionsOfKind:options:` 及 `divisionRegionKind`，可作为兼容方案的依据；不得直接移除编译条件后在旧 SDK 中引用新 Swift API。
+
+iOS 12 支持须以实际编译、链接和设备回归为准。当前 Core 58 个 Swift 文件已在本机 Swift 6.4.2 下通过 `arm64-apple-ios12.0` 类型检查；这不是 Xcode 26 构建通过，也不是 iOS 12 运行验证。发布仍需完成 Xcode 26 全量归档、Xcode 26/27 宿主集成，以及 iOS 12 的页面、Bridge、广告和支付回归。

@@ -75,15 +75,17 @@ use_binary = true   # true=Binary 下 xcframework；false=Classes 源码
 | `true` | `LampsSDK/Binary/*.xcframework`（含 Adapters、DevTools；业务源码不可见） |
 | `false` | `LampsSDK/Classes/**` 源码编译 |
 
-出包并同步到 Binary：
+出包固定使用 **Xcode 26 / Swift 6.2（swiftlang-6.2.0.19.9）**，SDK 部署目标为 iOS 12.0。先将 `use_binary` 改为 `false`，再执行（Xcode 路径按本机实际位置调整）：
 
 ```bash
-./scripts/build_xcframeworks.sh
+DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh
 ```
 
-切换后宿主需重新 `pod install`。二进制模式下宿主仍建议加 `-ObjC`（Adapter `+load`）。
+完成后切回 `use_binary = true` 并验证宿主集成。切换后宿主需重新 `pod install`。二进制模式下宿主仍建议加 `-ObjC`（Adapter `+load`）。
 
-本地 Demo 最低支持 iOS 15，以满足 Xcode 27.2 的构建要求；此限制仅用于示例工程及其 Pods，不改变 LampsSDK 的最低系统版本。修改 Podfile 后重新运行 `pod install`，再打开 workspace：
+现有 **1.0.5～1.0.6** 标签的二进制使用 Swift 6.4.2、最低 iOS 15.0，不能视为已经兼容 Xcode 26。上述出包配置修复须重打全部模块、验证并发布新版本后才会生效；详见 [出包说明](scripts/FRAMEWORK_INTEGRATION.md#出包命令)。
+
+本地 Demo 保持 iOS 15 的构建目标，支持在 Xcode 27.2 中开发；发布用 SDK 则通过独立 Distribution 工程按上述 Xcode 26 / iOS 12.0 基线重建。修改 Podfile 后重新运行 `pod install`，再打开 workspace：
 
 ```bash
 cd Example
@@ -736,7 +738,7 @@ func application(
 ### 出包
 
 ```bash
-./scripts/build_xcframeworks.sh
+DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh
 # 产物：build/xcframeworks/LampsSDK-iOS-1.0.6/
 ```
 
