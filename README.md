@@ -75,7 +75,7 @@ use_binary = true   # true=Binary 下 xcframework；false=Classes 源码
 | `true` | `LampsSDK/Binary/*.xcframework`（含 Adapters、DevTools；业务源码不可见） |
 | `false` | `LampsSDK/Classes/**` 源码编译 |
 
-出包固定使用 **Xcode 26 / Swift 6.2（swiftlang-6.2.0.19.9）**，SDK 部署目标为 iOS 12.0。先将 `use_binary` 改为 `false`，再执行（Xcode 路径按本机实际位置调整）：
+出包允许使用 **Xcode 26 / Swift 6.2.x**，SDK 部署目标为 iOS 12.0。先将 `use_binary` 改为 `false`，再执行（Xcode 路径按本机实际位置调整）：
 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh

@@ -18,8 +18,7 @@ VERSION="${LAMPS_SDK_VERSION:-1.0.6}"
 export LANG="${LANG:-en_US.UTF-8}"
 export LC_ALL="${LC_ALL:-en_US.UTF-8}"
 
-# 固定最低受支持工具链；SDK 仍要求兼容 iOS 12。
-EXPECTED_SWIFTLANG="6.2.0.19.9"
+# 允许 Swift 6.2.x 出包；发布前须用最低支持的 Swift 6.2.0 宿主验证。
 MINIMUM_IOS="12.0"
 fail() { echo "error: $*" >&2; exit 1; }
 
@@ -28,7 +27,7 @@ export DEVELOPER_DIR
 XCODE_VERSION="$(xcodebuild -version)"
 SWIFT_COMPILER="$(xcrun swiftc --version)"
 grep -Eq '^Xcode 26([.]|$)' <<< "$XCODE_VERSION" || fail "请使用 Xcode 26 出包。"
-[[ "$SWIFT_COMPILER" == *"swiftlang-${EXPECTED_SWIFTLANG} "* ]] || fail "需要 Swift 6.2（swiftlang-${EXPECTED_SWIFTLANG}）。"
+grep -Eq '^Apple Swift version 6[.]2([.][0-9]+)*[[:space:]]' <<< "$SWIFT_COMPILER" || fail "需要 Apple Swift 6.2.x 工具链。"
 XCODE_BUILD="$(awk '/^Build version / { print $3 }' <<< "$XCODE_VERSION")"
 printf '==> Build toolchain:\n%s\n%s\n' "$XCODE_VERSION" "$SWIFT_COMPILER"
 grep -Eq '^[[:space:]]*use_binary[[:space:]]*=[[:space:]]*false[[:space:]]*(#.*)?$' "$ROOT/LampsSDK.podspec" || fail "出包前请将 use_binary 改为 false。"

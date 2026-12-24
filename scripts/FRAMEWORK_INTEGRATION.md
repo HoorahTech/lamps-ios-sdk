@@ -88,7 +88,7 @@ LampsSDK-iOS-x.y.z/
 
 ## 出包命令
 
-出包基线固定为 **Xcode 26 / Apple Swift 6.2（swiftlang-6.2.0.19.9）**，SDK 最低系统版本为 iOS 12.0。需要安装对应工具链；仅设置 Swift 5 语言模式不能使新编译器产物兼容旧编译器。
+出包工具链允许使用 **Xcode 26 / Apple Swift 6.2.x**，SDK 最低系统版本为 iOS 12.0。允许 6.2 系列的小版本，不锁定 swiftlang build 号；发布前必须用最低支持的 Swift 6.2.0 宿主验证编译、链接，版本检查本身不代表兼容验证通过。需要安装对应工具链；仅设置 Swift 5 语言模式不能使新编译器产物兼容旧编译器。
 
 先将 `LampsSDK.podspec` 的 `use_binary` 改为 `false`，再执行（路径按本机实际安装位置调整）：
 
