@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.hmap
+*.ipa
+*.moved-aside
+
+# CocoaPods 安装产物（不要进 GitHub）
+Example/Pods/
+Distribution/Pods/
+Distribution/*.xcworkspace
+Distribution/Podfile.lock
+_Pods.xcodeproj
+
+# 内部 Cursor skill，不对外
+.cursor/
+
+# IDE
+.idea/
