@@ -15909,97 +15909,97 @@
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
       "offset": 1031,
-      "length": 7,
-      "value": "\"1.6.1\""
+      "length": 9,
+      "value": "\"1.0.6.1\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 1422,
+      "offset": 1424,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 1820,
+      "offset": 1822,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 4443,
+      "offset": 4445,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "IntegerLiteral",
-      "offset": 4582,
+      "offset": 4584,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "IntegerLiteral",
-      "offset": 4586,
+      "offset": 4588,
       "length": 2,
       "value": "60"
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 4977,
+      "offset": 4979,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "BooleanLiteral",
-      "offset": 5028,
+      "offset": 5030,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 18139,
+      "offset": 18141,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 18333,
+      "offset": 18335,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 18552,
+      "offset": 18554,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 18701,
+      "offset": 18703,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "StringLiteral",
-      "offset": 18850,
+      "offset": 18852,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Public\/Lamps.swift",
       "kind": "Array",
-      "offset": 33071,
+      "offset": 33073,
       "length": 2,
       "value": "[]"
     },
