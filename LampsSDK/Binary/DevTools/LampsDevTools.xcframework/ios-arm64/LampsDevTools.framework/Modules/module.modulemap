@@ -7,4 +7,5 @@ framework module LampsDevTools {
 
 module LampsDevTools.Swift {
   header "LampsDevTools-Swift.h"
+  requires objc
 }

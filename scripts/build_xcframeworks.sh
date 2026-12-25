@@ -34,22 +34,29 @@ grep -Eq '^[[:space:]]*use_binary[[:space:]]*=[[:space:]]*false[[:space:]]*(#.*)
 
 # 同步前检查接口及真实二进制的最低系统版本。
 validate_framework() {
-  local framework="$1" executable
+  local framework="$1" executable architectures architecture
   [[ "$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$framework/Info.plist")" == "$MINIMUM_IOS" ]] || fail "$framework 最低系统版本必须为 iOS ${MINIMUM_IOS}。"
   compgen -G "$framework/Modules/*.swiftmodule/*.swiftinterface" > /dev/null || fail "$framework 缺少 .swiftinterface。"
   executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$framework/Info.plist")"
-  xcrun otool -arch all -l "$framework/$executable" | awk -v maximum="$MINIMUM_IOS" '
-    $1 == "cmd" { build = ($2 == "LC_BUILD_VERSION"); legacy = ($2 == "LC_VERSION_MIN_IPHONEOS") }
-    (build && $1 == "minos") || (legacy && $1 == "version") {
-      count++
-      split($2, actual, "."); split(maximum, limit, ".")
-      for (i = 1; i <= 3; i++) {
-        if (actual[i] + 0 > limit[i] + 0) { bad = 1; break }
-        if (actual[i] + 0 < limit[i] + 0) break
+  architectures="$(xcrun lipo -archs "$framework/$executable")"
+  for architecture in $architectures; do
+    xcrun otool -arch "$architecture" -l "$framework/$executable" | awk -v maximum="$MINIMUM_IOS" -v architecture="$architecture" '
+      $1 == "cmd" { build = ($2 == "LC_BUILD_VERSION"); legacy = ($2 == "LC_VERSION_MIN_IPHONEOS"); platform = "" }
+      build && $1 == "platform" { platform = $2 }
+      (build && $1 == "minos") || (legacy && $1 == "version") {
+        count++
+        allowed = maximum
+        # LC_BUILD_VERSION platform 7 为 iOS 模拟器，arm64 支持始于 iOS 14。
+        if (architecture == "arm64" && platform == 7 && maximum + 0 < 14) allowed = "14.0"
+        split($2, actual, "."); split(allowed, limit, ".")
+        for (i = 1; i <= 3; i++) {
+          if (actual[i] + 0 > limit[i] + 0) { bad = 1; break }
+          if (actual[i] + 0 < limit[i] + 0) break
+        }
       }
-    }
-    END { if (!count || bad) exit 1 }
-  ' || fail "$framework 含高于 iOS ${MINIMUM_IOS} 的二进制，或无法确认最低系统版本。"
+      END { if (!count || bad) exit 1 }
+    ' || fail "$framework ($architecture) 最低系统版本校验失败，要求 iOS ${MINIMUM_IOS}（arm64 模拟器允许 iOS 14.0），或无法确认最低系统版本。"
+  done
 }
 
 # 将 xcassets 编成独立 bundle。静态二进制下必须与 xcframework 并列，由宿主拷进 App。
