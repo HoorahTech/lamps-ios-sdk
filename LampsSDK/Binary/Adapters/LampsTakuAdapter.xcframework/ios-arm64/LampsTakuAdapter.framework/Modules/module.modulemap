@@ -7,4 +7,5 @@ framework module LampsTakuAdapter {
 
 module LampsTakuAdapter.Swift {
   header "LampsTakuAdapter-Swift.h"
+  requires objc
 }

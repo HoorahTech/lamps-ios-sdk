@@ -13,10 +13,51 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/Distribution"
 OUT="$ROOT/build/xcframeworks"
 ARCHIVES="$ROOT/build/archives"
-VERSION="${LAMPS_SDK_VERSION:-1.0.6}"
+VERSION="${LAMPS_SDK_VERSION:-1.6.1}"
 
 export LANG="${LANG:-en_US.UTF-8}"
 export LC_ALL="${LC_ALL:-en_US.UTF-8}"
+
+# 允许 Swift 6.2.x 出包；发布前须用最低支持的 Swift 6.2.0 宿主验证。
+MINIMUM_IOS="12.0"
+fail() { echo "error: $*" >&2; exit 1; }
+
+[[ -d "${DEVELOPER_DIR:-}" ]] || fail "请通过 DEVELOPER_DIR 指定 Xcode 26。"
+export DEVELOPER_DIR
+XCODE_VERSION="$(xcodebuild -version)"
+SWIFT_COMPILER="$(xcrun swiftc --version)"
+grep -Eq '^Xcode 26([.]|$)' <<< "$XCODE_VERSION" || fail "请使用 Xcode 26 出包。"
+grep -Eq '^Apple Swift version 6[.]2([.][0-9]+)*[[:space:]]' <<< "$SWIFT_COMPILER" || fail "需要 Apple Swift 6.2.x 工具链。"
+XCODE_BUILD="$(awk '/^Build version / { print $3 }' <<< "$XCODE_VERSION")"
+printf '==> Build toolchain:\n%s\n%s\n' "$XCODE_VERSION" "$SWIFT_COMPILER"
+grep -Eq '^[[:space:]]*use_binary[[:space:]]*=[[:space:]]*false[[:space:]]*(#.*)?$' "$ROOT/LampsSDK.podspec" || fail "出包前请将 use_binary 改为 false。"
+
+# 同步前检查接口及真实二进制的最低系统版本。
+validate_framework() {
+  local framework="$1" executable architectures architecture
+  [[ "$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$framework/Info.plist")" == "$MINIMUM_IOS" ]] || fail "$framework 最低系统版本必须为 iOS ${MINIMUM_IOS}。"
+  compgen -G "$framework/Modules/*.swiftmodule/*.swiftinterface" > /dev/null || fail "$framework 缺少 .swiftinterface。"
+  executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$framework/Info.plist")"
+  architectures="$(xcrun lipo -archs "$framework/$executable")"
+  for architecture in $architectures; do
+    xcrun otool -arch "$architecture" -l "$framework/$executable" | awk -v maximum="$MINIMUM_IOS" -v architecture="$architecture" '
+      $1 == "cmd" { build = ($2 == "LC_BUILD_VERSION"); legacy = ($2 == "LC_VERSION_MIN_IPHONEOS"); platform = "" }
+      build && $1 == "platform" { platform = $2 }
+      (build && $1 == "minos") || (legacy && $1 == "version") {
+        count++
+        allowed = maximum
+        # LC_BUILD_VERSION platform 7 为 iOS 模拟器，arm64 支持始于 iOS 14。
+        if (architecture == "arm64" && platform == 7 && maximum + 0 < 14) allowed = "14.0"
+        split($2, actual, "."); split(allowed, limit, ".")
+        for (i = 1; i <= 3; i++) {
+          if (actual[i] + 0 > limit[i] + 0) { bad = 1; break }
+          if (actual[i] + 0 < limit[i] + 0) break
+        }
+      }
+      END { if (!count || bad) exit 1 }
+    ' || fail "$framework ($architecture) 最低系统版本校验失败，要求 iOS ${MINIMUM_IOS}（arm64 模拟器允许 iOS 14.0），或无法确认最低系统版本。"
+  done
+}
 
 # 将 xcassets 编成独立 bundle。静态二进制下必须与 xcframework 并列，由宿主拷进 App。
 compile_resource_bundle() {
@@ -42,7 +83,7 @@ compile_resource_bundle() {
     --enable-on-demand-resources NO \
     --output-partial-info-plist "$partial" \
     --platform iphoneos \
-    --minimum-deployment-target 12.0 \
+    --minimum-deployment-target "$MINIMUM_IOS" \
     --target-device iphone \
     --target-device ipad \
     --compile "$dest" \
@@ -74,7 +115,7 @@ compile_resource_bundle() {
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>MinimumOSVersion</key>
-	<string>12.0</string>
+	<string>${MINIMUM_IOS}</string>
 </dict>
 </plist>
 EOF
@@ -83,7 +124,6 @@ EOF
 
 echo "==> Root: $ROOT"
 echo "==> Output: $OUT"
-echo "==> 提示: 出包前请确保 LampsSDK.podspec 中 use_binary = false（从源码编 Core）"
 
 rm -rf "$OUT" "$ARCHIVES"
 mkdir -p "$OUT" "$ARCHIVES"
@@ -147,6 +187,8 @@ build_xcframework() {
   local fw_ios fw_sim
   fw_ios="$(find_framework "$ARCHIVES/${name}-ios.xcarchive" "$name")"
   fw_sim="$(find_framework "$ARCHIVES/${name}-ios-simulator.xcarchive" "$name")"
+  validate_framework "$fw_ios"
+  validate_framework "$fw_sim"
 
   echo "==> create-xcframework $name"
   rm -rf "$OUT/${name}.xcframework"
@@ -221,6 +263,10 @@ fi
 cat > "$RELEASE/VERSIONS.txt" <<EOF
 LampsSDK=$VERSION
 BuiltAt=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+Xcode=$(head -n 1 <<< "$XCODE_VERSION")
+XcodeBuild=$XCODE_BUILD
+SwiftCompiler=$(head -n 1 <<< "$SWIFT_COMPILER")
+MinimumOSVersion=$MINIMUM_IOS
 Note=对齐宿主广告 SDK 主版本；详见 README-手动集成.md / scripts/FRAMEWORK_INTEGRATION.md
 EOF
 

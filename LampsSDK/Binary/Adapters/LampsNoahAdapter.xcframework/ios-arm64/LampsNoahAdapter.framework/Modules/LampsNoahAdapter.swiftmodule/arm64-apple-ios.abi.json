@@ -64,42 +64,42 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
       "kind": "IntegerLiteral",
       "offset": 576,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 605,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 641,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 673,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 5523,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahSDKInitializer.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/NoahAdapter\/LampsNoahSDKInitializer.swift",
       "kind": "BooleanLiteral",
       "offset": 1102,
       "length": 5,

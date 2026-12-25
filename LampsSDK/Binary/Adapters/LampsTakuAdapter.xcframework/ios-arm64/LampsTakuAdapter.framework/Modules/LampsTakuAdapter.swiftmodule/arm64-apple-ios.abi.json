@@ -64,42 +64,42 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
       "kind": "IntegerLiteral",
       "offset": 587,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 616,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 652,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 684,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuRewardAdapter.swift",
       "kind": "BooleanLiteral",
       "offset": 8089,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuSDKInitializer.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/TakuAdapter\/LampsTakuSDKInitializer.swift",
       "kind": "BooleanLiteral",
       "offset": 1749,
       "length": 5,

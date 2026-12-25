@@ -37,9 +37,9 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/WeChatAdapter\/LampsWeChatPayAdapter.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/WeChatAdapter\/LampsWeChatPayAdapter.swift",
       "kind": "BooleanLiteral",
-      "offset": 3986,
+      "offset": 3965,
       "length": 5,
       "value": "false"
     }

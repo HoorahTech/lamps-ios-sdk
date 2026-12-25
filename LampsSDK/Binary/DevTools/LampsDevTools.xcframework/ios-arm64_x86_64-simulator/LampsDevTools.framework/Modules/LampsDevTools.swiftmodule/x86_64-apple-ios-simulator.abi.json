@@ -142,52 +142,10 @@
         "conformances": [
           {
             "kind": "Conformance",
-            "name": "_KeyValueCodingAndObserving",
-            "printedName": "_KeyValueCodingAndObserving",
-            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
-            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "_KeyValueCodingAndObservingPublishing",
-            "printedName": "_KeyValueCodingAndObservingPublishing",
-            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
-            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "CVarArg",
-            "printedName": "CVarArg",
-            "usr": "s:s7CVarArgP",
-            "mangledName": "$ss7CVarArgP"
-          },
-          {
-            "kind": "Conformance",
             "name": "Copyable",
             "printedName": "Copyable",
             "usr": "s:s8CopyableP",
             "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "CustomDebugStringConvertible",
-            "printedName": "CustomDebugStringConvertible",
-            "usr": "s:s28CustomDebugStringConvertibleP",
-            "mangledName": "$ss28CustomDebugStringConvertibleP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "CustomStringConvertible",
-            "printedName": "CustomStringConvertible",
-            "usr": "s:s23CustomStringConvertibleP",
-            "mangledName": "$ss23CustomStringConvertibleP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Equatable",
-            "printedName": "Equatable",
-            "usr": "s:SQ",
-            "mangledName": "$sSQ"
           },
           {
             "kind": "Conformance",
@@ -198,10 +156,52 @@
           },
           {
             "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
             "name": "Hashable",
             "printedName": "Hashable",
             "usr": "s:SH",
             "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
           }
         ]
       },
@@ -258,469 +258,469 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 445,
       "length": 8,
       "value": "\"全部\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 595,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "Array",
       "offset": 643,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "Array",
       "offset": 734,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 779,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 917,
       "length": 13,
       "value": "\"en_US_POSIX\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 963,
       "length": 14,
       "value": "\"HH:mm:ss.SSS\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1155,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1205,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1273,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 1450,
       "length": 1,
       "value": "8"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1544,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 1658,
       "length": 8,
       "value": "\"清空\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 1810,
       "length": 8,
       "value": "\"复制\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2069,
       "length": 2,
       "value": "12"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 2172,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 2378,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2437,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2446,
       "length": 2,
       "value": "16"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2458,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2468,
       "length": 2,
       "value": "16"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2572,
       "length": 2,
       "value": "72"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 2825,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2861,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2942,
       "length": 2,
       "value": "14"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 2999,
       "length": 14,
       "value": "\"暂无日志\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "StringLiteral",
       "offset": 10313,
       "length": 22,
       "value": "\"LampsDevToolsLogCell\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 10464,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsLogViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 10500,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 657,
       "length": 10,
       "value": "\"LampsSDK\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 669,
       "length": 12,
       "value": "\"三方 SDK\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 683,
       "length": 8,
       "value": "\"日志\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 733,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 882,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 974,
       "length": 2,
       "value": "14"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 1155,
       "length": 2,
       "value": "14"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 1392,
       "length": 4,
       "value": "0.95"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 1405,
       "length": 4,
       "value": "0.95"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 1417,
       "length": 4,
       "value": "0.96"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 1430,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1608,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "BooleanLiteral",
       "offset": 1739,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 1791,
       "length": 3,
       "value": "0.9"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 1803,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2074,
       "length": 2,
       "value": "20"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2167,
       "length": 3,
       "value": "-20"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 2234,
       "length": 2,
       "value": "32"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 2297,
       "length": 3,
       "value": "1.0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 6671,
       "length": 2,
       "value": "12"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 6986,
       "length": 12,
       "value": "\"正式 prd\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 7175,
       "length": 12,
       "value": "\"测试 dev\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 7470,
       "length": 2,
       "value": "12"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 7660,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 7703,
       "length": 2,
       "value": "12"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "StringLiteral",
       "offset": 7760,
       "length": 101,
       "value": "\"默认正式环境。切换后重新拉取配置，并在本机记住（下次启动仍生效）。\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 12336,
       "length": 2,
       "value": "12"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16601,
       "length": 4,
       "value": "0.10"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16614,
       "length": 4,
       "value": "0.46"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16626,
       "length": 4,
       "value": "0.82"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 16639,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16695,
       "length": 4,
       "value": "0.95"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16708,
       "length": 4,
       "value": "0.95"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "FloatLiteral",
       "offset": 16720,
       "length": 4,
       "value": "0.96"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsDevToolsViewController.swift",
       "kind": "IntegerLiteral",
       "offset": 16733,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
       "kind": "StringLiteral",
       "offset": 325,
       "length": 15,
       "value": "\"GDTDevToolSDK\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
       "kind": "StringLiteral",
       "offset": 437,
       "length": 28,
       "value": "\"ensureEnableToolVcInDebug:\""
     },
     {
-      "filePath": "\/Users\/yujianchao\/Documents\/iOS\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Debug\/LampsThirdPartyDevTools.swift",
       "kind": "BooleanLiteral",
       "offset": 693,
       "length": 4,

@@ -7,4 +7,5 @@ framework module LampsWeChatAdapter {
 
 module LampsWeChatAdapter.Swift {
   header "LampsWeChatAdapter-Swift.h"
+  requires objc
 }

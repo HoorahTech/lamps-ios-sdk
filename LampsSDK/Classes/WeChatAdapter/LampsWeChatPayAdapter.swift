@@ -8,7 +8,6 @@ import Foundation
 @_implementationOnly import WeChatSDK
 
 /// 直接调用宿主已链接的微信 SDK。本文件只在 `WeChatAdapter` 中编译。
-@_implementationOnly
 final class LampsWeChatSDKPay: NSObject, LampsWeChatPaying, WXApiDelegate {
     static let shared = LampsWeChatSDKPay()
 
