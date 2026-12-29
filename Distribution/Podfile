@@ -15,6 +15,9 @@ target 'XCBuildHost' do
   # Core（模块名 LampsSDK）
   pod 'LampsSDK/Core', :path => '../'
 
+  # 支付编排（独立模块，供 xcframework 出包）
+  pod 'LampsPay', :path => '../'
+
   # 独立 Adapter / DevTools 模块（出包产物）
   pod 'LampsCSJAdapter', :path => '../'
   pod 'LampsGDTAdapter', :path => '../'

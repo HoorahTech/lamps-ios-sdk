@@ -1,5 +1,6 @@
 #if LampsADAPTER_SEPARATE_MODULE
 @_spi(LampsAdapter) import LampsSDK
+@_spi(LampsAdapter) import LampsPay
 #endif
 
 import Foundation
@@ -85,10 +86,13 @@ final class LampsAlipaySDKPay: LampsAlipayPaying {
 }
 
 @objc(LampsAlipayPayRegistrar)
-final class LampsAlipayPayRegistrar: NSObject {
+final class LampsAlipayPayRegistrar: NSObject, LampsPluginRegistering {
+    private static let lock = NSLock()
     private static var didRegister = false
 
     @objc static func registerIfNeeded() {
+        lock.lock()
+        defer { lock.unlock() }
         guard !didRegister else { return }
         didRegister = true
         LampsAlipayPay.register(LampsAlipaySDKPay.shared)

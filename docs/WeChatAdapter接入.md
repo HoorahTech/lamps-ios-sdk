@@ -1,8 +1,8 @@
 # WeChatAdapter 接入
 
-`LampsSDK/WeChatAdapter` 让游戏 H5 通过 `lamps.thirdPartyPay.order` 调起微信支付。Core 不链接微信 SDK。宿主自己提供微信 SDK，Lamps 只编 Adapter。
+`LampsSDK/WeChatAdapter` 让游戏 H5 通过 `lamps.thirdPartyPay.order` 调起微信支付。打开它会带上 `LampsSDK/Pay`。Core 不含支付编排，也不链接微信 SDK。宿主自己提供微信 SDK，Lamps 只编 Pay 和 Adapter。
 
-不接入这个模块时，`bridgeReady.payChannels` 不会出现 `wxpay`；H5 仍可调用支付 Bridge，但会失败，`detail.msg` 为 `宿主未集成微信 SDK`。
+只接 Core、不接 `Pay` 时，支付 Bridge 不会注册，`bridgeReady.payChannels` 为 `[]`。接了 `Pay` 但没接 `WeChatAdapter` 时，`payChannels` 不会出现 `wxpay`；H5 仍可调用支付 Bridge，但会失败，`detail.msg` 为 `宿主未集成微信 SDK`。
 
 客户端回包只表示微信收银台结果。到账以服务端查单或微信支付通知为准。
 
@@ -78,6 +78,7 @@ end
 产物里取：
 
 - `LampsSDK.xcframework`
+- `LampsPay.xcframework`
 - `LampsSDKResources.bundle`
 - `Adapters/LampsWeChatAdapter.xcframework`
 - 宿主自己的微信 SDK

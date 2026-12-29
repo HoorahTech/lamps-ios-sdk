@@ -1,3 +1,7 @@
+#if LampsPAY_SEPARATE_MODULE
+@_spi(LampsAdapter) import LampsSDK
+#endif
+
 import Foundation
 
 /// 微信支付下单参数。字段对齐虎扑 `hupu.thirdPartyPay.order` 的 `weixin.backInfo`。

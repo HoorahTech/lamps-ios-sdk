@@ -5,6 +5,7 @@
 ```text
 LampsSDK/Binary/
   LampsSDK.xcframework
+  LampsPay.xcframework
   LampsSDKResources.bundle
   Adapters/
     LampsCSJAdapter.xcframework

@@ -1,3 +1,7 @@
+#if LampsPAY_SEPARATE_MODULE
+@_spi(LampsAdapter) import LampsSDK
+#endif
+
 import Foundation
 
 /// 支付宝支付结果。Adapter 回给 Core，由 Bridge 映射成 H5 回调。

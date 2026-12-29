@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.swift_version = '5.0'
   s.static_framework = true
 
-  s.dependency 'LampsSDK/Core', s.version.to_s
+  s.dependency 'LampsPay', s.version.to_s
   # 仅出包编译期可见。不要打进 Adapter xcframework。
   # 宿主集成用 LampsSDK/WeChatAdapter，那个 subspec 不依赖微信 SDK。
   # WechatOpenSDK 的 .a 包排除了模拟器 arm64，出包改用官方 XCFramework。
