@@ -229,7 +229,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				INFOPLIST_FILE = XCBuildHost/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hupu.lamps.XCBuildHost;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lamps.sdk.XCBuildHost;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -242,7 +242,7 @@
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				INFOPLIST_FILE = XCBuildHost/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hupu.lamps.XCBuildHost;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lamps.sdk.XCBuildHost;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

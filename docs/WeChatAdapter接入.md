@@ -20,7 +20,7 @@
 在宿主 `Podfile` 打开 Adapter，并自行引入微信 SDK：
 
 ```ruby
-pod 'LampsSDK', :git => 'git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git', :branch => 'main', :subspecs => [
+pod 'LampsSDK', :git => 'https://github.com/HoorahTech/lamps-ios-sdk.git', :branch => 'main', :subspecs => [
   'Core',
   'WeChatAdapter'
 ]

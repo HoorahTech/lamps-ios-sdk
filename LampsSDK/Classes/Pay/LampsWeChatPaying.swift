@@ -4,7 +4,7 @@
 
 import Foundation
 
-/// 微信支付下单参数。字段对齐虎扑 `hupu.thirdPartyPay.order` 的 `weixin.backInfo`。
+/// 微信支付下单参数。字段对齐微信 `backInfo`。
 @_spi(LampsAdapter)
 public struct LampsWeChatPayRequest {
     public var appId: String

@@ -548,7 +548,7 @@
 				INFOPLIST_FILE = "LampsSDK/LampsSDK-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hupu.games.pro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lamps.sdk.example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -567,7 +567,7 @@
 				INFOPLIST_FILE = "LampsSDK/LampsSDK-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = com.hupu.games.pro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lamps.sdk.example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;
