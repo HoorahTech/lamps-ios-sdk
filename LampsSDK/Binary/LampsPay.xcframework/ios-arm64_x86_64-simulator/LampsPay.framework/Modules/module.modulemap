@@ -1,0 +1,11 @@
+framework module LampsPay {
+  umbrella header "LampsPay-umbrella.h"
+
+  export *
+  module * { export * }
+}
+
+module LampsPay.Swift {
+  header "LampsPay-Swift.h"
+  requires objc
+}

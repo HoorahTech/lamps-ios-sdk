@@ -16,6 +16,16 @@
       },
       {
         "kind": "Import",
+        "name": "LampsPay",
+        "printedName": "LampsPay",
+        "declKind": "Import",
+        "moduleName": "LampsAlipayAdapter",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
@@ -39,7 +49,7 @@
     {
       "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/AlipayAdapter\/LampsAlipayPayAdapter.swift",
       "kind": "BooleanLiteral",
-      "offset": 3473,
+      "offset": 3572,
       "length": 5,
       "value": "false"
     }

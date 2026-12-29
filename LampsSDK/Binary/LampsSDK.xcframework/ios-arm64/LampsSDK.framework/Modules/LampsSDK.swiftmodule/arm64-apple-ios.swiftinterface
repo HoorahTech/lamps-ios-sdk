@@ -11,6 +11,7 @@ import CoreTelephony
 import Darwin
 import Foundation
 @_exported import LampsSDK
+import ObjectiveC
 import Swift
 import SystemConfiguration
 import UIKit
