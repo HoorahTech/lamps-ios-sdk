@@ -1,7 +1,7 @@
 import Foundation
 
 /// SDK 失败时 `NSError.domain`。
-public let LampsSDKErrorDomain = "com.hupu.lamps.sdk"
+public let LampsSDKErrorDomain = "com.lamps.sdk"
 
 /// SDK 失败时 `NSError.code`。
 @objc public enum LampsSDKErrorCode: Int {

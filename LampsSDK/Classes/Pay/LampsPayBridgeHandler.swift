@@ -1,23 +1,27 @@
+#if LampsPAY_SEPARATE_MODULE
+@_spi(LampsAdapter) import LampsSDK
+#endif
+
 import Foundation
 
-/// 第三方支付。渠道为 `alipay` / `wxpay`。
-/// 真正调支付宝在 `AlipayAdapter`，调微信在 `WeChatAdapter`。Core 未注册对应 Adapter 时直接失败。
-@objcMembers
-final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
-    weak var bridge: LampsBridge?
+typealias LampsPayBridgeCallback = ([AnyHashable: Any]) -> Void
 
+/// 第三方支付。渠道为 `alipay` / `wxpay`。
+/// 真正调支付宝在 `AlipayAdapter`，调微信在 `WeChatAdapter`。未注册对应 Adapter 时直接失败。
+@objcMembers
+final class LampsPayBridgeHandler: NSObject, LampsPluginBridgeHandling {
     /// H5 支付方法名。`bridgeReady.supportedBridges` 在支付宝或微信可用时带回。
     static let orderMethod = "lamps.thirdPartyPay.order"
 
-    var supportedMethods: [String] {
+    var supportedPluginMethods: [String] {
         [Self.orderMethod]
     }
 
-    func handle(
+    func handlePlugin(
         method: String,
         data: [AnyHashable: Any],
-        success: LampsBridgeToH5Callback?,
-        error: LampsBridgeToH5Callback?
+        success: LampsPayBridgeCallback?,
+        error: LampsPayBridgeCallback?
     ) {
         guard method == Self.orderMethod else {
             error?(["msg": "unsupported method: \(method)"])
@@ -44,8 +48,8 @@ final class LampsPayBridgeHandler: NSObject, LampsBridgeHandler {
 private extension LampsPayBridgeHandler {
     func handleAlipay(
         data: [AnyHashable: Any],
-        success: LampsBridgeToH5Callback?,
-        error: LampsBridgeToH5Callback?
+        success: LampsPayBridgeCallback?,
+        error: LampsPayBridgeCallback?
     ) {
         let order = LampsJSONValue.stringValue(data["orderInfo"], trim: true)
         guard !order.isEmpty else {
@@ -74,8 +78,8 @@ private extension LampsPayBridgeHandler {
 
     func handleWeixin(
         data: [AnyHashable: Any],
-        success: LampsBridgeToH5Callback?,
-        error: LampsBridgeToH5Callback?
+        success: LampsPayBridgeCallback?,
+        error: LampsPayBridgeCallback?
     ) {
         guard let backInfo = dictionary(data["backInfo"]), !backInfo.isEmpty else {
             fail(error, channel: "wxpay", message: "backInfo 为空")
@@ -123,8 +127,8 @@ private extension LampsPayBridgeHandler {
 
     func completeAlipay(
         _ outcome: LampsAlipayPay.Outcome,
-        success: LampsBridgeToH5Callback?,
-        error: LampsBridgeToH5Callback?
+        success: LampsPayBridgeCallback?,
+        error: LampsPayBridgeCallback?
     ) {
         guard !outcome.resultStatus.isEmpty else {
             fail(
@@ -158,8 +162,8 @@ private extension LampsPayBridgeHandler {
 
     func completeWeixin(
         _ outcome: LampsWeChatPay.Outcome,
-        success: LampsBridgeToH5Callback?,
-        error: LampsBridgeToH5Callback?
+        success: LampsPayBridgeCallback?,
+        error: LampsPayBridgeCallback?
     ) {
         guard outcome.message.isEmpty else {
             fail(error, channel: "wxpay", message: outcome.message)
@@ -222,7 +226,7 @@ private extension LampsPayBridgeHandler {
         ]
     }
 
-    func fail(_ error: LampsBridgeToH5Callback?, channel: String, message: String) {
+    func fail(_ error: LampsPayBridgeCallback?, channel: String, message: String) {
         LampsSDKLog.debug("bridge thirdPartyPay.order fail: \(message)")
         error?(callbackBody(channel: channel, status: "fail", code: "", msg: message))
     }

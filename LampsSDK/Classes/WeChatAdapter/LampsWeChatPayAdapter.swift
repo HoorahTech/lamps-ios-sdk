@@ -1,5 +1,6 @@
 #if LampsADAPTER_SEPARATE_MODULE
 @_spi(LampsAdapter) import LampsSDK
+@_spi(LampsAdapter) import LampsPay
 #endif
 
 import Foundation
@@ -106,10 +107,13 @@ final class LampsWeChatSDKPay: NSObject, LampsWeChatPaying, WXApiDelegate {
 }
 
 @objc(LampsWeChatPayRegistrar)
-final class LampsWeChatPayRegistrar: NSObject {
+final class LampsWeChatPayRegistrar: NSObject, LampsPluginRegistering {
+    private static let lock = NSLock()
     private static var didRegister = false
 
     @objc static func registerIfNeeded() {
+        lock.lock()
+        defer { lock.unlock() }
         guard !didRegister else { return }
         didRegister = true
         LampsWeChatPay.register(LampsWeChatSDKPay.shared)

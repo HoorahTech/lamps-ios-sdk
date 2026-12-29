@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# 产出 LampsSDK / LampsCSJAdapter / LampsGDTAdapter / LampsNoahAdapter /
+# 产出 LampsSDK / LampsPay / LampsCSJAdapter / LampsGDTAdapter / LampsNoahAdapter /
 # LampsTakuAdapter / LampsAlipayAdapter / LampsWeChatAdapter / LampsDevTools
-# 共 8 个 xcframework、LampsSDKResources.bundle，以及可选 ThirdParty
+# 共 9 个 xcframework、LampsSDKResources.bundle，以及可选 ThirdParty
 # （汇川 Vendor；穿山甲/优量汇/Taku 来自 Pods 时可一并拷贝）。
 # 支付宝、微信不进 ThirdParty，产物不内嵌对应 SDK，宿主自备。
 #
@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/Distribution"
 OUT="$ROOT/build/xcframeworks"
 ARCHIVES="$ROOT/build/archives"
-VERSION="${LAMPS_SDK_VERSION:-1.0.6.1}"
+VERSION="${LAMPS_SDK_VERSION:-1.0.6.2}"
 
 export LANG="${LANG:-en_US.UTF-8}"
 export LC_ALL="${LC_ALL:-en_US.UTF-8}"
@@ -200,7 +200,7 @@ build_xcframework() {
 
 xcodebuild -workspace "$WORKSPACE" -list
 
-for scheme in LampsSDK LampsCSJAdapter LampsGDTAdapter LampsNoahAdapter LampsTakuAdapter LampsAlipayAdapter LampsWeChatAdapter LampsDevTools; do
+for scheme in LampsSDK LampsPay LampsCSJAdapter LampsGDTAdapter LampsNoahAdapter LampsTakuAdapter LampsAlipayAdapter LampsWeChatAdapter LampsDevTools; do
   build_xcframework "$scheme"
 done
 
@@ -209,6 +209,7 @@ rm -rf "$RELEASE"
 mkdir -p "$RELEASE/Adapters" "$RELEASE/DevTools" "$RELEASE/ThirdParty"
 
 cp -R "$OUT/LampsSDK.xcframework" "$RELEASE/"
+cp -R "$OUT/LampsPay.xcframework" "$RELEASE/"
 cp -R "$OUT/LampsSDKResources.bundle" "$RELEASE/"
 cp -R "$OUT/LampsCSJAdapter.xcframework" "$RELEASE/Adapters/"
 cp -R "$OUT/LampsGDTAdapter.xcframework" "$RELEASE/Adapters/"
@@ -223,6 +224,7 @@ BINARY_DIR="$ROOT/LampsSDK/Binary"
 echo "==> Sync to $BINARY_DIR"
 mkdir -p "$BINARY_DIR/Adapters" "$BINARY_DIR/DevTools"
 rm -rf "$BINARY_DIR/LampsSDK.xcframework"
+rm -rf "$BINARY_DIR/LampsPay.xcframework"
 rm -rf "$BINARY_DIR/LampsSDKResources.bundle"
 rm -rf "$BINARY_DIR/Adapters/LampsCSJAdapter.xcframework"
 rm -rf "$BINARY_DIR/Adapters/LampsGDTAdapter.xcframework"
@@ -232,6 +234,7 @@ rm -rf "$BINARY_DIR/Adapters/LampsAlipayAdapter.xcframework"
 rm -rf "$BINARY_DIR/Adapters/LampsWeChatAdapter.xcframework"
 rm -rf "$BINARY_DIR/DevTools/LampsDevTools.xcframework"
 cp -R "$OUT/LampsSDK.xcframework" "$BINARY_DIR/"
+cp -R "$OUT/LampsPay.xcframework" "$BINARY_DIR/"
 cp -R "$OUT/LampsSDKResources.bundle" "$BINARY_DIR/"
 cp -R "$OUT/LampsCSJAdapter.xcframework" "$BINARY_DIR/Adapters/"
 cp -R "$OUT/LampsGDTAdapter.xcframework" "$BINARY_DIR/Adapters/"
@@ -274,7 +277,7 @@ if [[ -f "$DIST/Podfile.lock" ]]; then
   {
     echo ""
     echo "--- Podfile.lock (Distribution) ---"
-    grep -E '^\s+- (Ads-CN|BUAdSDK|GDTMobSDK|GDTDevTool|AlipaySDK-iOS|WechatOpenSDK|AnyThinkiOS|LampsSDK|LampsCSJ|LampsGDT|LampsNoah|LampsTaku|LampsAlipay|LampsWeChat|LampsDevTools)' "$DIST/Podfile.lock" || true
+    grep -E '^\s+- (Ads-CN|BUAdSDK|GDTMobSDK|GDTDevTool|AlipaySDK-iOS|WechatOpenSDK|AnyThinkiOS|LampsSDK|LampsPay|LampsCSJ|LampsGDT|LampsNoah|LampsTaku|LampsAlipay|LampsWeChat|LampsDevTools)' "$DIST/Podfile.lock" || true
   } >> "$RELEASE/VERSIONS.txt"
 fi
 

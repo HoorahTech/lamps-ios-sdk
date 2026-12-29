@@ -7,7 +7,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'LampsSDK'
-  s.version          = '1.0.6.1'
+  s.version          = '1.0.6.2'
   s.summary          = 'WebView、Bridge、激励视频与监测上报 SDK'
 
   s.description      = <<-DESC
@@ -108,13 +108,26 @@ Pod::Spec.new do |s|
     end
   end
 
+  # 支付编排。Core 不含支付 Handler / 渠道字符串；打开支付 Adapter 时自动带上本模块。
+  s.subspec 'Pay' do |ss|
+    ss.dependency 'LampsSDK/Core'
+    # Pay 在 +load 以及 Core 的 start / WebView 入口补注册。静态链接时宿主仍需要 -ObjC，避免注册类被裁掉。
+    ss.user_target_xcconfig = { 'OTHER_LDFLAGS' => '$(inherited) -ObjC' }
+    if use_binary
+      ss.vendored_frameworks = 'LampsSDK/Binary/LampsPay.xcframework'
+      ss.pod_target_xcconfig = binary_adapter_xcconfig
+    else
+      ss.source_files = 'LampsSDK/Classes/Pay/**/*.{swift,m,h}'
+    end
+  end
+
   # 不声明 AlipaySDK-iOS，避免再拉一份。支付宝 framework 没有 module map，
   # 这里补一份同名 module，源码才能 `import AlipaySDK`。
   # 搜索路径按 CocoaPods 的 AlipaySDK-iOS 布局写；宿主把 SDK 放在别处时要自行改路径。
   # Module 不进 source_files。:path 开发库保留原目录，所以能编过；
   # :git / 版本库会删掉未声明文件，必须 preserve_paths，否则报 No such module 'AlipaySDK'。
   s.subspec 'AlipayAdapter' do |ss|
-    ss.dependency 'LampsSDK/Core'
+    ss.dependency 'LampsSDK/Pay'
     if use_binary
       ss.vendored_frameworks = 'LampsSDK/Binary/Adapters/LampsAlipayAdapter.xcframework'
       ss.pod_target_xcconfig = binary_adapter_xcconfig
@@ -134,7 +147,7 @@ Pod::Spec.new do |s|
   # Module 不进 source_files。:path 开发库保留原目录，所以能编过；
   # :git / 版本库会删掉未声明文件，必须 preserve_paths，否则报 No such module 'WeChatSDK'。
   s.subspec 'WeChatAdapter' do |ss|
-    ss.dependency 'LampsSDK/Core'
+    ss.dependency 'LampsSDK/Pay'
     if use_binary
       ss.vendored_frameworks = 'LampsSDK/Binary/Adapters/LampsWeChatAdapter.xcframework'
       ss.pod_target_xcconfig = binary_adapter_xcconfig

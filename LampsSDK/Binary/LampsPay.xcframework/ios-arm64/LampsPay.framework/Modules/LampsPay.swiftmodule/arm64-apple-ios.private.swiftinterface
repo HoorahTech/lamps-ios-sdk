@@ -1,0 +1,49 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios12.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name LampsPay
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import Foundation
+@_exported import LampsPay
+@_spi(LampsAdapter) import LampsSDK
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_spi(LampsAdapter) public struct LampsAlipayPayOutcome {
+  @_spi(LampsAdapter) public var resultStatus: Swift.String
+  @_spi(LampsAdapter) public var result: Swift.String
+  @_spi(LampsAdapter) public var memo: Swift.String
+  @_spi(LampsAdapter) public var message: Swift.String
+  @_spi(LampsAdapter) public init(resultStatus: Swift.String, result: Swift.String, memo: Swift.String, message: Swift.String)
+}
+@_spi(LampsAdapter) public protocol LampsAlipayPaying : AnyObject {
+  @_spi(LampsAdapter) func pay(order: Swift.String, scheme: Swift.String, completion: @escaping (LampsPay.LampsAlipayPayOutcome) -> Swift.Void) -> Swift.Bool
+  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
+}
+@_spi(LampsAdapter) public enum LampsAlipayPay {
+  @_spi(LampsAdapter) public static func register(_ payer: any LampsPay.LampsAlipayPaying)
+}
+@_spi(LampsAdapter) public struct LampsWeChatPayRequest {
+  @_spi(LampsAdapter) public var appId: Swift.String
+  @_spi(LampsAdapter) public var partnerId: Swift.String
+  @_spi(LampsAdapter) public var prepayId: Swift.String
+  @_spi(LampsAdapter) public var packageValue: Swift.String
+  @_spi(LampsAdapter) public var nonceStr: Swift.String
+  @_spi(LampsAdapter) public var timeStamp: Swift.UInt32
+  @_spi(LampsAdapter) public var sign: Swift.String
+  @_spi(LampsAdapter) public init(appId: Swift.String, partnerId: Swift.String, prepayId: Swift.String, packageValue: Swift.String, nonceStr: Swift.String, timeStamp: Swift.UInt32, sign: Swift.String)
+}
+@_spi(LampsAdapter) public struct LampsWeChatPayOutcome {
+  @_spi(LampsAdapter) public var errCode: Swift.Int
+  @_spi(LampsAdapter) public var errStr: Swift.String
+  @_spi(LampsAdapter) public var message: Swift.String
+  @_spi(LampsAdapter) public init(errCode: Swift.Int, errStr: Swift.String, message: Swift.String)
+}
+@_spi(LampsAdapter) public protocol LampsWeChatPaying : AnyObject {
+  @_spi(LampsAdapter) func pay(request: LampsPay.LampsWeChatPayRequest, universalLink: Swift.String, completion: @escaping (LampsPay.LampsWeChatPayOutcome) -> Swift.Void) -> Swift.Bool
+  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
+  @_spi(LampsAdapter) func handleOpenUniversalLink(_ userActivity: Foundation.NSUserActivity) -> Swift.Bool
+}
+@_spi(LampsAdapter) public enum LampsWeChatPay {
+  @_spi(LampsAdapter) public static func register(_ payer: any LampsPay.LampsWeChatPaying)
+}

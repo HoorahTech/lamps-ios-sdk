@@ -145,7 +145,9 @@ private extension LampsWebView {
         bridge.addHandler(LampsReadyBridgeHandler())
         bridge.addHandler(LampsGamePageBridgeHandler())
         bridge.addHandler(LampsUIBridgeHandler())
-        bridge.addHandler(LampsPayBridgeHandler())
+        for plugin in LampsPluginCenter.makeBridgeHandlers() {
+            bridge.addHandler(LampsPluginBridgeHandlerBox(plugin))
+        }
     }
 
     func applyCustomUserAgent() {

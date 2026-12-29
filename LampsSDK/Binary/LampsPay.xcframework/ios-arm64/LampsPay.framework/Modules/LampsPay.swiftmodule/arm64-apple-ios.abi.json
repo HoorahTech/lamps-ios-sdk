@@ -1,0 +1,2120 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "LampsPay",
+    "printedName": "LampsPay",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsPay"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsAlipayPayOutcome",
+        "printedName": "LampsAlipayPayOutcome",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "resultStatus",
+            "printedName": "resultStatus",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvp",
+            "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvg",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvs",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvM",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV12resultStatusSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "result",
+            "printedName": "result",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6AlipayB7OutcomeV6resultSSvp",
+            "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV6resultSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV6resultSSvg",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV6resultSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV6resultSSvs",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV6resultSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV6resultSSvM",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV6resultSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "memo",
+            "printedName": "memo",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6AlipayB7OutcomeV4memoSSvp",
+            "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV4memoSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV4memoSSvg",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV4memoSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV4memoSSvs",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV4memoSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV4memoSSvM",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV4memoSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "message",
+            "printedName": "message",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6AlipayB7OutcomeV7messageSSvp",
+            "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV7messageSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV7messageSSvg",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV7messageSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV7messageSSvs",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV7messageSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV7messageSSvM",
+                "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV7messageSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(resultStatus:result:memo:message:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LampsAlipayPayOutcome",
+                "printedName": "LampsPay.LampsAlipayPayOutcome",
+                "usr": "s:8LampsPay0a6AlipayB7OutcomeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8LampsPay0a6AlipayB7OutcomeV12resultStatus0E04memo7messageACSS_S3Stcfc",
+            "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV12resultStatus0E04memo7messageACSS_S3Stcfc",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:8LampsPay0a6AlipayB7OutcomeV",
+        "mangledName": "$s8LampsPay0a6AlipayB7OutcomeV",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsAlipayPaying",
+        "printedName": "LampsAlipayPaying",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "pay",
+            "printedName": "pay(order:scheme:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(LampsPay.LampsAlipayPayOutcome) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LampsAlipayPayOutcome",
+                    "printedName": "LampsPay.LampsAlipayPayOutcome",
+                    "usr": "s:8LampsPay0a6AlipayB7OutcomeV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0A12AlipayPayingP3pay5order6scheme10completionSbSS_SSyAA0acB7OutcomeVctF",
+            "mangledName": "$s8LampsPay0A12AlipayPayingP3pay5order6scheme10completionSbSS_SSyAA0acB7OutcomeVctF",
+            "moduleName": "LampsPay",
+            "genericSig": "<τ_0_0 where τ_0_0 : LampsPay.LampsAlipayPaying>",
+            "sugared_genericSig": "<Self where Self : LampsPay.LampsAlipayPaying>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleOpenURL",
+            "printedName": "handleOpenURL(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0A12AlipayPayingP13handleOpenURLySb10Foundation0G0VF",
+            "mangledName": "$s8LampsPay0A12AlipayPayingP13handleOpenURLySb10Foundation0G0VF",
+            "moduleName": "LampsPay",
+            "genericSig": "<τ_0_0 where τ_0_0 : LampsPay.LampsAlipayPaying>",
+            "sugared_genericSig": "<Self where Self : LampsPay.LampsAlipayPaying>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:8LampsPay0A12AlipayPayingP",
+        "mangledName": "$s8LampsPay0A12AlipayPayingP",
+        "moduleName": "LampsPay",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsAlipayPay",
+        "printedName": "LampsAlipayPay",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "register",
+            "printedName": "register(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LampsAlipayPaying",
+                "printedName": "any LampsPay.LampsAlipayPaying",
+                "usr": "s:8LampsPay0A12AlipayPayingP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0a6AlipayB0O8registeryyAA0aC6Paying_pFZ",
+            "mangledName": "$s8LampsPay0a6AlipayB0O8registeryyAA0aC6Paying_pFZ",
+            "moduleName": "LampsPay",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:8LampsPay0a6AlipayB0O",
+        "mangledName": "$s8LampsPay0a6AlipayB0O",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsPay"
+      },
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsPay"
+      },
+      {
+        "kind": "Import",
+        "name": "LampsSDK",
+        "printedName": "LampsSDK",
+        "declKind": "Import",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "LampsPay"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsWeChatPayRequest",
+        "printedName": "LampsWeChatPayRequest",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "appId",
+            "printedName": "appId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV5appIdSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV5appIdSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV5appIdSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV5appIdSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV5appIdSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV5appIdSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV5appIdSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV5appIdSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "partnerId",
+            "printedName": "partnerId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV9partnerIdSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV9partnerIdSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9partnerIdSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9partnerIdSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9partnerIdSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9partnerIdSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9partnerIdSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9partnerIdSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "prepayId",
+            "printedName": "prepayId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV8prepayIdSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV8prepayIdSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8prepayIdSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8prepayIdSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8prepayIdSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8prepayIdSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8prepayIdSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8prepayIdSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "packageValue",
+            "printedName": "packageValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV12packageValueSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV12packageValueSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV12packageValueSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV12packageValueSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV12packageValueSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV12packageValueSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV12packageValueSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV12packageValueSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "nonceStr",
+            "printedName": "nonceStr",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV8nonceStrSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV8nonceStrSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8nonceStrSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8nonceStrSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8nonceStrSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8nonceStrSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV8nonceStrSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV8nonceStrSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "timeStamp",
+            "printedName": "timeStamp",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt32",
+                    "printedName": "Swift.UInt32",
+                    "usr": "s:s6UInt32V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt32",
+                    "printedName": "Swift.UInt32",
+                    "usr": "s:s6UInt32V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32Vvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32VvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV9timeStamps6UInt32VvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "sign",
+            "printedName": "sign",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV4signSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV4signSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV4signSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV4signSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV4signSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV4signSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV4signSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7RequestV4signSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(appId:partnerId:prepayId:packageValue:nonceStr:timeStamp:sign:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LampsWeChatPayRequest",
+                "printedName": "LampsPay.LampsWeChatPayRequest",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8LampsPay0a6WeChatB7RequestV5appId07partnerG006prepayG012packageValue8nonceStr9timeStamp4signACSS_S4Ss6UInt32VSStcfc",
+            "mangledName": "$s8LampsPay0a6WeChatB7RequestV5appId07partnerG006prepayG012packageValue8nonceStr9timeStamp4signACSS_S4Ss6UInt32VSStcfc",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:8LampsPay0a6WeChatB7RequestV",
+        "mangledName": "$s8LampsPay0a6WeChatB7RequestV",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsWeChatPayOutcome",
+        "printedName": "LampsWeChatPayOutcome",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "errCode",
+            "printedName": "errCode",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7OutcomeV7errCodeSivp",
+            "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7errCodeSivp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7errCodeSivg",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7errCodeSivg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7errCodeSivs",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7errCodeSivs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7errCodeSivM",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7errCodeSivM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errStr",
+            "printedName": "errStr",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7OutcomeV6errStrSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV6errStrSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV6errStrSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV6errStrSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV6errStrSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV6errStrSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV6errStrSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV6errStrSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "message",
+            "printedName": "message",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8LampsPay0a6WeChatB7OutcomeV7messageSSvp",
+            "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7messageSSvp",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7messageSSvg",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7messageSSvg",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7messageSSvs",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7messageSSvs",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV7messageSSvM",
+                "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7messageSSvM",
+                "moduleName": "LampsPay",
+                "implicit": true,
+                "spi_group_names": [
+                  "LampsAdapter"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(errCode:errStr:message:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "LampsWeChatPayOutcome",
+                "printedName": "LampsPay.LampsWeChatPayOutcome",
+                "usr": "s:8LampsPay0a6WeChatB7OutcomeV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8LampsPay0a6WeChatB7OutcomeV7errCode0F3Str7messageACSi_S2Stcfc",
+            "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV7errCode0F3Str7messageACSi_S2Stcfc",
+            "moduleName": "LampsPay",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:8LampsPay0a6WeChatB7OutcomeV",
+        "mangledName": "$s8LampsPay0a6WeChatB7OutcomeV",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsWeChatPaying",
+        "printedName": "LampsWeChatPaying",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "pay",
+            "printedName": "pay(request:universalLink:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LampsWeChatPayRequest",
+                "printedName": "LampsPay.LampsWeChatPayRequest",
+                "usr": "s:8LampsPay0a6WeChatB7RequestV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(LampsPay.LampsWeChatPayOutcome) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LampsWeChatPayOutcome",
+                    "printedName": "LampsPay.LampsWeChatPayOutcome",
+                    "usr": "s:8LampsPay0a6WeChatB7OutcomeV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0A12WeChatPayingP3pay7request13universalLink10completionSbAA0acdB7RequestV_SSyAA0acdB7OutcomeVctF",
+            "mangledName": "$s8LampsPay0A12WeChatPayingP3pay7request13universalLink10completionSbAA0acdB7RequestV_SSyAA0acdB7OutcomeVctF",
+            "moduleName": "LampsPay",
+            "genericSig": "<τ_0_0 where τ_0_0 : LampsPay.LampsWeChatPaying>",
+            "sugared_genericSig": "<Self where Self : LampsPay.LampsWeChatPaying>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleOpenURL",
+            "printedName": "handleOpenURL(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0A12WeChatPayingP13handleOpenURLySb10Foundation0H0VF",
+            "mangledName": "$s8LampsPay0A12WeChatPayingP13handleOpenURLySb10Foundation0H0VF",
+            "moduleName": "LampsPay",
+            "genericSig": "<τ_0_0 where τ_0_0 : LampsPay.LampsWeChatPaying>",
+            "sugared_genericSig": "<Self where Self : LampsPay.LampsWeChatPaying>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleOpenUniversalLink",
+            "printedName": "handleOpenUniversalLink(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSUserActivity",
+                "printedName": "Foundation.NSUserActivity",
+                "usr": "c:objc(cs)NSUserActivity"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0A12WeChatPayingP23handleOpenUniversalLinkySbSo14NSUserActivityCF",
+            "mangledName": "$s8LampsPay0A12WeChatPayingP23handleOpenUniversalLinkySbSo14NSUserActivityCF",
+            "moduleName": "LampsPay",
+            "genericSig": "<τ_0_0 where τ_0_0 : LampsPay.LampsWeChatPaying>",
+            "sugared_genericSig": "<Self where Self : LampsPay.LampsWeChatPaying>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:8LampsPay0A12WeChatPayingP",
+        "mangledName": "$s8LampsPay0A12WeChatPayingP",
+        "moduleName": "LampsPay",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LampsWeChatPay",
+        "printedName": "LampsWeChatPay",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "register",
+            "printedName": "register(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LampsWeChatPaying",
+                "printedName": "any LampsPay.LampsWeChatPaying",
+                "usr": "s:8LampsPay0A12WeChatPayingP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:8LampsPay0a6WeChatB0O8registeryyAA0acD6Paying_pFZ",
+            "mangledName": "$s8LampsPay0a6WeChatB0O8registeryyAA0acD6Paying_pFZ",
+            "moduleName": "LampsPay",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "LampsAdapter"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:8LampsPay0a6WeChatB0O",
+        "mangledName": "$s8LampsPay0a6WeChatB0O",
+        "moduleName": "LampsPay",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "LampsAdapter"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Pay\/LampsPayBridgeHandler.swift",
+      "kind": "StringLiteral",
+      "offset": 544,
+      "length": 27,
+      "value": "\"lamps.thirdPartyPay.order\""
+    },
+    {
+      "filePath": "\/Users\/hpcl202004007\/Documents\/lamps-ios-sdk\/LampsSDK\/Classes\/Pay\/LampsPayPluginRegistrar.swift",
+      "kind": "BooleanLiteral",
+      "offset": 359,
+      "length": 5,
+      "value": "false"
+    }
+  ]
+}

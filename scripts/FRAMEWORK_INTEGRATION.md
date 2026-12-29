@@ -5,6 +5,7 @@
 ```text
 LampsSDK-iOS-x.y.z/
   LampsSDK.xcframework              # Core，必选
+  LampsPay.xcframework              # 支付编排，仅支付宿主需要
   LampsSDKResources.bundle          # Core 图片资源，必选（静态库不会从 xcframework 里带出）
   Adapters/
     LampsCSJAdapter.xcframework
@@ -58,13 +59,14 @@ LampsSDK-iOS-x.y.z/
 
 - `LampsSDK.xcframework` + 三个 Adapter，**不要**再拖 ThirdParty 广告包（避免双份）
 
-支付宝、微信不进 `ThirdParty`。需要支付 Bridge 时只链对应 Adapter：`Adapters/LampsAlipayAdapter.xcframework`（宿主已有 `AlipaySDK`）、`Adapters/LampsWeChatAdapter.xcframework`（宿主已有微信 SDK，虎扑为 SNS 里的 `libWeChatSDK.a`）。
+支付宝、微信不进 `ThirdParty`。需要支付 Bridge 时先链 `LampsPay.xcframework`，再链对应 Adapter：`Adapters/LampsAlipayAdapter.xcframework`（宿主已有 `AlipaySDK`）、`Adapters/LampsWeChatAdapter.xcframework`（宿主已有微信 SDK，虎扑为 SNS 里的 `libWeChatSDK.a`）。只接 Core 的宿主不要链 `LampsPay`。
 
 ## 与 CocoaPods Subspec 对照
 
 | Pod | Framework |
 | --- | --- |
 | `LampsSDK/Core` | `LampsSDK.xcframework` + `LampsSDKResources.bundle` |
+| `LampsSDK/Pay` | `LampsPay.xcframework` |
 | `LampsSDK/CSJAdapter` | `LampsCSJAdapter.xcframework`（宿主自备 BUAdSDK） |
 | `LampsSDK/CSJ` | Adapter + ThirdParty/Ads-CN |
 | `LampsSDK/GDTAdapter` | `LampsGDTAdapter.xcframework` |
@@ -73,8 +75,8 @@ LampsSDK-iOS-x.y.z/
 | `LampsSDK/Noah` | Adapter + ThirdParty/Noah |
 | `LampsSDK/TakuAdapter` | `LampsTakuAdapter.xcframework`（宿主自备 AnyThinkiOS） |
 | `LampsSDK/Taku` | Adapter + ThirdParty/AnyThinkiOS |
-| `LampsSDK/AlipayAdapter` | `LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK，无 ThirdParty 包） |
-| `LampsSDK/WeChatAdapter` | `LampsWeChatAdapter.xcframework`（宿主自备微信 SDK，无 ThirdParty 包） |
+| `LampsSDK/AlipayAdapter` | `LampsPay.xcframework` + `LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK，无 ThirdParty 包） |
+| `LampsSDK/WeChatAdapter` | `LampsPay.xcframework` + `LampsWeChatAdapter.xcframework`（宿主自备微信 SDK，无 ThirdParty 包） |
 | `LampsSDK/DevTools` | `DevTools/LampsDevTools.xcframework`（另需调试依赖） |
 
 ## 注意

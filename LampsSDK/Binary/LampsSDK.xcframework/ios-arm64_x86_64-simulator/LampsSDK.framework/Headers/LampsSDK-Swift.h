@@ -376,15 +376,11 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) LampsSDKConf
 + (void)setUserInfo:(LampsUserInfo * _Nonnull)userInfo;
 /// 清除当前用户。之后 <code>bridgeReady</code> 的 <code>uid</code> / <code>nickname</code> / <code>avatar</code> 为空。请在主线程调用。
 + (void)clearUserInfo;
-/// 把支付回跳 URL 交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用，宿主不用判断 Scheme。
-/// 支付宝：仅当 <code>url.scheme</code> 为本次支付使用的 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的支付宝 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
-/// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
-/// 微信：仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 URL 时返回 <code>true</code>。
-/// 返回 <code>false</code> 时，宿主继续处理自己的 URL，包括宿主自己的支付宝或微信支付。
+/// 把回跳 URL 交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用。
+/// 已接入扩展模块且该 URL 由 SDK 处理时返回 <code>true</code>。未接入或 SDK 未接住时返回 <code>false</code>，宿主继续处理自己的 URL。
 + (BOOL)handleOpenURL:(NSURL * _Nonnull)url;
-/// 把微信 Universal Link 回跳交给 SDK。请在 <code>application(_:continue:restorationHandler:)</code> 或 Scene 的 <code>continue userActivity</code> 里调用。
-/// 仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 Universal Link 时返回 <code>true</code>。
-/// 返回 <code>false</code> 时，宿主继续处理自己的 Universal Link，包括宿主自己的微信分享、登录或支付。
+/// 把 Universal Link 回跳交给 SDK。请在 <code>application(_:continue:restorationHandler:)</code> 或 Scene 的 <code>continue userActivity</code> 里调用。
+/// 已接入扩展模块且该 Universal Link 由 SDK 处理时返回 <code>true</code>。未接入或 SDK 未接住时返回 <code>false</code>，宿主继续处理自己的 Universal Link。
 + (BOOL)handleOpenUniversalLink:(NSUserActivity * _Nonnull)userActivity;
 /// 在宿主导航栈中打开游戏中心。请先 <code>start</code> 成功。
 /// 当前页有导航栈则 <code>push</code>，否则全屏 <code>present</code>。关闭由 H5 触发，或调用页内关闭。
@@ -603,6 +599,12 @@ SWIFT_CLASS("_TtC8LampsSDK26LampsGameWebViewController")
 - (void)viewDidAppear:(BOOL)animated;
 - (void)viewDidLayoutSubviews;
 - (nonnull instancetype)initWithUrlString:(NSString * _Nonnull)urlString htmlString:(NSString * _Nullable)htmlString OBJC_DESIGNATED_INITIALIZER;
+@end
+
+/// 扩展模块的补注册入口。<code>+load</code> 之外，Core 会在启动、WebView 和回跳时再调一次。
+SWIFT_PROTOCOL("_TtP8LampsSDK22LampsPluginRegistering_")
+@protocol LampsPluginRegistering <NSObject>
++ (void)registerIfNeeded;
 @end
 
 /// 单次激励候选素材（由 rewardAdSlots 映射，无 getOther）。
@@ -1094,15 +1096,11 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) LampsSDKConf
 + (void)setUserInfo:(LampsUserInfo * _Nonnull)userInfo;
 /// 清除当前用户。之后 <code>bridgeReady</code> 的 <code>uid</code> / <code>nickname</code> / <code>avatar</code> 为空。请在主线程调用。
 + (void)clearUserInfo;
-/// 把支付回跳 URL 交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用，宿主不用判断 Scheme。
-/// 支付宝：仅当 <code>url.scheme</code> 为本次支付使用的 <code>alipayURLScheme</code>、<code>url.host</code> 为 <code>safepay</code>，且存在进行中的支付宝 <code>lamps.thirdPartyPay.order</code> 时返回 <code>true</code>。
-/// 内部以空的 standbyCallback 调用支付宝，结果回到本次 Bridge 回调。
-/// 微信：仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 URL 时返回 <code>true</code>。
-/// 返回 <code>false</code> 时，宿主继续处理自己的 URL，包括宿主自己的支付宝或微信支付。
+/// 把回跳 URL 交给 SDK。请在 <code>application(_:open:options:)</code> 或 Scene 的 <code>openURLContexts</code> 里调用。
+/// 已接入扩展模块且该 URL 由 SDK 处理时返回 <code>true</code>。未接入或 SDK 未接住时返回 <code>false</code>，宿主继续处理自己的 URL。
 + (BOOL)handleOpenURL:(NSURL * _Nonnull)url;
-/// 把微信 Universal Link 回跳交给 SDK。请在 <code>application(_:continue:restorationHandler:)</code> 或 Scene 的 <code>continue userActivity</code> 里调用。
-/// 仅当存在进行中的微信 <code>lamps.thirdPartyPay.order</code>，且微信 SDK 接住该 Universal Link 时返回 <code>true</code>。
-/// 返回 <code>false</code> 时，宿主继续处理自己的 Universal Link，包括宿主自己的微信分享、登录或支付。
+/// 把 Universal Link 回跳交给 SDK。请在 <code>application(_:continue:restorationHandler:)</code> 或 Scene 的 <code>continue userActivity</code> 里调用。
+/// 已接入扩展模块且该 Universal Link 由 SDK 处理时返回 <code>true</code>。未接入或 SDK 未接住时返回 <code>false</code>，宿主继续处理自己的 Universal Link。
 + (BOOL)handleOpenUniversalLink:(NSUserActivity * _Nonnull)userActivity;
 /// 在宿主导航栈中打开游戏中心。请先 <code>start</code> 成功。
 /// 当前页有导航栈则 <code>push</code>，否则全屏 <code>present</code>。关闭由 H5 触发，或调用页内关闭。
@@ -1321,6 +1319,12 @@ SWIFT_CLASS("_TtC8LampsSDK26LampsGameWebViewController")
 - (void)viewDidAppear:(BOOL)animated;
 - (void)viewDidLayoutSubviews;
 - (nonnull instancetype)initWithUrlString:(NSString * _Nonnull)urlString htmlString:(NSString * _Nullable)htmlString OBJC_DESIGNATED_INITIALIZER;
+@end
+
+/// 扩展模块的补注册入口。<code>+load</code> 之外，Core 会在启动、WebView 和回跳时再调一次。
+SWIFT_PROTOCOL("_TtP8LampsSDK22LampsPluginRegistering_")
+@protocol LampsPluginRegistering <NSObject>
++ (void)registerIfNeeded;
 @end
 
 /// 单次激励候选素材（由 rewardAdSlots 映射，无 getOther）。

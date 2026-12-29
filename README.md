@@ -46,8 +46,9 @@ pod 'LampsSDK', :git => 'git@gitlab.hupu.com:HPBase/lamps-ios-sdk.git', :branch 
 # pod 'LampsSDK/GDTAdapter'
 # pod 'LampsSDK/NoahAdapter'   # 已有 NoahSDK 时用这个，勿与 Noah 同时开
 # pod 'LampsSDK/TakuAdapter'   # 已有 AnyThinkiOS 时用这个，勿与 Taku 同时开
-# pod 'LampsSDK/AlipayAdapter' # 宿主已有 AlipaySDK 时打开。不拉支付宝 SDK，须挂搜索路径
-# pod 'LampsSDK/WeChatAdapter' # 宿主已有微信 SDK 时打开。不拉微信 SDK，须挂头文件路径
+# pod 'LampsSDK/AlipayAdapter' # 宿主已有 AlipaySDK 时打开。会带上 Pay，不拉支付宝 SDK，须挂搜索路径
+# pod 'LampsSDK/WeChatAdapter' # 宿主已有微信 SDK 时打开。会带上 Pay，不拉微信 SDK，须挂头文件路径
+# 只接 Core、不接支付时，不要打开 Pay / AlipayAdapter / WeChatAdapter。
 #
 # 注意：*Adapter 不声明三方 dependency，但源码无条件 import 对应 module。
 # 宿主须在 post_install 把已有 SDK 的 FRAMEWORK_SEARCH_PATHS 挂到 LampsSDK（并建议 add_dependency），
@@ -81,7 +82,7 @@ use_binary = true   # true=Binary 下 xcframework；false=Classes 源码
 DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh
 ```
 
-完成后切回 `use_binary = true` 并验证宿主集成。切换后宿主需重新 `pod install`。二进制模式下宿主仍建议加 `-ObjC`（Adapter `+load`）。
+完成后切回 `use_binary = true` 并验证宿主集成。切换后宿主需重新 `pod install`。打开 `Pay` 或 Adapter 后，宿主需要 `-ObjC`（`Pay` / Adapter 的 `+load`）。
 
 现有 **1.0.5～1.0.6** 标签的二进制使用 Swift 6.4.2、最低 iOS 15.0，不能视为已经兼容 Xcode 26。上述出包配置修复须重打全部模块、验证并发布新版本后才会生效；详见 [出包说明](scripts/FRAMEWORK_INTEGRATION.md#出包命令)。
 
@@ -575,11 +576,11 @@ gameView.updateDayNightMode(.night)
 
 ### 支付宝支付 Bridge
 
-H5 调用 `lamps.thirdPartyPay.order`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的支付宝渠道。Core 不链接支付宝。宿主已有 `AlipaySDK` 时再打开 `LampsSDK/AlipayAdapter`，Adapter 里直接调用 `AlipaySDK`。不打开这个 subspec 时，Bridge 会失败。
+H5 调用 `lamps.thirdPartyPay.order`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的支付宝渠道。Core 不含支付编排，也不链接支付宝。宿主已有 `AlipaySDK` 时再打开 `LampsSDK/AlipayAdapter`，它会带上 `LampsSDK/Pay`，Adapter 里直接调用 `AlipaySDK`。只接 Core 时，支付 Bridge 不会注册，`bridgeReady.payChannels` 为 `[]`。
 
 源码里是 `import AlipaySDK`。支付宝 framework 自身没有 module map，Adapter 补了一份同名 module（`AlipayAdapter/Module`）。这份目录不参与编译，podspec 用 `preserve_paths` 留在沙盒里：`:path` 开发库本来就保留原目录；从 `:git` 或中心仓安装时，CocoaPods 会删掉未声明文件，少了它就会报 `No such module 'AlipaySDK'`。`AlipaySDK-iOS` 按 CocoaPods 默认路径挂到 `FRAMEWORK_SEARCH_PATHS`。`LampsSDK/AlipayAdapter` 不会自己拉 `AlipaySDK-iOS`。宿主还要让 `LampsSDK` 依赖已有的支付宝 target，保证 xcframework 先展开再编译。
 
-二进制由 `LampsAlipayAdapter.podspec` 单独出包，编译期依赖 `AlipaySDK-iOS` 15.8.16，xcframework 不内嵌支付宝。宿主运行时仍使用自己的 `AlipaySDK`。
+二进制由 `LampsPay.podspec`、`LampsAlipayAdapter.podspec` 单独出包。`LampsPay.xcframework` 负责支付 Bridge 和回跳分发；AlipayAdapter 编译期依赖 `AlipaySDK-iOS` 15.8.16，xcframework 不内嵌支付宝。宿主运行时仍使用自己的 `AlipaySDK`，并同时链接 `LampsPay.xcframework`。
 
 `lamps.common.bridgeReady` 额外带回 `supportedBridges`：字符串数组，表示当前客户端实际可用的 Bridge。第一版只收录支付；`AlipayAdapter` 或 `WeChatAdapter` 已注册时包含 `lamps.thirdPartyPay.order`，都未接入时为空数组。这个字段只在 `bridgeReady` 里，不进 `lamps.common.track`。
 
@@ -649,11 +650,11 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 ### 微信支付 Bridge
 
-同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `wxpay`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。三方 App 接入步骤见 [`docs/WeChatAdapter接入.md`](docs/WeChatAdapter接入.md)。
+同一方法 `lamps.thirdPartyPay.order`，`channel` 为 `wxpay`。入参对齐虎扑 `hupu.thirdPartyPay.order` 的微信渠道。Core 不含支付编排，也不链接微信。宿主已有微信 SDK 时再打开 `LampsSDK/WeChatAdapter`，它会带上 `LampsSDK/Pay`。虎扑的微信 SDK 在 `SNS/SocialKit/weChat`（`libWeChatSDK.a` + `WXApi.h`），Adapter 不另拉一份。三方 App 接入步骤见 [`docs/WeChatAdapter接入.md`](docs/WeChatAdapter接入.md)。
 
 源码里是 `import WeChatSDK`。SNS 里的静态库没有 module map，Adapter 补了一份同名 module（`WeChatAdapter/Module`）。podspec 用 `preserve_paths` 留在沙盒里，并把虎扑头文件目录挂到 `HEADER_SEARCH_PATHS`：`${PODS_ROOT}/SNS/SocialKit/weChat`、`${PODS_ROOT}/Headers/Public/SNS`。SDK 放在别处时要自行改路径。本地编虎扑工程时，还要把这些路径挂到 `LampsSDK` target。
 
-二进制由 `LampsWeChatAdapter.podspec` 单独出包，编译期依赖 `WechatOpenSDK-XCFramework` 2.1.0（`.a` 版 `WechatOpenSDK` 排除模拟器 arm64，不能用来出模拟器包），xcframework 不内嵌微信。宿主运行时仍使用自己的微信 SDK。
+二进制由 `LampsWeChatAdapter.podspec` 单独出包，编译期依赖 `WechatOpenSDK-XCFramework` 2.1.0（`.a` 版 `WechatOpenSDK` 排除模拟器 arm64，不能用来出模拟器包），xcframework 不内嵌微信。宿主运行时仍使用自己的微信 SDK，并同时链接 `LampsPay.xcframework`。
 
 Universal Link 由宿主在 `LampsSDKConfig.wechatUniversalLink` 设置，每个 App 使用自己的值，并登记到微信开放平台和 Associated Domains。`Lamps.wechatUniversalLink` 读取最近一次 `start` 的这个值；未设置时为空，发起支付会失败。URL Scheme 使用本次订单的微信 AppID。`LSApplicationQueriesSchemes` 需要包含 `weixin`、`weixinULAPI`、`weixinURLParamsAPI`。
 
@@ -739,10 +740,10 @@ func application(
 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcframeworks.sh
-# 产物：build/xcframeworks/LampsSDK-iOS-1.0.6.1/
+# 产物：build/xcframeworks/LampsSDK-iOS-1.0.6.2/
 ```
 
-产出 8 个包：`LampsSDK`（Core）+ 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsWeChatAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝、微信不进 `ThirdParty`，宿主自备对应 SDK。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
+产出 9 个包：`LampsSDK`（Core）+ `LampsPay` + 穿山甲 / 优量汇 / 汇川 / Taku Adapter + `LampsAlipayAdapter` + `LampsWeChatAdapter` + `LampsDevTools`，以及可选 `ThirdParty/`（补宿主缺失的广告 SDK）。支付宝、微信不进 `ThirdParty`，宿主自备对应 SDK。Taku 出包依赖的 `AnyThinkiOS` 版本以 `Distribution/Podfile.lock` 为准。
 
 详细接入（无 / 全有 / 只有部分广告 SDK）见 [scripts/FRAMEWORK_INTEGRATION.md](scripts/FRAMEWORK_INTEGRATION.md)。
 
@@ -756,6 +757,7 @@ DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcfra
 | Pod | Framework |
 | --- | --- |
 | `LampsSDK/Core` | `LampsSDK.xcframework` |
+| `LampsSDK/Pay` | `LampsPay.xcframework` |
 | `LampsSDK/CSJAdapter` | `Adapters/LampsCSJAdapter.xcframework` |
 | `LampsSDK/CSJ` | Adapter + `ThirdParty/Ads-CN` |
 | `LampsSDK/GDTAdapter` | `Adapters/LampsGDTAdapter.xcframework` |
@@ -764,5 +766,5 @@ DEVELOPER_DIR=/Applications/Xcode26.app/Contents/Developer ./scripts/build_xcfra
 | `LampsSDK/Noah` | Adapter + `ThirdParty/Noah` |
 | `LampsSDK/TakuAdapter` | `Adapters/LampsTakuAdapter.xcframework`（宿主自备 AnyThinkiOS） |
 | `LampsSDK/Taku` | Adapter + `ThirdParty/AnyThinkiOS` |
-| `LampsSDK/AlipayAdapter` | `Adapters/LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK） |
-| `LampsSDK/WeChatAdapter` | `Adapters/LampsWeChatAdapter.xcframework`（宿主自备微信 SDK） |
+| `LampsSDK/AlipayAdapter` | `LampsPay.xcframework` + `Adapters/LampsAlipayAdapter.xcframework`（宿主自备 AlipaySDK） |
+| `LampsSDK/WeChatAdapter` | `LampsPay.xcframework` + `Adapters/LampsWeChatAdapter.xcframework`（宿主自备微信 SDK） |

@@ -11,6 +11,7 @@ import CoreTelephony
 import Darwin
 import Foundation
 @_exported import LampsSDK
+import ObjectiveC
 import Swift
 import SystemConfiguration
 import UIKit
@@ -88,20 +89,6 @@ public typealias LampsShowGameCenterCompletion = (Swift.Bool, (any Swift.Error)?
   }
   @objc override dynamic public init()
   @objc deinit
-}
-@_spi(LampsAdapter) public struct LampsAlipayPayOutcome {
-  @_spi(LampsAdapter) public var resultStatus: Swift.String
-  @_spi(LampsAdapter) public var result: Swift.String
-  @_spi(LampsAdapter) public var memo: Swift.String
-  @_spi(LampsAdapter) public var message: Swift.String
-  @_spi(LampsAdapter) public init(resultStatus: Swift.String, result: Swift.String, memo: Swift.String, message: Swift.String)
-}
-@_spi(LampsAdapter) public protocol LampsAlipayPaying : AnyObject {
-  @_spi(LampsAdapter) func pay(order: Swift.String, scheme: Swift.String, completion: @escaping (LampsSDK.LampsAlipayPayOutcome) -> Swift.Void) -> Swift.Bool
-  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
-}
-@_spi(LampsAdapter) public enum LampsAlipayPay {
-  @_spi(LampsAdapter) public static func register(_ payer: any LampsSDK.LampsAlipayPaying)
 }
 @objc public enum LampsBehaviorEvent : Swift.Int {
   case openPage
@@ -194,6 +181,38 @@ public typealias LampsBehaviorHandler = (LampsSDK.LampsBehavior) -> Swift.Void
   @_Concurrency.MainActor @preconcurrency @objc override public init(urlString: Swift.String, htmlString: Swift.String?)
   #endif
   @objc deinit
+}
+@_spi(LampsAdapter) public enum LampsJSONValue {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) public static func stringValue(_ value: Any?, trim: Swift.Bool = false) -> Swift.String
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) public static func intValue(_ value: Any?, default defaultValue: Swift.Int = 0) -> Swift.Int
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) public static func doubleValue(_ value: Any?) -> Swift.Double?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) public static func boolValue(_ value: Any?, default defaultValue: Swift.Bool = false) -> Swift.Bool
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) public static func strictBool(_ value: Any?) -> Swift.Bool?
+  #endif
+}
+@_spi(LampsAdapter) public protocol LampsPluginBridgeHandling : AnyObject {
+  @_spi(LampsAdapter) var supportedPluginMethods: [Swift.String] { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(LampsAdapter) func handlePlugin(method: Swift.String, data: [Swift.AnyHashable : Any], success: (([Swift.AnyHashable : Any]) -> Swift.Void)?, error: (([Swift.AnyHashable : Any]) -> Swift.Void)?)
+  #endif
+}
+@_spi(LampsAdapter) @objc public protocol LampsPluginRegistering : ObjectiveC.NSObjectProtocol {
+  @_spi(LampsAdapter) @objc static func registerIfNeeded()
+}
+@_spi(LampsAdapter) public enum LampsPluginCenter {
+  @_spi(LampsAdapter) public static func registerBridgeHandlerFactory(_ factory: @escaping () -> any LampsSDK.LampsPluginBridgeHandling)
+  @_spi(LampsAdapter) public static func registerOpenURLHandler(_ handler: @escaping (Foundation.URL) -> Swift.Bool)
+  @_spi(LampsAdapter) public static func registerOpenUniversalLinkHandler(_ handler: @escaping (Foundation.NSUserActivity) -> Swift.Bool)
+  @_spi(LampsAdapter) public static func registerReadyInfoProvider(_ provider: @escaping () -> [Swift.String : Any])
 }
 @_spi(LampsAdapter) public protocol LampsRewardAdapting : AnyObject {
   @_spi(LampsAdapter) var model: LampsSDK.LampsRewardAdModel { get }
@@ -437,30 +456,6 @@ public typealias LampsTrackHandler = (LampsSDK.LampsTrackEvent) -> Swift.Void
   @objc @_Concurrency.MainActor @preconcurrency public func closePage()
   @objc @_Concurrency.MainActor @preconcurrency public func addDebugScript(_ source: Swift.String)
   @objc @_Concurrency.MainActor @preconcurrency public func reloadPage()
-}
-@_spi(LampsAdapter) public struct LampsWeChatPayRequest {
-  @_spi(LampsAdapter) public var appId: Swift.String
-  @_spi(LampsAdapter) public var partnerId: Swift.String
-  @_spi(LampsAdapter) public var prepayId: Swift.String
-  @_spi(LampsAdapter) public var packageValue: Swift.String
-  @_spi(LampsAdapter) public var nonceStr: Swift.String
-  @_spi(LampsAdapter) public var timeStamp: Swift.UInt32
-  @_spi(LampsAdapter) public var sign: Swift.String
-  @_spi(LampsAdapter) public init(appId: Swift.String, partnerId: Swift.String, prepayId: Swift.String, packageValue: Swift.String, nonceStr: Swift.String, timeStamp: Swift.UInt32, sign: Swift.String)
-}
-@_spi(LampsAdapter) public struct LampsWeChatPayOutcome {
-  @_spi(LampsAdapter) public var errCode: Swift.Int
-  @_spi(LampsAdapter) public var errStr: Swift.String
-  @_spi(LampsAdapter) public var message: Swift.String
-  @_spi(LampsAdapter) public init(errCode: Swift.Int, errStr: Swift.String, message: Swift.String)
-}
-@_spi(LampsAdapter) public protocol LampsWeChatPaying : AnyObject {
-  @_spi(LampsAdapter) func pay(request: LampsSDK.LampsWeChatPayRequest, universalLink: Swift.String, completion: @escaping (LampsSDK.LampsWeChatPayOutcome) -> Swift.Void) -> Swift.Bool
-  @_spi(LampsAdapter) func handleOpenURL(_ url: Foundation.URL) -> Swift.Bool
-  @_spi(LampsAdapter) func handleOpenUniversalLink(_ userActivity: Foundation.NSUserActivity) -> Swift.Bool
-}
-@_spi(LampsAdapter) public enum LampsWeChatPay {
-  @_spi(LampsAdapter) public static func register(_ payer: any LampsSDK.LampsWeChatPaying)
 }
 extension LampsSDK.LampsBehaviorEvent : Swift.Equatable {}
 extension LampsSDK.LampsBehaviorEvent : Swift.Hashable {}
